@@ -42,7 +42,7 @@ The files in [dist/](dist/) are the editable game source. The build writes a sep
 - [First morning](dist/first-shift.mjs) connects the commute, missing slide and meeting.
 - [Relationships](dist/relationships.mjs) tracks trust and how coworkers respond to your decisions.
 
-This standalone edition omits the hosted site's analytics and administration tools.
+This standalone edition omits the hosted site's analytics and administration tools. Game files in `dist/` refresh automatically after verified releases on [playmiwl.com](https://playmiwl.com/). This repository maintains its own documentation, tests and build tools.
 
 ## Test and build
 
