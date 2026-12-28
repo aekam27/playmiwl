@@ -1,0 +1,365 @@
+/* The desk shares the street edition's ink, paper and action colours.
+   The studio canvas, gesture mask and stage clocks stay in the game layer. */
+.spatial #survivalDialog {
+  --sea: var(--ok);
+  font-family: var(--body-type);
+  font-weight: 650;
+  text-align: left;
+}
+.spatial #survivalDialog.onAir {
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+}
+.spatial #shiftPaper {
+  background: var(--sheet);
+  color: var(--print);
+  scrollbar-color: var(--muted) transparent;
+}
+.spatial #shiftTop {
+  background: var(--stock);
+  color: var(--print);
+  border-bottom: var(--stroke);
+  gap: clamp(6px, 1.8vw, 12px);
+}
+.spatial #shiftLabel {
+  color: var(--alert);
+  font-weight: 950;
+}
+.spatial #shiftRound {
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.spatial #shiftVoice {
+  min-height: 36px;
+  padding: 0.45em 0.75em;
+}
+.spatial #shiftVoice:before {
+  background: var(--muted);
+}
+.spatial #shiftVoice[aria-pressed='true']:before {
+  background: var(--ok);
+  box-shadow: none;
+}
+.spatial #shiftClose {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font: 600 24px/1 var(--body-type);
+}
+.spatial #shiftBar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--tomato) var(--fill), #17141120 var(--fill));
+}
+.spatial :is(#shotLabel, #shiftTrust) {
+  background: var(--print);
+  color: var(--stock);
+  box-shadow: none;
+  border: 1px solid var(--stock);
+  text-shadow: none;
+  font-family: var(--body-type);
+}
+.spatial #shotLabel:before {
+  background: var(--tomato);
+  box-shadow: none;
+}
+.spatial #shiftTrust.firm {
+  color: var(--print);
+  border-color: var(--print);
+  background: var(--sun);
+}
+.spatial #survivalDialog :is(.shiftWords, .shiftActor, .shiftFrame) {
+  box-shadow: none;
+  color: var(--print);
+  background: transparent;
+  text-shadow: none;
+}
+.spatial #survivalDialog .shiftFrame:not(:has(.shiftActor)) {
+  border: 0;
+}
+.spatial #survivalDialog .shiftFrame:after {
+  display: none;
+}
+.spatial #survivalDialog :is(.shiftTitle, .shiftWords .shiftTitle) {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.13;
+  color: var(--print);
+  text-shadow: none;
+  text-wrap: balance;
+}
+.spatial #survivalDialog :is(.shiftWords small, .shiftReport header div > small, .slipHeadline div > small) {
+  color: var(--alert);
+  text-transform: uppercase;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+}
+.spatial
+  #survivalDialog
+  :is(
+    .shiftWords > p,
+    .deskQuote,
+    .shiftReply,
+    .shiftFork,
+    .shiftDiff,
+    .deskFile,
+    .deskDraft,
+    .shiftSharing input
+  ) {
+  border: var(--stroke);
+  background: var(--chalk);
+  color: var(--print);
+  text-shadow: none;
+  box-shadow: none;
+}
+.spatial #survivalDialog :is(.shiftReply, .shiftFork, .deskFile) {
+  border-radius: 12px;
+}
+.spatial #survivalDialog .shiftReply {
+  border-left: 7px solid var(--tomato);
+}
+.spatial
+  #survivalDialog
+  :is(.shiftLikes, .shiftReply b, .shiftFork b, .deskDraft b, .deskTape, .slipStats, .shiftCalendar strong) {
+  color: var(--ok);
+}
+.spatial
+  #survivalDialog
+  :is(.shiftCalendar .over, .shiftAlert, .shiftDiff b:nth-child(3n), .shiftWords small:after) {
+  color: var(--alert);
+}
+.spatial
+  #survivalDialog
+  :is(.shiftAside, .shiftStatus, .shiftOutcome, .slipReason, .shiftExplanation, .deskIntel, .shiftOption em) {
+  color: var(--muted);
+  font-weight: 690;
+}
+.spatial #survivalDialog :is(.shiftDiff > *, .shiftFork p, .shiftFooter, .shiftScoreNotes, .shiftVersus) {
+  border-color: #17141147;
+  color: var(--print);
+}
+.spatial #survivalDialog :is(.shiftBtns, .shiftFooter) button,
+.spatial #survivalDialog :is(.shiftGold, .shiftGhost, .deskArrow, .deskPause, .deskPin) {
+  min-height: 42px;
+  border-radius: 50px;
+  font-weight: 850;
+  line-height: 1.12;
+}
+.spatial #survivalDialog .shiftOption {
+  --accent: var(--print);
+  background: var(--chalk);
+  border: var(--stroke);
+  border-radius: 12px;
+  color: var(--print);
+  box-shadow: var(--shadow);
+}
+.spatial #survivalDialog .shiftOption :is(b, svg) {
+  color: var(--print);
+  filter: none;
+}
+.spatial #survivalDialog .shiftOption kbd {
+  background: var(--stock);
+  color: var(--print);
+  box-shadow: none;
+}
+.spatial #survivalDialog .shiftOption:is(.aimed, .picked, :focus-visible, :active, [aria-pressed='true']),
+.spatial #survivalDialog :is(.shiftSlots .booked, .shiftSlots.drop, .deskPeel:before) {
+  background: var(--sun);
+  border-color: var(--print);
+  color: var(--print);
+}
+.spatial #survivalDialog .shiftSlots span {
+  background: var(--chalk);
+  border: 1.5px dashed var(--muted);
+  color: var(--muted);
+}
+.spatial #survivalDialog .shiftSlots span.booked {
+  border-style: solid;
+  background: var(--sun);
+  color: var(--print);
+}
+.spatial #survivalDialog .shiftSlots span.booked:nth-child(n + 3) {
+  background: #ffe0cc;
+  color: var(--alert);
+}
+.spatial #survivalDialog .deskTape:after {
+  background: var(--print);
+}
+.spatial #survivalDialog .deskFile i {
+  background: var(--tomato);
+}
+.spatial #survivalDialog .deskFile.manual i {
+  background: var(--ok);
+}
+.spatial #survivalDialog .deskIntel {
+  border-color: var(--tomato);
+}
+.spatial #survivalDialog .shiftOption:after {
+  color: var(--print);
+  text-shadow: none;
+}
+/* A tear-off score sheet, with the same hierarchy as the exported card. */
+.spatial #survivalDialog :is(.shiftReport, .daySlip) {
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  padding: clamp(12px, 2.8vmin, 22px);
+  padding-top: 0;
+  background: var(--stock);
+  overflow: hidden;
+  color: var(--print);
+}
+.spatial :is(.shiftReport, .daySlip)::before {
+  content: '';
+  display: block;
+  height: 14px;
+  margin: 0 -24px;
+  background: var(--checks);
+  border-bottom: var(--stroke);
+}
+.spatial .shiftReport:before {
+  margin-bottom: 1em;
+}
+.spatial .shiftReport header {
+  gap: 0.45em;
+  text-shadow: none;
+}
+.spatial .shiftReport header > div {
+  min-width: 0;
+  text-wrap: balance;
+}
+.spatial .shiftReport header:not(:has(.shiftScore)):after {
+  content: '';
+  display: block;
+  width: 30%;
+  max-width: 158px;
+  aspect-ratio: 1;
+  background: url(art/late.webp) center / contain no-repeat;
+  flex: none;
+}
+.spatial .shiftReport[data-portrait] header::after {
+  background-image: url(art/miwl-portraits.webp);
+  background-position: 0.6% 0.6%;
+  background-size: 202% 202%;
+  background-origin: content-box;
+  background-clip: content-box;
+  border: var(--stroke);
+  padding: 4px;
+  box-shadow: var(--shadow);
+  transform: rotate(3deg);
+  width: 24%;
+  max-width: 126px;
+  margin: 4px;
+}
+.spatial .shiftReport[data-portrait=champion] header::after {background-position:99.4% 0.6%}
+.spatial .shiftReport[data-portrait=swamped] header::after {background-position:0.6% 99.4%}
+.spatial .shiftReport[data-portrait=presenter] header::after {background-position:99.4% 99.4%}
+.spatial #survivalDialog .shiftReport .shiftTitle {
+  font-size: clamp(30px, min(8.7vw, 6.3vh), 54px);
+  margin: 0.15em 0 0.22em;
+  overflow-wrap: anywhere;
+}
+.spatial .shiftReport header span {
+  background: var(--sun);
+  padding: 0 0.22em;
+  line-height: 1.45;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-size: 0.95em;
+  font-weight: 870;
+}
+.spatial #survivalDialog .shiftScore {
+  background: var(--sun);
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+  color: var(--print);
+  font: 400 clamp(28px, 7vw, 42px)/1 var(--display);
+  width: 2.24em;
+  height: 2.24em;
+}
+.spatial #survivalDialog .shiftScore small {
+  font: 850 12px/1 var(--body-type);
+  color: var(--print);
+  margin-top: 0.25em;
+}
+.spatial .shiftReport dl {
+  margin: 1em 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: #b6a88e;
+  border: var(--stroke);
+  border-radius: 8px;
+}
+.spatial .shiftReport dl div {
+  background: var(--chalk);
+  padding: 0.68em 0.8em;
+}
+.spatial .shiftReport dt {
+  color: var(--muted);
+  font-weight: 840;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  font-size: 0.72em;
+}
+.spatial .shiftReport dd {
+  font-size: 1.15em;
+  letter-spacing: -0.025em;
+  color: var(--print);
+}
+.spatial #survivalDialog :is(.shiftReport > p, .slipQuote) {
+  margin: 0;
+  color: var(--print);
+  font: 820 clamp(16px, 2.3vh, 21px)/1.24 var(--body-type);
+  letter-spacing: -0.025em;
+  padding-left: 0.72em;
+  border-left: 5px solid var(--tomato);
+  text-wrap: pretty;
+}
+.spatial #survivalDialog .shiftSharing input {
+  border-radius: 7px;
+  width: 100%;
+}
+.spatial #survivalDialog .shiftStatus {
+  overflow-wrap: anywhere;
+}
+.spatial #survivalDialog .shiftFooter button {
+  padding: 0.5em 0.9em;
+}
+@media (max-width: 580px) {
+  .spatial .shiftReport dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0.85em 0;
+  }
+  .spatial .shiftReport dl div {
+    padding: 0.54em 0.6em;
+  }
+  .spatial #survivalDialog .shiftReport header div > small {
+    letter-spacing: 0.035em;
+    font-size: 10px;
+  }
+  .spatial #shiftTop {
+    padding-block: 7px;
+  }
+  .spatial #survivalDialog .shiftBtns button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px), (max-height: 410px) {
+  .spatial #shiftClose {
+    width: 36px;
+    height: 36px;
+  }
+  .spatial #survivalDialog :is(.shiftReport, .daySlip) {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .spatial #shiftLabel {
+    letter-spacing: 0;
+  }
+  .spatial #shiftVoice {
+    padding: 0.4em 0.5em;
+  }
+}

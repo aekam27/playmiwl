@@ -1,0 +1,310 @@
+@layer game {
+.spatial .actions #officeHook {
+  padding: 0.45em 1.05em;
+  border: 1px solid #95f2db75;
+  border-radius: 2em;
+  background: #0c263bcc;
+  color: #c6fff2;
+  min-height: 34px;
+  gap: 0.6em;
+}
+.spatial #officeHook .icon {
+  width: 1.22em;
+}
+.spatial #officeHook span {
+  color: #ffe299;
+}
+#cityTools {
+  display: flex;
+  gap: 0.52em;
+  align-items: center;
+}
+#city #openInbox {
+  pointer-events: auto;
+  color: #a4fbe5;
+  border: 1px solid #93e1dd73;
+  background: #0b293ef0;
+}
+#openInbox .icon {
+  width: 1.28em;
+}
+#city #openInbox:after {
+  content: '';
+  position: absolute;
+  width: 0.52em;
+  height: 0.52em;
+  top: 0.47em;
+  left: 2em;
+  border-radius: 100%;
+  background: #ffc95f;
+  box-shadow: 0 0 0 2px #0b293e;
+}
+#storyInbox {
+  width: min(94vw, 596px);
+  padding: clamp(20px, 3.1vh, 35px) clamp(16px, 2.6vw, 33px);
+  text-align: left;
+}
+#storyInbox > small {
+  padding: 0 2em 0 0;
+  color: #83f7db;
+}
+#storyInbox h2 {
+  font-size: clamp(28px, 4.6vh, 42px);
+  margin: 0.18em 0;
+}
+#storyInbox p {
+  font-size: 0.95em;
+  color: #ccdeec;
+}
+#storyList {
+  display: grid;
+  gap: 0.76em;
+  margin: 1.07em 0;
+}
+#storyList button {
+  --mail: #8af5de;
+  width: 100%;
+  padding: 1em;
+  border-radius: 1.05em;
+  border: 1px solid #bdddfc3d;
+  background: #112d48;
+  color: var(--cream);
+  text-align: left;
+  justify-content: start;
+  gap: 1em;
+}
+#storyList button[data-story='1'] {
+  --mail: #ffb688;
+  background: linear-gradient(115deg, #39263b, #172a40);
+}
+#storyList button[data-story='2'] {
+  --mail: #d8beff;
+  background: linear-gradient(115deg, #292b57, #162c46);
+}
+#storyList button:is([aria-current='true'], :hover, :focus-visible) {
+  border-color: var(--mail);
+}
+#storyList button:hover {
+  filter: brightness(1.22);
+}
+#storyList i {
+  height: 4.7em;
+  width: 4.7em;
+  background-color: #081c34;
+  background-repeat: no-repeat;
+  background-size: 200% auto;
+  background-position: 0 40%;
+  border-radius: 50%;
+  flex: none;
+  border: 1px solid #d7e6ff3b;
+}
+#storyList section {
+  display: grid;
+  flex: 1;
+  gap: 0.26em;
+}
+#storyList header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--mail);
+  gap: 0.21em;
+}
+#storyList small {
+  font-size: 0.7em;
+  color: inherit;
+  letter-spacing: 0.07em;
+}
+#storyList em {
+  font-size: 0.78em;
+  font-style: normal;
+}
+#storyList strong {
+  font: 690 1.35em/1.16 var(--title);
+}
+#storyList span {
+  font-size: 0.94em;
+  font-weight: 680;
+  color: #f1f5f7;
+  line-height: 1.32;
+}
+#storyList b {
+  font-size: 0.79em;
+  color: var(--mail);
+  margin-top: 0.17em;
+}
+#storyInbox #inboxHint {
+  color: #acc9dd;
+  font-size: 0.83em;
+}
+body:has(#storyInbox[open]) #cityMap {
+  visibility: hidden;
+}
+#cityMeeting #techLab {
+  background: #071a2b;
+  border: 1px solid #a7cddb47;
+  border-radius: 1em;
+  padding: 0.85em;
+  margin: 0.6em 0;
+}
+#cityMeeting #incidentChart,
+#cityMeeting #demoPhone {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.21em;
+  align-items: center;
+}
+#incidentChart svg,
+#incidentChart section {
+  width: 100%;
+  grid-column: 1/-1;
+}
+#incidentChart section {
+  display: flex;
+  font-size: 0.78em;
+  justify-content: space-between;
+  color: #bad8e2;
+}
+#incidentChart strong {
+  color: #ffdc93;
+}
+#incidentChart b,
+#demoPhone[data-state='4'] span {
+  color: #ffac8e;
+}
+#cityMeeting #demoPhone {
+  background: #e2fcf5;
+  color: #062b38;
+  padding: 0.84em;
+  border-radius: 0.62em;
+}
+#cityMeeting #demoPhone small {
+  color: #016a60;
+}
+#demoSignal,
+#demoQueue {
+  font-size: 0.86em;
+}
+#demoPhone[data-state='4'] #demoQueue {
+  color: #a83023;
+}
+#city #labHint {
+  font-size: 0.93em;
+  color: #ffd787;
+  margin: 0.8em 0;
+}
+#labButtons {
+  display: grid;
+  gap: 0.44em;
+}
+#city #labButtons button {
+  justify-content: flex-start;
+  color: #d5fbf5;
+  background: #184757;
+  border: 1px solid #72dbc569;
+  white-space: normal;
+  text-align: left;
+  border-radius: 0.75em;
+  padding: 0.59em 0.87em;
+  touch-action: pan-y;
+}
+#city #labButtons button:is(:hover, :focus-visible) {
+  border-color: #91f5e6;
+  background: #236375;
+}
+@media (max-width: 1000px) {
+  #city #openInbox span {
+    display: none;
+  }
+  #city #openInbox {
+    padding: 0.73em;
+  }
+  #city #openInbox:after {
+    left: 1.56em;
+  }
+  #city #cityWeek {
+    max-width: 34vw;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #cityPause {
+    padding: 0.66em 0.8em;
+  }
+  #city #cityPause kbd {
+    display: none;
+  }
+  #city #cityWeek {
+    max-width: 26vw;
+  }
+  #cityTools {
+    gap: 0.32em;
+  }
+  #city #cityPlace {
+    max-width: 37vw;
+    font-size: 0.86em;
+    padding: 0.61em 0.9em;
+  }
+  #city #cityPlace strong {
+    font-size: 1.2em;
+  }
+  #storyInbox {
+    font-size: 14px;
+  }
+  #storyList button {
+    padding: 0.91em;
+    gap: 0.7em;
+  }
+  #storyList i {
+    width: 3.56em;
+    height: 3.56em;
+  }
+  #storyList small {
+    letter-spacing: 0.04em;
+    font-size: 0.68em;
+  }
+  #storyList strong {
+    font-size: 1.27em;
+  }
+  #storyList b {
+    font-size: 0.84em;
+  }
+}
+@media (max-width: 380px) {
+  #city #cityPause .icon {
+    display: none;
+  }
+  #city #cityPlace {
+    padding: 0.59em 0.66em;
+  }
+  #city #cityWeek {
+    padding: 0.8em 0.4em;
+  }
+  #storyList i {
+    display: none;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #storyInbox {
+    width: min(94vw, 880px);
+    padding: 1.2em;
+    font-size: 13px;
+  }
+  #storyList {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.62em;
+  }
+  #storyList i,
+  #inboxIntro {
+    display: none;
+  }
+  #storyList button {
+    padding: 0.85em;
+  }
+  #storyList header {
+    flex-wrap: wrap;
+  }
+  #storyList strong {
+    font-size: 1.22em;
+  }
+}
+}

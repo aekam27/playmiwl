@@ -1,0 +1,311 @@
+@layer game {
+/* One strip for the location, clock, map and the existing work controls.
+   Keep the road and the centre of the screen clear for play. */
+#city.compact {
+  --pad: max(env(safe-area-inset-top), 1.8dvh, 12px);
+  --edge: max(env(safe-area-inset-left), env(safe-area-inset-right), 12px, 1.9vw);
+  --bottom: max(calc(env(safe-area-inset-bottom) + 5px), 2.8dvh, 16px);
+  --strip: linear-gradient(135deg, #081c34f5, #0b243be8);
+}
+#city.compact:not(.building) #cityInfo {
+  gap: 0;
+  align-items: center;
+  justify-content: flex-start;
+}
+#city.compact:not(.building) #cityPlace,
+#city.compact #cityInfo #dayClock {
+  background: var(--strip);
+  padding: 0 11px;
+  height: 48px;
+  min-width: 0;
+  line-height: 1.2;
+  align-content: center;
+  max-width: min(42vw, 212px);
+  box-shadow: 0 2px 10px #05163227;
+}
+#city.compact:not(.building) #cityPlace {
+  flex-shrink: 1;
+  border-radius: 14px;
+}
+#city.compact:not(.building) #cityPlace:has(+ #dayClock:not([hidden])) {
+  border-radius: 14px 0 0 14px;
+  border-right: 0;
+}
+#city.compact #cityPlace strong,
+#city.compact #cityPlace small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#city.compact #cityMode {
+  letter-spacing: 0.075em;
+  font-size: 10px;
+}
+#city.compact #cityPlace strong {
+  font-size: 14px;
+}
+#city.compact #cityPlace:has(#cityLimit:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 28px;
+  column-gap: 6px;
+}
+#city.compact #cityInfo #dayClock {
+  position: static;
+  flex-shrink: 0;
+  border-radius: 0 14px 14px 0;
+  color: #fff7e1;
+  gap: 8px;
+  font-size: 12px;
+}
+#city.compact #dayClock small {
+  display: block;
+  max-width: 24vw;
+  font-size: 10px;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#city.compact #dayClock i {
+  width: 8px;
+  height: 8px;
+}
+#city.compact #cityInfo #cityTools {
+  margin-left: auto;
+  gap: 6px;
+  padding-left: 6px;
+}
+#city.compact #cityTools button {
+  background: var(--strip);
+  border: var(--line);
+  color: var(--cream);
+  padding: 0;
+  font-size: 0;
+  width: 46px;
+  height: 46px;
+  min-width: 0;
+  border-radius: 15px;
+}
+#city.compact #cityTools svg {
+  width: 21px;
+  height: 21px;
+}
+#city.compact #cityInfo kbd,
+#city.compact #cityQuick kbd,
+#city.compact.building #dayClock,
+#city.compact.homeLocked:not(:has(#openPool:not([hidden]))) #cityMore,
+#city.compact.pursuit :is(#cityMore, #dayClock) {
+  display: none;
+}
+#city.compact.pursuit #cityInfo #cityPlace:has(+ #dayClock) {
+  border-radius: 14px;
+  border-right: var(--line);
+}
+#city.compact.homeLocked #cityQuick #openPool {
+  grid-column: 1 / -1;
+}
+#city.compact #cityTools #cityMore[aria-expanded='true'] {
+  color: #071e31;
+  background: var(--mint);
+}
+#city.compact #cityQuick {
+  z-index: 8;
+  position: absolute;
+  right: var(--edge);
+  top: calc(var(--pad) + 54px);
+  width: min(288px, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100dvh - var(--pad) - 60px - var(--bottom));
+  overflow-y: auto;
+  touch-action: pan-y;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding: 9px;
+  border: var(--line);
+  border-radius: 18px;
+  background: #08192bf7;
+  box-shadow: 0 10px 40px #010e26a3;
+}
+#city.compact #cityQuick button {
+  position: relative;
+  inset: auto;
+  transform: none;
+  max-width: none;
+  min-width: 0;
+  text-overflow: ellipsis;
+  min-height: 44px;
+  justify-content: center;
+  padding: 8px 6px;
+  border-radius: 11px;
+  font-size: 12px;
+  gap: 0.45em;
+  box-shadow: none;
+  pointer-events: auto;
+}
+#city.compact #cityQuick #cityWeek {
+  grid-column: 1 / -1;
+  gap: 2px;
+  background: #14314b;
+}
+#city.compact #cityWeek #cityDay::before {
+  content: 'Notebook · ';
+}
+#city.compact #cityQuick :is(#openWallet, #openInbox) span {
+  display: inline;
+}
+#city.compact #cityQuick :is(#openInbox, #openAfter)::after {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  left: auto;
+}
+#city.compact #cityQuick:has(#openPool[hidden]) #openAfter {
+  grid-column: 1 / -1;
+}
+#city.compact #cityQuick #cityStory {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 235px;
+  font-size: 13px;
+}
+#city.compact:has(#cityQuick:not([hidden]))
+  :is(#cityRadar, #cityNotice, #cityTask, #plotBadge, #cityBanter, #hallReplies) {
+  visibility: hidden;
+}
+#city.compact:has(#cityPolice:not([hidden])) :is(#cityTask, #cityNotice),
+#city.compact:has(#plotBadge:not([hidden])) #cityRadar {
+  visibility: hidden;
+}
+#city.compact #cityPolice:not([hidden]) {
+  left: var(--edge);
+  top: calc(var(--pad) + 58px);
+  transform: none;
+  text-align: left;
+  width: min(64vw, 300px);
+}
+#city.compact #plotBadge {
+  top: calc(var(--pad) + 58px);
+  max-width: 124px;
+  white-space: normal;
+  min-height: 44px;
+  padding: 6px 9px;
+}
+#city.compact:not(.atHome):has(#plotBadge:not([hidden])) :is(#cityTask, #cityNotice:not(.inline)) {
+  max-width: min(52vw, 355px, calc(100vw - 132px - 2 * var(--edge)));
+}
+#city.compact #cityRadar {
+  width: clamp(70px, 20vw, 104px);
+  top: calc(var(--pad) + 63px);
+  border-width: 2px;
+}
+#city.compact:not(.atHome) :is(#cityTask, #cityNotice:not(.inline)) {
+  bottom: auto;
+  top: calc(var(--pad) + 58px);
+  margin-inline: 0;
+  left: var(--edge);
+  right: auto;
+  max-width: min(64vw, 355px);
+  border-radius: 12px;
+  padding: 0.63em 0.9em;
+  text-align: left;
+  background: var(--strip);
+}
+#city.compact #cityHint {
+  display: block;
+  margin-top: 0.18em;
+}
+#city.compact #cityTask strong {
+  font-size: 13px;
+}
+#city.compact #cityStick {
+  border-color: #d2fff66b;
+  background: radial-gradient(circle, #c6fff315 5%, #0e294449 50%, #071b367a);
+  box-shadow: inset 0 0 0 6px #e6fcff0a;
+}
+#city.compact #cityButtons {
+  gap: 7px;
+  max-width: min(59vw, 244px);
+  align-items: flex-end;
+}
+#city.compact #cityButtons button {
+  min-width: 48px;
+  padding-inline: 13px;
+  border-radius: 16px;
+  font-weight: 850;
+  background: #091e37e8;
+}
+#city.compact #cityButtons #cityAct {
+  min-width: 71px;
+  background: linear-gradient(#ffe090, #ffb54e);
+  box-shadow:
+    inset 0 1px #fff9d2,
+    0 3px 0 #9e5228,
+    0 6px 12px #1b102633;
+}
+#city.compact #cityButtons button:active {
+  transform: translateY(2px);
+}
+@media (max-width: 375px) {
+  #city.compact #cityInfo #dayClock i {
+    display: none;
+  }
+  #city.compact #cityInfo :is(#cityPlace, #dayClock) {
+    padding-inline: 7px;
+  }
+  #city.compact #cityButtons button {
+    padding-inline: 10px;
+  }
+  #city.compact #cityMode {
+    font-size: 9px;
+    letter-spacing: 0.025em;
+  }
+}
+@media (max-width: 355px) {
+  #city.compact #cityInfo #cityTools {
+    gap: 4px;
+    padding-left: 4px;
+  }
+  #city.compact #cityTools button {
+    width: 44px;
+  }
+  #city.compact #cityPlace strong {
+    font-size: 12px;
+  }
+  #city.compact #cityPlace:has(#cityLimit:not([hidden])) {
+    column-gap: 3px;
+  }
+  #city.compact #cityInfo :is(#cityPlace, #dayClock) {
+    padding-inline: 6px;
+  }
+  #city.compact #dayClock small {
+    font-size: 9px;
+    max-width: 86px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #city.compact #cityBanter[data-kind='miwl'] {
+    left: calc(50% - 44px);
+    top: calc(100% - var(--bottom) - 57px);
+    max-width: min(40vw, 260px);
+  }
+  #city.compact #cityBanter[data-kind='miwl']::after {
+    left: calc(50% + 38px);
+    top: -0.32em;
+  }
+}
+@media (max-height: 500px) {
+  #city.compact {
+    --pad: max(env(safe-area-inset-top), 8px);
+  }
+  #city.compact #cityRadar {
+    width: 66px;
+  }
+  #city.compact:not(.atHome) :is(#cityTask, #cityNotice:not(.inline)) {
+    max-width: min(36vw, 340px);
+  }
+  #city.compact.pursuit #cityInfo #cityPlace {
+    max-width: 28vw;
+  }
+}
+}

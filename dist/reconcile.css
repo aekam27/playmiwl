@@ -1,0 +1,123 @@
+@layer game {
+#city #plotBadge[data-state='repair'] {
+  color: #acffe6;
+  background: linear-gradient(120deg, #164a51, #182842);
+  border-color: #80e8cc;
+}
+#city #meetingVoices [id^='callWitness'],
+#caseDialog #confrontFriend,
+#caseDialog #fileDailyTestimony,
+#coworkerDialog #workerRepair,
+#city #meetingVoices .witnessButtons button {
+  min-height: 42px;
+  border-radius: 0.75em;
+  padding: 0.62em 0.86em;
+  font-size: 0.95em;
+  background: linear-gradient(120deg, #a8f8d8, #71dfd7);
+  color: #0b303d;
+  border: 1px solid #d4ffef;
+  width: 100%;
+  text-wrap: balance;
+}
+#city #meetingVoices .witnessButtons {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.5em;
+}
+#city #meetingVoices #holdTestimony {
+  color: #e1f1ff;
+  background: #203654;
+  border-color: #91dade47;
+}
+#city #meetingVoices .witnessExcerpt {
+  margin: 0;
+  padding: 0.62em 0.92em;
+  color: #ffc4a4;
+  background: #40263c;
+  border-left: 3px solid #ffbc95;
+  border-radius: 0.67em;
+}
+#city #meetingVoices .witnessExcerpt b {
+  color: inherit;
+}
+#caseDialog #confrontFriend,
+#coworkerDialog #workerRepair,
+#caseDialog[data-phase='repair'] .caseMessage + .caseMessage,
+#caseDialog[data-phase='repair'] .friendReplies,
+#caseDialog .caseMessage + .caseDocs {
+  margin-top: 0.74em;
+}
+#caseDialog:is([data-phase='repair'], [data-phase='reunion']) {
+  background: radial-gradient(ellipse at 92% -10%, #24535a, transparent 62%), #0e1e33;
+  border-color: #84e9dc77;
+}
+#caseDialog:is([data-phase='repair'], [data-phase='reunion']) small {
+  color: #93f3d8;
+}
+#caseDialog[data-phase='repair'] .caseMessage + .caseMessage {
+  background: #35233b;
+  border-color: #e4acbc4f;
+}
+#caseDialog[data-phase='repair'] .caseMessage + .caseMessage b {
+  color: #ffc3ae;
+}
+#caseDialog[data-phase='repair'] .friendReplies .caseNext:empty {
+  display: none;
+}
+#caseDialog[data-phase='repair'] .friendReplies .caseNext {
+  margin: 0.34em 0 0;
+  color: #ffcab8;
+}
+#caseDialog .repairRoute {
+  background: #08162c91;
+  border: 1px solid #afcbea38;
+  border-radius: 1em;
+  padding: 1em;
+  margin-top: 0.94em;
+  display: grid;
+  gap: 0.38em;
+}
+#caseDialog .repairRoute span {
+  font-size: 0.91em;
+  color: #dae8ff;
+}
+#caseDialog #trackRepair {
+  background: #1c334d;
+  color: #d5e5ff;
+  min-height: 38px;
+  padding: 0.5em;
+  border-radius: 0.7em;
+  border: 1px solid #91dade40;
+  margin-top: 0.45em;
+  font-size: 0.85em;
+}
+#caseDialog #fileDailyTestimony {
+  margin-top: 0.2em;
+}
+#caseDialog[data-phase='reunion'] #caseClose {
+  background: #172d45;
+  color: #ddedff;
+  border-color: #d6eeff3b;
+}
+#caseDialog[data-phase='reunion']::backdrop {
+  background: #06122342;
+  backdrop-filter: none;
+}
+@media (min-width: 1100px) {
+  #caseDialog[data-phase='reunion'] {
+    margin: auto auto auto 4vw;
+    width: min(43vw, 526px);
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #cityMeeting.talk:has(#callWitness, .witnessButtons) {
+    max-height: 65dvh;
+    overflow: auto;
+  }
+  #city #meetingVoices [id^='callWitness'],
+  #city #meetingVoices .witnessButtons button {
+    min-height: 36px;
+    padding: 0.46em 0.6em;
+  }
+}
+}

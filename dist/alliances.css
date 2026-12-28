@@ -1,0 +1,289 @@
+@layer game {
+#allianceBook {
+  border: 1px solid #8bdae04d;
+  background: linear-gradient(132deg, #12334a, #17243f 70%);
+  border-radius: 17px;
+  text-align: left;
+  margin: 1em 0;
+  color: #fff4d8;
+}
+#allianceBook summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  color: #fff4d8;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 900;
+  padding: 0.88em 1em;
+  cursor: pointer;
+}
+#allianceBook summary::-webkit-details-marker {
+  display: none;
+}
+#allianceBook summary:after {
+  content: '›';
+  font: 900 1.44em/1 Nunito;
+  color: #8cf2dc;
+}
+#allianceBook[open] summary:after {
+  transform: rotate(90deg);
+}
+#allianceCount {
+  margin-left: auto;
+  color: #91f3dc;
+  font-size: 0.78em;
+  background: #26505b;
+  padding: 0.35em 0.75em;
+  border-radius: 2em;
+}
+#allianceContent {
+  padding: 0 1em 1em;
+  font:
+    730 15px/1.37 Nunito,
+    sans-serif;
+}
+#allianceContent .motionTitle {
+  border-top: 1px solid #8bdae039;
+  padding: 0.87em 0 0.24em;
+}
+#allianceContent small {
+  color: var(--tone, #ffcf84);
+  font-size: 0.74em;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+}
+#allianceContent h3 {
+  font: 680 1.55em/1.13 var(--title);
+  margin: 0.26em 0;
+  letter-spacing: -0.02em;
+}
+#allianceContent h4 {
+  margin: 1em 0 0.45em;
+  font-size: 1.06em;
+}
+#allianceContent p {
+  color: #bad0e6;
+  font-size: 0.9em;
+  margin: 0.75em 0.06em 0.55em;
+}
+#allianceContent button {
+  min-height: 40px;
+  width: 100%;
+  border-radius: 0.85em;
+  font:
+    850 0.96em/1.25 Nunito,
+    sans-serif;
+  padding: 0.65em 0.78em;
+  text-wrap: balance;
+}
+#allianceContent .proposal,
+.officeCircle {
+  background: #07162a89;
+  padding: 0.84em 1em;
+  border-radius: 14px;
+  margin: 0.52em 0;
+  border: 1px solid #97c8fd29;
+}
+#allianceContent .proposal header,
+.officeCircle {
+  display: flex;
+  align-items: center;
+  gap: 0.58em;
+  color: var(--tone, #ffeaca);
+}
+#allianceContent .proposal header > span:last-child {
+  color: #c2d6ef;
+  font-size: 0.89em;
+}
+.allianceFaces {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 2px;
+}
+.allianceFaces i.badgePhoto {
+  box-shadow: 0 0 0 2px #1c3041;
+  width: 2.27em;
+  height: 2.27em;
+}
+.allianceFaces i + i {
+  margin-left: -0.53em;
+}
+#allianceContent .proposal q {
+  display: block;
+  margin: 0.49em 0 0.12em;
+  color: #ecf4fc;
+  font-weight: 680;
+}
+#allianceContent .proposal button {
+  background: #1b494a;
+  color: #9af9dc;
+  border: 1px solid #76eddc64;
+  margin-top: 0.53em;
+}
+#allianceContent .proposal button:hover {
+  background: #346968;
+}
+#allianceContent .broker {
+  background: #334763;
+  color: #e8f5ff;
+  margin-top: 0.2em;
+}
+#allianceContent .motionResult {
+  display: grid;
+  gap: 0.22em;
+  border-left: 3px solid #ffd27f;
+  padding: 0.5em 0.93em;
+  margin: 0.72em 0;
+  color: #ffe4af;
+}
+#allianceContent .motionResult span,
+.officeCircle section span {
+  color: #c6def1;
+  font-size: 0.93em;
+}
+#allianceContent .officeCircle {
+  border-left: 3px solid var(--tone);
+  padding: 0.74em 0.88em;
+}
+.officeCircle section {
+  display: grid;
+  gap: 0.13em;
+}
+.officeCircle section b {
+  color: #f2f5ff;
+}
+#weekDialog:has(#allianceBook[open]) {
+  width: min(94vw, 560px);
+  max-width: 94vw;
+  padding: 1.12em;
+  background: linear-gradient(143deg, #142a46, #0b1731);
+}
+#weekDialog:has(#allianceBook[open]) > :not(#allianceBook, [data-close]) {
+  display: none;
+}
+#allianceBook[open] {
+  margin: 0;
+  background: none;
+  border: 0;
+}
+#allianceBook[open] summary {
+  padding-top: 0.5em;
+  padding-right: 3.6em;
+}
+#allianceContent #allianceResume {
+  margin-bottom: 0;
+}
+#city #meetingVoices.hearing {
+  border-radius: 14px;
+  border: 1px solid #a6c8ef3d;
+  padding: 0.58em;
+  gap: 0.53em;
+  background: #091932ab;
+}
+#meetingVoices .camps {
+  display: flex;
+  gap: 0.55em;
+}
+#city #meetingVoices .camps button {
+  flex: 1;
+  min-height: 37px;
+  color: var(--tone);
+  background: #e0edff08;
+  font:
+    900 0.91em/1.1 Nunito,
+    sans-serif;
+  padding: 0.39em 0.65em;
+  gap: 0.53em;
+  border: 1px solid transparent;
+  border-radius: 0.76em;
+  white-space: normal;
+  justify-content: flex-start;
+}
+#city #meetingVoices .camps button[aria-pressed='true'] {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, #13263d);
+}
+#city #meetingVoices .camps i.badgePhoto {
+  width: 2.12em;
+  height: 2.12em;
+  display: inline-block;
+}
+#meetingVoices .onFloor {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.12em 0.45em;
+  align-items: center;
+  padding: 0 0.27em;
+  line-height: 1.24;
+}
+#meetingVoices .onFloor b {
+  font-size: 0.93em;
+}
+#city #talkMarker.opposing::after {
+  border-top-color: #ff9da9;
+}
+#city #talkMarker.opposing {
+  background: #481e33;
+  color: #ffd2d2;
+  border-color: #ff9da9;
+}
+#meetingVoices .onFloor q {
+  grid-column: 1/-1;
+  font-size: 1em;
+  min-height: 2.48em;
+}
+#city #meetingVoices #nextSpeaker {
+  background: none;
+  border: 0;
+  color: #ffdfa0;
+  grid-area: 1/2;
+  padding: 0.25em 0;
+  min-height: 27px;
+  font-size: 0.91em;
+}
+#city #meetingVoices #nextSpeaker:hover {
+  text-decoration: underline;
+}
+#afterBody .morningList .groupStatement {
+  display: block;
+  white-space: normal;
+  line-height: 1.35;
+  color: #a6eadc;
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #weekDialog:has(#allianceBook[open]) {
+    padding: 0.5em;
+  }
+  #allianceContent {
+    font-size: 14px;
+    padding: 0 0.63em 0.45em;
+  }
+  #allianceBook[open] summary {
+    padding: 0.92em 3.45em 0.77em 0.58em;
+  }
+  #allianceContent .proposal {
+    padding: 0.69em 0.82em;
+  }
+  #city #meetingVoices.hearing {
+    padding: 0.39em 0.49em;
+  }
+  #city #meetingVoices .camps button {
+    min-height: 36px;
+    font-size: 0.92em;
+    padding: 0.29em 0.49em;
+  }
+  #city #meetingVoices .camps i.badgePhoto {
+    width: 1.93em;
+    height: 1.93em;
+  }
+  #city #meetingVoices #nextSpeaker {
+    min-height: 30px;
+  }
+  #cityMeeting:has(.hearing) #cityBrief {
+    font-size: 0.93em;
+  }
+}
+}

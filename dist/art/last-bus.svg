@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170">
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#134367"/><stop offset=".62" stop-color="#6b6196"/><stop offset="1" stop-color="#ffb278"/></linearGradient>
+  <linearGradient id="paint" x2=".2" y2="1"><stop stop-color="#e1f4d6"/><stop offset=".48" stop-color="#7edbc4"/><stop offset="1" stop-color="#25938e"/></linearGradient>
+  <linearGradient id="glass" x2=".65" y2="1"><stop stop-color="#0c2846"/><stop offset="1" stop-color="#446984"/></linearGradient>
+  <pattern id="tower" width="14" height="21" patternUnits="userSpaceOnUse"><path fill="#143452" d="M0 0h14v21H0z"/><path fill="#f4ca84" d="M3 3h3v5H3zm7 10h2v4h-2z"/><path fill="#7899b3" d="M9 3h3v5H9zm-6 10h3v4H3z"/></pattern>
+  <g id="wheel"><circle r="15" fill="#041229"/><circle r="10" fill="#4a6076"/><circle r="6" fill="#c6e4df"/><circle r="3.2" fill="#284559"/></g>
+  <linearGradient id="fade"><stop stop-color="#092440"/><stop offset=".38" stop-color="#092440" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#dusk)" d="M0 0h420v170H0z"/>
+<circle fill="#ffc966" opacity=".13" cx="192" cy="62" r="55"/><circle fill="#ffe4a4" cx="192" cy="62" r="42"/>
+<path fill="#fff7c6" d="M111 17l1 5 4 1-4 1-1 4-1-4-5-1 5-1zM271 11l1 4 3 1-3 1-1 4-1-4-4-1 4-1zM318 35l1 4 3 1-3 1-1 4-1-4-4-1 4-1z"/>
+<path fill="#424673" d="M0 142V81h95V60h24v20h26V54h13v18h33V51h19v39h27V31h14v-8h9v8h9v29h53V45h37v44h61v53Z"/>
+<path fill="url(#tower)" d="M0 146V32h25v44h41V50h34v51h23V76h27v28h16V86h29v31h54V72h41V56h44V21h14v-8h12v8h12v58h22V55h26v91Z"/>
+<path fill="#0b233e" d="M0 135h420v35H0z"/><path fill="#d1a763" d="M0 153h132v2H0zm321 0h97v2h-97Z"/>
+<g transform="translate(5 -5)">
+<ellipse fill="#061529" cx="237" cy="147" rx="121" ry="8"/>
+<path d="M152 138V75q0-17 20-17h126q21 0 25 15l10 59q1 10-10 10H159q-7 0-7-4Z" fill="url(#paint)" stroke="#051c33" stroke-width="4"/>
+<path d="M152 121h181v10H152Z" fill="#f6b63f"/>
+<path fill="#132e48" d="M276 60h24q16 0 20 13l9 50h-54z"/><path fill="url(#glass)" d="M281 79h35l6 39h-41Z"/>
+<path d="M281 103l23-24h9l-32 34zm10 15 27-31 1 6-21 25z" fill="#94dfe2" opacity=".28"/>
+<path fill="url(#glass)" d="M159 73h22v38h-22zm26 0h22v38h-22zm26 0h22v38h-22zm27-1h29v65h-29Z"/>
+<path fill="#ffe3a2" d="M162 76h16v3h-16zm26 0h16v3h-16zm26 0h16v3h-16zm28 0h20v3h-20z"/>
+<path stroke="#86d2ca" stroke-width="3" d="M253 71v66"/>
+<path d="M276 125v14h53v-14z" fill="#17657a"/><path fill="#fff4b2" d="M280 125h9v6h-9zm38 0h11v6h-11z"/><path fill="#ff985e" d="M153 116h4v12h-4z"/>
+<g fill="#ffe192" font-family="monospace" font-size="8" font-weight="bold"><text x="281" y="73">LAST BUS</text></g>
+<use href="#wheel" x="180" y="139"/><use href="#wheel" x="287" y="139"/>
+</g>
+<path fill="url(#fade)" d="M0 0h420v170H0z"/>
+</svg>

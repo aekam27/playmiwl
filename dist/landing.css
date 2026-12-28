@@ -1,0 +1,790 @@
+@layer game {
+/* Keep the three editions visible while giving the city a single primary action. */
+#editions {
+  gap: 0;
+  pointer-events: auto;
+}
+#editions a,
+#more {
+  display: flex;
+  gap: 0.48em;
+  text-decoration: none;
+  align-items: center;
+  color: var(--cream);
+  font-size: clamp(14px, 1.24vw, 20px);
+  font-weight: 850;
+  min-height: 44px;
+  text-shadow: 0 1px 6px #010c1c;
+}
+#more {
+  padding: 0.55em 1.1em;
+}
+#more .icon {
+  width: 1em;
+}
+#editions a + a::before {
+  content: '';
+  height: 1em;
+  width: 1px;
+  margin: 0 0.59em 0 1.1em;
+  background: #fff6d168;
+}
+#editions span,
+#editions a:hover,
+#more:hover {
+  color: var(--gold);
+}
+#editions #original .icon {
+  display: block;
+}
+@media (max-width: 470px) {
+  #editions .icon {
+    width: 1.1em;
+  }
+  #editions a + a::before {
+    margin: 0 0.3em 0 0.8em;
+  }
+  #more {
+    padding-inline: 0.86em;
+  }
+}
+@media (max-width: 355px) {
+  #editions #original .icon {
+    display: none;
+  }
+  #more,
+  #editions a {
+    font-size: 13px;
+  }
+}
+
+#moreDialog {
+  width: min(94vw, 492px);
+  padding: 22px clamp(14px, 4.6vw, 28px) 16px;
+  font-size: clamp(14px, 3.7vw, 16px);
+}
+#moreDialog h2 {
+  font-size: 1.8em;
+  margin: 0 0 0.55em;
+}
+#moreDialog small {
+  text-align: left;
+  padding: 0;
+  margin: 1.25em 0 0.6em;
+}
+#moreDialog #workLinks {
+  display: block;
+  margin: 0;
+  font-size: inherit;
+}
+#moreDialog .menuGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#moreDialog #skyRush svg {
+  display: block;
+}
+#moreDialog .menuGrid :is(button, a),
+#moreDialog #survivalStart {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 14px;
+  background: #143957ab;
+  text-shadow: none;
+  border: 1px solid #bdd9fa38;
+  box-shadow: none;
+  padding: 0.6em 0.4em;
+  width: 100%;
+  min-height: 45px;
+  gap: 0.5em;
+  transform: none;
+  letter-spacing: 0;
+  font:
+    800 1em/1.18 Nunito,
+    system-ui,
+    sans-serif;
+  white-space: normal;
+  text-wrap: balance;
+}
+#moreDialog .menuGrid svg {
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--gold);
+}
+#moreDialog #survivalStart {
+  margin-top: 8px;
+  color: #aaffdf;
+  background: #0a404d;
+  border-color: #9cf4dd6b;
+}
+#moreDialog .menuGrid :is(button, a):hover {
+  background: #205171;
+  border-color: #ffdf90;
+}
+#moreDialog .menuTools,
+#moreDialog .menuFoot {
+  border-top: 1px solid #bdd9fa38;
+  margin-top: 1em;
+  padding-top: 0.75em;
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+}
+#moreDialog #help {
+  width: auto;
+  margin-right: auto;
+  gap: 0.44em;
+  font-size: 1em;
+}
+#moreDialog #help span,
+#moreDialog #disclaimer span,
+#moreDialog #homeSocialLinks span {
+  display: inline;
+}
+#moreDialog #homeSocialLinks::after {
+  display: none;
+}
+#moreDialog .menuFoot {
+  margin-top: 0.67em;
+  padding-top: 0.5em;
+  justify-content: space-between;
+  font-size: 0.85em;
+}
+#moreDialog #homeSocialLinks {
+  gap: 0.86em;
+}
+#moreDialog :is(#disclaimer, #homeSocialLinks a) {
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  gap: 0.38em;
+  color: #cde3f9;
+  background: none;
+  font: inherit;
+  font-weight: 750;
+  height: 40px;
+  width: auto;
+  padding: 0;
+}
+#moreDialog .menuFoot :is(button, a):hover {
+  color: var(--gold);
+}
+@media (max-width: 370px) {
+  #moreDialog {
+    font-size: 13px;
+  }
+  #moreDialog .menuTools .round {
+    height: 38px;
+    width: 38px;
+  }
+  #moreDialog #disclaimer .icon {
+    display: none;
+  }
+}
+
+/* Only the city uses the printed title. The island menu keeps its own artwork. */
+@font-face {
+  font-family: Anton;
+  src: url(fonts/anton-latin-400-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url(fonts/dm-sans-latin-wght-normal.woff2) format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+#home .masthead,
+#openingLine,
+#original .outlink,
+#thought .another,
+.spatial #home :is(.stars, .kicker, #fireflies, .start-buttons #play),
+.spatial #home #original .icon,
+.spatial #home #editions a::before,
+.spatial #home #cityStart::after,
+.spatial #home #vista::after {
+  display: none;
+}
+.outlink,
+.another {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  fill: none;
+}
+
+body.spatial {
+  --paper: #fff5df;
+  --print: #171411;
+  --tomato: #ee3825;
+  --sun: #ffbe24;
+  --body-type: 'DM Sans', Arial, sans-serif;
+}
+.spatial #home {
+  --border: clamp(2px, 0.177vw, 4px);
+  --gutter: max(5.25vw, (100vw - 1720px)/2);
+  --cap: min(9.7vw, 15.35dvh, 186px);
+  --space: clamp(12px, min(2.5vw, 3.5dvh), 48px);
+  display: grid;
+  grid-template-columns: 47% 53%;
+  grid-template-rows: auto 1fr auto auto auto 1fr auto;
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(var(--gutter), env(safe-area-inset-left));
+  background: var(--paper) url(art/paper.svg);
+  color: var(--print);
+  font-family: var(--body-type);
+  height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.spatial #home :is(.corners, .actions, #thought, #miwl) :focus-visible,
+.spatial #home :is(#thought, #miwl):focus-visible {
+  outline-color: #175dc2;
+}
+.spatial #home .corners {
+  position: static;
+  grid-area: 1 / 1 / 2 / -1;
+  gap: clamp(24px, 3.25vw, 68px);
+  min-height: clamp(68px, 11.6dvh, 130px);
+  border-bottom: var(--border) solid;
+}
+.spatial #home .masthead {
+  display: block;
+  width: clamp(98px, min(10.3vw, 18dvh), 203px);
+  height: auto;
+  margin-right: auto;
+}
+.spatial #home #editions {
+  gap: clamp(21px, 2.9vw, 58px);
+}
+.spatial #home #editions a,
+.spatial #home #more {
+  font: 750 clamp(15px, 1.26vw, 23px)/1 var(--body-type);
+  letter-spacing: -0.038em;
+  white-space: nowrap;
+  color: var(--print);
+  text-shadow: none;
+  gap: 0.32em;
+}
+.spatial #home .outlink {
+  display: block;
+  width: 0.84em;
+  height: 0.84em;
+  transition: transform 0.16s;
+}
+.spatial #home #more {
+  background: transparent;
+  border: var(--border) solid;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0.68em 1.1em;
+  border-radius: 3em;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.spatial #home #more .icon {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.6;
+}
+.spatial #home .menu {
+  display: contents;
+  pointer-events: auto;
+  text-align: left;
+  font: inherit;
+}
+.spatial #home .menu .title-art {
+  grid-area: 3/1;
+  position: static;
+  margin: 0;
+  width: max-content;
+  transform: none;
+  filter: none;
+  font-size: var(--cap);
+}
+.spatial #home h1 {
+  font:
+    400 1em/0.977 Anton,
+    Impact,
+    'Arial Narrow',
+    sans-serif;
+  letter-spacing: -0.011em;
+  word-spacing: 0;
+  text-transform: uppercase;
+  margin-left: -0.027em;
+}
+.spatial #home h1 span {
+  background: none;
+  filter: none;
+  -webkit-text-fill-color: currentColor;
+  width: max-content;
+  position: relative;
+  padding: 0;
+}
+.spatial #home .survive::after {
+  content: '';
+  position: absolute;
+  width: 0.56em;
+  height: 0.56em;
+  left: calc(100% + 0.055em);
+  top: -0.04em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='%23ee3825'%3E%3Cpath d='M5 45 10 5Q14 0 25 6L10 46ZM19 52 54 9Q60 9 66 19L23 56ZM26 62 69 49Q73 57 70 63L27 67Z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.spatial #home h1 .life {
+  color: var(--tomato);
+}
+.spatial #home #openingLine {
+  display: block;
+  grid-area: 4/1;
+  font: 550 clamp(16px, min(1.58vw, 2.65dvh), 30px)/1.32 var(--body-type);
+  letter-spacing: -0.032em;
+  margin: calc(var(--space) * 0.78) 0 0;
+  max-width: 21em;
+  text-wrap: balance;
+}
+.spatial #home .menu .actions {
+  position: static;
+  display: flex;
+  width: auto;
+  grid-area: 5/1;
+  margin: var(--space) 0 0;
+  font-size: clamp(18px, min(1.7vw, 3dvh), 34px);
+}
+.spatial #home .start-buttons {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+}
+.spatial #home .start-buttons::after {
+  content: '';
+  width: 4.6em;
+  height: 2.75em;
+  margin: -0.9em 0 0 0.78em;
+  background: url(art/arrow.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+.spatial #home #cityStart {
+  font: 850 1em/1.08 var(--body-type);
+  padding: 0.77em 1.45em;
+  min-height: 48px;
+  gap: 0.65em;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+  background: var(--sun);
+  color: var(--print);
+  text-shadow: none;
+  border: clamp(2px, 0.12em, 5px) solid;
+  border-radius: 3em;
+  box-shadow: 0.16em 0.2em 0;
+  transition:
+    transform 0.14s,
+    background-color 0.14s,
+    box-shadow 0.14s;
+}
+.spatial #home #cityStart .icon {
+  color: inherit;
+  width: 0.92em;
+  height: 1em;
+}
+.spatial #home #cityStart[aria-busy='true'] {
+  outline: 2px dashed;
+}
+.spatial #home #cityStart:active:not(:disabled) {
+  transform: translate(0.14em, 0.18em);
+  box-shadow: 0.03em 0.03em 0;
+}
+.spatial #home #vista,
+.spatial #home #miwl {
+  position: relative;
+  inset: auto;
+  grid-area: 2/2/7/3;
+  place-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 100%;
+}
+.spatial #home #vista {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  aspect-ratio: auto;
+  background: none;
+  overflow: visible;
+}
+.spatial #home #vista img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  object-position: center;
+  mask-image: none;
+}
+.spatial #home #miwl {
+  width: 85%;
+  max-height: 85%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 50%;
+}
+.spatial #home #quip {
+  top: 55%;
+  width: max-content;
+  max-width: min(96%, 19em);
+  padding: 0.7em 1.1em;
+  color: var(--print);
+  background: #fffdf6;
+  border: var(--border) solid;
+  border-radius: 1.25em;
+  box-shadow: 0.15em 0.2em;
+  font: 750 clamp(15px, 1.55vw, 24px)/1.2 var(--body-type);
+  text-wrap: balance;
+}
+.spatial #home #quip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 30%;
+  width: 0.86em;
+  height: 0.86em;
+  background: inherit;
+  transform: translateY(-55%) skew(-16deg) rotate(45deg);
+  border-top: inherit;
+  border-left: inherit;
+}
+.spatial #home #thought {
+  --check: clamp(8px, 0.8vw, 14px);
+  display: flex;
+  grid-area: 7/1/8/-1;
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  color: var(--print);
+  text-shadow: none;
+  padding: 0;
+  min-height: clamp(58px, 9.2dvh, 113px);
+  font: 620 clamp(15px, 1.18vw, 22px)/1.24 var(--body-type);
+  letter-spacing: -0.017em;
+}
+.spatial #home #thought::before,
+.spatial #home #thought::after {
+  content: '';
+  background: conic-gradient(var(--print) 25%, transparent 0 50%, var(--print) 0 75%, transparent 0) 0 0 /
+    calc(2 * var(--check)) 100% round no-repeat;
+  height: calc(var(--check) * 2);
+  margin-right: 1em;
+  flex: 1;
+}
+.spatial #home #thought::after {
+  margin-left: 1em;
+  margin-right: 0;
+  transform: rotate(180deg);
+}
+.spatial #home #thought .another {
+  display: block;
+  width: 1.08em;
+  height: 1.08em;
+  transition: transform 0.3s;
+}
+@media (hover: hover) {
+  .spatial #home #editions a:hover .outlink {
+    transform: translate(2px, -2px);
+  }
+  .spatial #home #more:hover {
+    background: var(--print);
+    border-color: var(--print);
+    color: var(--paper);
+  }
+  .spatial #home #cityStart:hover:not(:disabled) {
+    filter: none;
+    transform: translate(-0.04em, -0.08em);
+    background: #ffce42;
+    box-shadow: 0.2em 0.28em 0;
+  }
+  .spatial #home #thought:hover .another {
+    transform: rotate(120deg);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .spatial #home {
+    --cap: min(15vw, 9.2dvh);
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  }
+  .spatial #home .corners {
+    gap: clamp(14px, 4.1vw, 32px);
+    min-height: clamp(58px, 8.7dvh, 100px);
+  }
+  .spatial #home .masthead {
+    width: clamp(76px, 22vw, 135px);
+  }
+  .spatial #home #editions {
+    gap: clamp(10px, 3.8vw, 30px);
+  }
+  .spatial #home #editions a,
+  .spatial #home #more {
+    font-size: clamp(13px, 3.55vw, 20px);
+  }
+  .spatial #home #more {
+    padding: 0.58em 0.9em;
+    min-height: 40px;
+    gap: 0.4em;
+  }
+  .spatial #home .menu {
+    text-align: center;
+  }
+  .spatial #home .menu .title-art {
+    grid-area: 2/1;
+    margin: min(3dvh, 5.5vw) auto 1dvh;
+  }
+  .spatial #home h1 span {
+    display: inline;
+  }
+  .spatial #home h1 .survive {
+    display: block;
+    margin: auto;
+  }
+  .spatial #home #miwl,
+  .spatial #home #vista {
+    grid-area: 3/1;
+  }
+  .spatial #home #openingLine {
+    margin: 1dvh auto 0;
+    font-size: clamp(15px, min(4.9vw, 2.35dvh), 25px);
+  }
+  .spatial #home .menu .actions {
+    justify-content: center;
+    font-size: clamp(17px, min(5.4vw, 2.9dvh), 27px);
+    margin-top: 2dvh;
+  }
+  .spatial #home #cityStart {
+    padding: 0.74em 1.8em;
+  }
+  .spatial #home .start-buttons::after {
+    display: none;
+  }
+  .spatial #home #thought {
+    grid-row: 6;
+    --check: clamp(6px, 1.6vw, 10px);
+    margin-top: 1.6dvh;
+    min-height: max(52px, 7dvh);
+    font-size: clamp(12px, 3.22vw, 18px);
+  }
+  .spatial #home #thought::before,
+  .spatial #home #thought::after {
+    margin: 0;
+  }
+  .spatial #home #noteText {
+    max-width: 76%;
+  }
+}
+@media (max-width: 650px) and (min-aspect-ratio: 9/10) {
+  .spatial #home .start-buttons::after {
+    display: none;
+  }
+  .spatial #home .corners,
+  .spatial #home #editions {
+    gap: 3vw;
+  }
+  .spatial #home #more,
+  .spatial #home #editions a {
+    font-size: 13px;
+  }
+  .spatial #home .menu .actions {
+    font-size: clamp(13px, 3vw, 17px);
+  }
+}
+@media (max-width: 375px) {
+  .spatial #home .masthead {
+    width: 21vw;
+  }
+  .spatial #home #more {
+    padding: 0.5em 0.68em;
+  }
+  .spatial #home #editions .outlink {
+    display: none;
+  }
+  .spatial #home #editions a {
+    font-size: 12px;
+  }
+}
+@media (min-aspect-ratio: 9/10) and (max-height: 560px) {
+  .spatial #home {
+    --cap: min(9.7vw, 13.9dvh);
+    --space: 3.25dvh;
+  }
+  .spatial #home .corners {
+    min-height: max(46px, 13.5dvh);
+  }
+  .spatial #home .masthead {
+    width: clamp(76px, 22dvh, 116px);
+  }
+  .spatial #home #more {
+    min-height: 35px;
+    padding: 0.47em 0.94em;
+  }
+  .spatial #home #editions a,
+  .spatial #home #more,
+  .spatial #home #openingLine {
+    font-size: clamp(12px, min(2.5vw, 3.5dvh), 16px);
+  }
+  .spatial #home .menu .actions {
+    font-size: clamp(14px, 3.8dvh, 18px);
+  }
+  .spatial #home #cityStart {
+    min-height: 40px;
+    padding: 0.52em 1.18em;
+  }
+  .spatial #home #thought {
+    min-height: 41px;
+    font-size: 12px;
+    --check: 6px;
+  }
+}
+@media (max-width: 640px) and (min-aspect-ratio: 9/10) {
+  .spatial #home #cityStart {
+    font-size: min(1em, 3vw);
+    padding-inline: 0.85em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spatial #home * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .spatial #home #vista {
+    transform: none !important;
+  }
+}
+/* The menu belongs to the front cover. Interior game panels keep their night theme. */
+.spatial #moreDialog {
+  --gold: var(--print);
+  --cream: var(--print);
+  color: var(--print);
+  background: var(--paper) url(art/paper.svg);
+  border: 3px solid;
+  border-radius: 20px;
+  box-shadow: 5px 6px;
+  font-family: var(--body-type);
+  scrollbar-color: var(--print) transparent;
+}
+.spatial #moreDialog::backdrop {
+  background: #24150877;
+  backdrop-filter: blur(4px);
+}
+.spatial #moreDialog h2 {
+  text-align: left;
+  font:
+    400 2.25em/1 Anton,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+}
+.spatial #moreDialog :is(button, a, small) {
+  font-family: inherit;
+  letter-spacing: -0.02em;
+}
+.spatial #moreDialog small {
+  font-size: 0.78em;
+  letter-spacing: 0.12em;
+  margin-top: 1em;
+  margin-bottom: 0.32em;
+}
+.spatial #moreDialog .menuGrid :is(button, a) {
+  justify-content: flex-start;
+  padding: 0.54em 0.22em;
+  border: 0;
+  border-bottom: 1px solid #251d184d;
+  text-align: left;
+  background: transparent;
+  border-radius: 0;
+  font-weight: 700;
+  filter: none;
+  text-wrap: pretty;
+}
+.spatial #moreDialog .dot {
+  background: var(--tomato);
+  box-shadow: none;
+}
+.spatial #moreDialog .total img {
+  width: 1.15em;
+  margin: 0;
+  filter: brightness(0.4);
+}
+.spatial #moreDialog #survivalStart {
+  color: var(--print);
+  border: 2px solid;
+  background: transparent;
+  border-radius: 30px;
+  font-family: inherit;
+  margin-top: 0.9em;
+}
+.spatial #moreDialog :is(.menuFoot, .menuTools) {
+  border-color: var(--print);
+}
+.spatial #moreDialog .menuTools {
+  margin-top: 0.25em;
+  border-top: 0;
+}
+.spatial #moreDialog .round {
+  color: var(--print);
+  border: 2px solid;
+  box-shadow: none;
+  background: none;
+  backdrop-filter: none;
+}
+.spatial #moreDialog .close {
+  width: 40px;
+  height: 40px;
+}
+.spatial #moreDialog #help {
+  filter: none;
+  padding: 0;
+}
+.spatial #moreDialog .menuFoot :is(#disclaimer, #homeSocialLinks a) {
+  color: var(--print);
+  filter: none;
+}
+.spatial #moreDialog #survivalStart span {
+  color: inherit;
+}
+.spatial #moreDialog :is(button, a):focus-visible {
+  outline-color: #175dc2;
+}
+@media (max-height: 650px) {
+  .spatial #moreDialog {
+    padding-block: 17px 6px;
+  }
+  .spatial #moreDialog .menuGrid {
+    row-gap: 4px;
+  }
+  .spatial #moreDialog .menuTools {
+    padding-top: 0.4em;
+  }
+  .spatial #moreDialog .menuFoot {
+    padding-top: 0.25em;
+    margin-top: 0.45em;
+  }
+}
+@media (hover: hover) {
+  .spatial #moreDialog :is(.round, #survivalStart):hover {
+    background: var(--sun);
+  }
+  .spatial #moreDialog :is(.menuGrid, .menuFoot, .menuTools) :is(a, button:not(.round)):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+}

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff5df">
+<title>Miwl – Survive Corporate Life</title>
+<meta property="og:title" content="Miwl – Survive Corporate Life">
+<meta property="og:description" content="You’re 23. It’s your first day. Your boss stole your slide. Race through Harbour City and get it back before the meeting.">
+<meta property="og:image" content="https://playmiwl.com/art/miwl-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Miwl – Survive Corporate Life. An owl races to his first meeting with a leaking coffee and a briefcase full of charts.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Start your first job as Miwl, a 23-year-old owl. Survive office politics, negotiate a raise, switch companies or hire your friends and start a business in Harbour City.">
+<link rel="icon" href="owl.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="office.css">
+<link rel="stylesheet" href="roam.css">
+<link rel="stylesheet" href="colleagues.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="appraisal.css">
+<link rel="stylesheet" href="career.css">
+<link rel="stylesheet" href="tenure.css">
+<link rel="stylesheet" href="wallet.css">
+<link rel="stylesheet" href="bills.css">
+<link rel="stylesheet" href="after.css">
+<link rel="stylesheet" href="agenda.css">
+<link rel="stylesheet" href="carpool.css">
+<link rel="stylesheet" href="ride-talk.css">
+<link rel="stylesheet" href="alliances.css">
+<link rel="stylesheet" href="plots.css">
+<link rel="stylesheet" href="fallout.css">
+<link rel="stylesheet" href="reconcile.css">
+<link rel="stylesheet" href="pressure.css">
+<link rel="stylesheet" href="survival.css">
+<link rel="stylesheet" href="employment.css">
+<link rel="stylesheet" href="venture.css">
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="city-mobile.css">
+<link rel="stylesheet" href="comic.css">
+<link rel="stylesheet" href="city-comic.css">
+<link rel="stylesheet" href="report-comic.css">
+<link rel="modulepreload" href="game.mjs">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="three/world.mjs">
+<link rel="modulepreload" href="three/roam-view.mjs">
+</head>
+<body class="spatial">
+<main id="home" class="scene">
+  <picture id="vista">
+    <source media="all" id="officeArt" srcset="art/late.webp">
+    <source media="(min-aspect-ratio: 9/10) and (max-aspect-ratio: 7/5)" srcset="art/square.webp">
+    <source media="(max-aspect-ratio: 1/1)" srcset="art/portrait.webp">
+    <img src="art/menu.webp" fetchpriority="high" alt="Miwl sprints to work in red sneakers, spilling coffee as charts fly out of his briefcase.">
+  </picture>
+  <canvas id="fireflies" aria-hidden="true"></canvas>
+  <header class="corners">
+    <img class="masthead" src="art/miwl-wordmark.svg" alt="Miwl" width="154" height="54">
+    <nav id="editions" aria-label="Earlier games">
+      <a href="classic/" id="original" aria-label="Play the original One More Try" title="Where it all began"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>Original<svg class="outlink" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg></a>
+      <a href="https://one-more-trie.vercel.app/" id="secondGame" aria-label="Play the 2D game">2D game<svg class="outlink" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3.5 3H13v9.5"/></svg></a>
+    </nav>
+    <button id="more" class="glass" aria-haspopup="dialog" aria-controls="moreDialog"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+  </header>
+  <div class="menu">
+    <div class="title-art">
+      <p class="kicker"><span id="kickerText">A 3D office comedy</span></p>
+      <h1 aria-label="Miwl – Survive Corporate Life"><span class="survive">Survive</span> <span>Corporate</span> <span class="life">Life.</span></h1>
+      <div class="stars left-stars"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg></div><div class="stars right-stars"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg></div>
+    </div>
+    <p id="openingLine">Day one. Your boss stole your slide.<br>Get it back before the meeting.</p>
+    <div class="actions">
+      <div class="start-buttons">
+        <button class="primary" id="cityStart"><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg><span id="cityPlayTitle">Start 3D career</span></button>
+        <button class="primary" id="play"><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg><span><span id="playText">Play</span><span id="edition" hidden> 3D</span></span></button>
+      </div>
+    </div>
+    <button id="thought" title="Another note from Miwl">
+      <span id="noteText" aria-live="polite">“Try, break it, learn, repeat until it works.”</span>
+      <svg class="another" aria-hidden="true" viewBox="0 0 20 20"><path d="M17.8 2.8v5.3h-5.2M2.2 17.2v-5.3h5.2M2.9 7A7.5 7.5 0 0 1 17.7 8M17.1 13A7.5 7.5 0 0 1 2.3 12"/></svg>
+    </button>
+  </div>
+  <button id="miwl" aria-label="Say hello to Miwl"><span hidden id="quip" aria-live="polite"></span></button>
+  <dialog id="moreDialog" aria-labelledby="moreTitle">
+    <button class="round close" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+    <h2 id="moreTitle">Game menu</h2>
+    <div id="workLinks" hidden>
+      <small>My career</small>
+      <div class="menuGrid">
+        <button id="officeHook" hidden aria-label="Story inbox · Miwl’s career"><svg class="icon" aria-hidden="true"><use href="icons.svg#mail"/></svg>Story inbox</button>
+        <button id="jobsShortcut" aria-haspopup="dialog" aria-controls="jobDialog"><svg class="icon" aria-hidden="true"><use href="icons.svg#briefcase"/></svg>Job offers &amp; startup</button>
+      </div>
+      <button id="survivalStart" aria-haspopup="dialog">Desk challenge <span>↗</span></button>
+    </div>
+    <small>Arcade</small>
+    <nav class="menuGrid" aria-label="Adventure"><button id="map"><svg class="icon" aria-hidden="true"><use href="icons.svg#map"/></svg>Level map</button><button id="collection"><svg class="icon" aria-hidden="true"><use href="icons.svg#chest"/></svg>Collection</button><a id="view" href="?view=3d" hidden>3D World</a>
+      <button id="daily" class="glass daily"><svg class="icon" aria-hidden="true"><use href="icons.svg#race"/></svg>Daily race<span class="dot" id="dailyDot"></span></button>
+      <button class="glass daily" id="bosses" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="icons.svg#crown"/></svg>Boss battles</button>
+      <button class="total glass" id="total" title="Feather rewards"><img src="art/feather.svg" alt="Golden feathers"><b id="featherCount">0</b><span>/ 27</span></button>
+      <button id="skyRush" hidden title="Fly between the skyscrapers"><svg viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M3 21Q9 8 30 2C25 12 20 11 14 14L25 11Q22 16 11 18L19 17Q16 22 7 21L1 27Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M25 20v6m-3-3h6M9 2v5M6.5 4.5h5"/></svg>Sky Rush</button>
+      <button id="meet" class="glass" hidden title="Explore Miwl in 3D (C)" aria-label="View Miwl in 360 degrees"><svg width="24" height="19" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="9.4" r="5.8"/><path d="M5 7c-7 2-4 8 8 8s15-6 8-8M9 12l4 3-4 3"/></svg>Miwl 360°</button>
+    </nav>
+    <div class="menuTools">
+      <button class="help" id="help" aria-label="How to play"><svg class="icon" aria-hidden="true"><use href="icons.svg#help"/></svg><span>How to play</span></button>
+      <button id="sound" class="round" aria-label="Mute sound" title="Mute sound"><svg class="icon" aria-hidden="true"><use href="icons.svg#sound"/></svg></button>
+      <button id="settings" class="round" aria-label="Settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="icons.svg#gear"/></svg></button>
+      <button id="full" class="round" aria-label="Full screen" title="Full screen"><svg class="icon" aria-hidden="true"><use href="icons.svg#expand"/></svg></button>
+    </div>
+    <div class="menuFoot">
+      <nav id="homeSocialLinks" aria-label="Find me online">
+        <a href="https://www.linkedin.com/in/jasmeetsinghdhillon2729/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="icons.svg#linkedin"/></svg><span>LinkedIn</span></a>
+        <a href="https://www.instagram.com/aekam27/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg class="icon" aria-hidden="true"><use href="icons.svg#instagram"/></svg><span>Instagram</span></a>
+      </nav>
+      <button class="round" id="disclaimer" aria-label="Disclaimer" aria-haspopup="dialog" aria-controls="disclaimerDialog" title="Disclaimer"><svg class="icon" aria-hidden="true"><use href="icons.svg#info"/></svg><span>Disclaimer</span></button>
+    </div>
+  </dialog>
+</main>
+<section id="city" class="scene" tabindex="-1" aria-label="Harbour City open world" hidden>
+  <div id="cityLook"></div>
+  <div id="oooAim" aria-hidden="true" hidden></div>
+  <div id="oooPanel" hidden>
+    <button id="oooFire" aria-label="Fire at highlighted character (X)"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v7m0 8v7M1 12h7m8 0h7"/></svg> Fire <kbd>X</kbd></button>
+    <div><strong id="oooLabel">OOO · Armed</strong><div class="oooMeters"><span id="oooAmmo"></span><span id="oooHeat" aria-label="Alert level">☆☆☆</span></div></div>
+    <button id="oooOff" title="Holster and turn off OOO" aria-label="Turn off OOO">×</button>
+  </div>
+  <svg id="speedInk" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+  <div id="cityInk" aria-hidden="true" hidden><b></b></div>
+  <button id="rideBike" class="rideTag" hidden><kbd>1</kbd>Bike</button>
+  <button id="driveCar" class="rideTag" hidden><kbd>2</kbd>Car</button>
+  <header id="cityInfo">
+    <div id="cityPlace"><small id="cityMode"></small><strong id="cityName"></strong><span id="cityLimit" hidden></span></div>
+    <button id="cityWeek" aria-label="Miwl’s notebook (N)"><span id="cityDay"></span><strong id="cityStory"></strong></button>
+    <div id="cityTools">
+      <button id="openWallet" aria-label="Wallet and bills (B)" title="Wallet and bills (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M20 10V7H5a2 2 0 0 1-.3-4L16 2v5M3 5v14q0 2 2 2h15v-5"/><path d="M22 10h-6a3 3 0 1 0 0 6h6Z"/><circle cx="16.3" cy="13" r=".6"/></svg><span id="cashAmount">₹0</span></button>
+      <button id="openInbox" aria-label="Story inbox (I)"><svg class="icon" aria-hidden="true"><use href="icons.svg#mail"/></svg><span>Inbox</span></button>
+      <button id="cityMore" aria-label="More actions" aria-controls="cityQuick" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.6" height="7.6" rx="2.2"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="2.2"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="2.2"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="2.2"/></svg></button>
+    <button id="cityPause" aria-label="Map and pause (M)"><svg class="icon" aria-hidden="true"><use href="icons.svg#map"/></svg>Map <kbd>M</kbd></button></div>
+  </header>
+  <nav id="cityQuick" aria-label="Career and city shortcuts" hidden></nav>
+  <div id="cityPursuit" hidden>
+    <div id="rearMirror" aria-hidden="true"><span id="patrolCharge"></span><b id="patrolGap"></b></div>
+    <strong id="patrolOrder" role="status"></strong><span id="patrolHint"></span>
+    <i aria-hidden="true"></i>
+  </div>
+  <div id="cityPolice" role="status" hidden>
+    <small>East Precinct</small><strong id="cityViolation"></strong><span id="cityPenalty"></span>
+    <i aria-hidden="true"></i>
+  </div>
+  <button id="dayClock" aria-label="Clock, meetings and sleep (H)" title="Meetings and sleep (H)">
+    <i aria-hidden="true"></i><span><strong id="dayTime"></strong><small id="dayNext"></small></span><kbd>H</kbd>
+  </button>
+  <button id="openPool" title="Arrange a carpool (R)" aria-label="Carpool (R)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 5q.5-1.5 2-1.5h10q1.5 0 2 1.5l2 5 1 1v7a1.5 1.5 0 0 1-3 0v-1H5v1a1.5 1.5 0 0 1-3 0v-7l1-1zm.25 5h13.5l-1.6-4.5H6.85zM5 12v2.4h3V13zm14 0-3 1v1.4h3z" fill-rule="evenodd"/></svg><span id="poolLabel">Carpool</span> <kbd>R</kbd></button>
+  <button id="plotBadge" hidden title="Open case file"><svg class="icon" aria-hidden="true"><use href="icons.svg#mail"/></svg><span id="plotLead"></span></button>
+  <button id="cityRadar" aria-label="Open district map"><canvas id="cityCompass" width="360" height="360"></canvas></button>
+  <button id="openAfter" title="After hours, Miwl’s story and police file (G)" aria-label="After hours (G)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4.2 21 2v13a4 4 0 1 1-2-3.46v-5L12 8v10a4 4 0 1 1-2-3.46Z"/></svg>After hours <kbd>G</kbd></button>
+  <section id="afterGame" hidden aria-label="After hours activity">
+    <div class="nightHead"><div><small id="nightSpot"></small><strong id="nightScore"></strong></div><button id="nightLeave">Leave</button></div>
+    <div class="nightControls">
+      <strong id="nightCue"></strong>
+      <div id="nightBeat"><i></i><b></b></div>
+      <div id="nightFeedback"></div>
+      <div class="lastCall" id="lastCall" hidden>
+        <button id="barReturn">Back to bar</button><button id="nightSleep">Ride home</button>
+      </div>
+      <button id="nightInvite" hidden>Take the shuttle to the after-party →</button>
+      <div class="nightMoves"><button id="night0"></button><button id="night1"></button><button id="night2"></button></div>
+    </div>
+  </section>
+  <div id="cityTask"><strong id="cityGoal"></strong><span id="cityHint"></span>
+    <div id="workTrack" hidden aria-hidden="true"><span id="workZone"></span><i id="workCursor"></i></div>
+    <div id="pitchTimer" hidden aria-hidden="true"><span></span></div>
+    <button id="shiftPing" hidden aria-haspopup="dialog">First day →</button>
+    <div id="cityRace" hidden><strong id="raceGap"></strong><span id="raceMarker"></span><progress id="raceMeter" max="1"></progress></div>
+  </div>
+  <button id="leaveDesk" hidden>Stand up <kbd>Esc</kbd></button>
+  <div id="cityNotice" role="status" hidden></div>
+  <section id="rideChat" hidden aria-label="In the car">
+    <div class="cabinMessage">
+      <header>
+        <i id="ridePortrait" class="badgePhoto" aria-hidden="true"></i>
+        <div><small id="rideTopic"></small><strong id="rideSpeaker"></strong></div>
+        <button id="rideAudio" aria-pressed="false" title="Hear passengers speak with a device voice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+          <span id="voiceState">Voice off</span>
+        </button>
+      </header>
+      <div aria-live="polite" aria-atomic="true"><p id="miwlSaid" hidden></p><p id="rideLine"></p></div>
+      <div id="rideThread" hidden role="group" aria-label="Passenger dialogue. Select a line to hear it again."></div>
+      <span id="rideChange" aria-live="polite" hidden></span>
+    </div>
+    <div id="rideChoices" role="group" aria-label="What will Miwl say?">
+      <button id="rideSay0"><kbd>1</kbd><span></span></button>
+      <button id="rideSay1"><kbd>2</kbd><span></span></button>
+      <button id="rideSay2"><kbd>3</kbd><span></span></button>
+    </div>
+    <footer>
+      <button id="rideListen"><kbd>T</kbd><span>Reply</span></button>
+      <button id="rideOther" hidden></button>
+      <button id="rideSwitch" hidden></button>
+    </footer>
+  </section>
+  <button id="rideReport" hidden aria-label="See what reached the office" aria-live="polite">
+    <small id="rideReportTitle"></small><span id="rideReportLine"></span><strong id="rideReportAction"></strong>
+  </button>
+  <aside id="cityBanter" hidden aria-live="polite" aria-atomic="true"><b id="banterName"></b><span id="banterLine"></span></aside>
+  <div id="hallReplies" role="group" aria-label="Reply in the hallway" hidden>
+    <button id="replyOne"><kbd>1</kbd><span id="hallFirst"></span></button>
+    <button id="replyTwo"><kbd>2</kbd><span id="hallSecond"></span></button>
+  </div>
+  <button id="talkNearby" hidden><i class="badgePhoto" aria-hidden="true"></i><span id="talkName"></span><kbd>T</kbd></button>
+  <div id="talkMarker" hidden aria-hidden="true"></div>
+  <div id="cityKeys"><span id="cityMove"></span><span id="cityExtra"></span></div>
+  <div id="cityStick" aria-label="Move"><i></i></div>
+  <div id="cityButtons">
+    <button id="cityBoost" data-hold="boost">Sprint</button>
+    <button id="cityDown" data-hold="down">Dive</button>
+    <button id="cityUp" data-hold="up">Climb</button>
+    <button id="cityFly"><kbd>F</kbd><span id="cityFlyLabel">Fly</span></button>
+    <button id="cityAct"><kbd>E</kbd><span id="cityActLabel">Jump</span></button>
+  </div>
+  <article id="cityMeeting" hidden>
+    <small id="cityContact"></small><h2 id="cityTitle"></h2>
+    <blockquote id="speech"></blockquote><p id="cityBrief"></p>
+    <section id="ceoVotes" aria-live="polite" hidden></section>
+    <section id="panelVotes" aria-live="polite" hidden></section>
+    <button class="openJobs" id="jobMeeting" aria-haspopup="dialog" hidden>Job offers &amp; startup →</button>
+    <button id="shiftMeeting" hidden aria-haspopup="dialog">My survival report ↗</button>
+    <button id="meetingPressure" hidden></button>
+    <aside id="meetingVoices" aria-label="Coworkers in this meeting" hidden></aside>
+    <section id="careerWork" aria-label="After the appraisal" hidden>
+      <section id="careerStats" aria-live="polite"></section>
+      <section id="careerBoard"></section>
+      <section id="careerActions"><button id="clearWork">Clear</button><button id="submitWork"></button></section>
+    </section>
+    <section id="tenureWork" aria-label="Current review period" hidden>
+      <section id="tenureStats" aria-live="polite"></section>
+      <section id="sprintBoard" aria-label="Plan workdays"></section>
+      <section id="sprintActions"><button id="clearDays">Clear</button><button id="fileDays"></button></section>
+    </section>
+    <section id="replyList" aria-label="Choose a reply"></section>
+    <section id="techLab" hidden>
+      <div id="incidentChart"><small>Failed payments</small><b>51%</b>
+      <svg viewBox="0 0 310 60" role="img" aria-label="Payments stable until 5:54, then failures rise to 51 percent">
+        <path d="M0 54H310M0 29H310M0 4H310" stroke="#94bec8" opacity=".2"/>
+        <path d="M0 54L20 52L40 54L66 53L95 55L112 53L130 54L147 41L163 15L185 26L201 10L220 21L240 19L260 8L281 10L310 4V60H0Z" fill="#ff91712f"/>
+        <path d="M0 54L20 52L40 54L66 53L95 55L112 53L130 54L147 41L163 15L185 26L201 10L220 21L240 19L260 8L281 10L310 4" stroke="#ff957a" stroke-width="3" fill="none"/>
+        <path d="M130 1V60" stroke="#ffeaab" stroke-dasharray="3 3"/>
+      </svg><section><span>5:45</span><strong>5:54 · First failure</strong><span>5:59</span></section></div>
+      <div id="demoPhone"><small>Test store</small><b id="demoSignal"></b><strong id="demoProduct">Harbour Roast × 1</strong><span id="demoQueue"></span></div>
+      <p id="labHint" aria-live="polite"></p><section id="labButtons"></section>
+    </section>
+    <section id="casework" hidden>
+      <label for="cutoff">Booking closes at <output id="cutoffTime" for="cutoff"></output></label>
+      <input type="range" id="cutoff" min="0" max="6" step="1" value="0">
+      <p id="testResult" role="status"></p>
+      <button id="testBooking">Run test</button>
+    </section>
+    <button id="followWork" hidden><span><small id="followNote"></small><span id="followMessage"></span><b id="followTitle"></b></span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg></button>
+    <div><button id="cityDecline">Stand up</button><button id="citySide">Delivery</button><button id="reviewWeek">See your week</button><button id="cityAccept">Take delivery</button></div>
+  </article>
+  <div id="cityMap" hidden>
+    <div class="atlas" role="dialog" aria-labelledby="cityMapTitle" aria-modal="true">
+      <header><div><small id="cityProgress"></small><h2 id="cityMapTitle">Harbour City</h2></div><button id="cheatPrompt" aria-controls="cheatForm" aria-expanded="false">Cheats</button><button id="cityResume">Resume ▶</button></header>
+      <form id="cheatForm" hidden>
+        <label for="cheatEntry">Cheat code</label>
+        <input id="cheatEntry" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+        <button type="submit">Apply</button>
+        <small id="cheatResult" role="status">Codes last until you quit or reload.</small>
+      </form>
+      <div class="city-chart">
+        <div id="cityPlan"><canvas width="1314" height="828" id="cityRoads"></canvas></div>
+        <div id="cityGuide">
+          <strong id="cityRoute"></strong><p id="cityRouteHint"></p>
+          <button id="cityTrack">Follow the week</button>
+          <button class="openJobs" id="jobMap" aria-haspopup="dialog">Job offers &amp; startup →</button>
+          <button id="shiftMap" aria-haspopup="dialog">My survival report ↗</button>
+          <button id="cityCancel" hidden>Leave delivery</button>
+          <ul id="cityPlaces"></ul>
+          <p id="cityLegend">▲ Miwl　 <b>●</b> Car　 <em>●</em> Bike　 ✓ Delivered</p>
+        </div>
+      </div>
+      <footer><button id="cityHome">Save &amp; quit</button><button id="cityBook">Notebook</button><span id="cityHow"></span></footer>
+    </div>
+  </div>
+</section>
+<section id="arcade" aria-label="Miwl’s adventure" class="scene" hidden>
+  <canvas id="game" tabindex="0" aria-label="Use the arrows or A and D to move, Space to jump. P pauses."></canvas>
+  <header class="corners hud">
+    <div class="stage">
+      <small id="world"></small><b id="levelLabel"></b>
+      <div class="details"><span id="attemptCount"></span><span id="time"></span><span id="place"></span></div>
+    </div>
+    <div class="feathers glass" id="picks" role="img"></div>
+    <div class="tools"><button id="retry" class="round" aria-label="Retry (R)" title="Retry (R)"><svg class="icon" aria-hidden="true"><use href="icons.svg#retry"/></svg></button><button id="pause" class="round" aria-label="Pause (P)" title="Pause (P)"><svg class="icon" aria-hidden="true"><use href="icons.svg#pause"/></svg></button></div>
+  </header>
+  <button id="orbit" class="glass" title="360° view (C)" aria-label="View the characters in 360 degrees" hidden>
+    <svg width="25" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="9.4" r="5.8"/><path d="M5 7c-7 2-4 8 8 8s15-6 8-8M9 12l4 3-4 3"/></svg>360°<span> view</span>
+  </button>
+  <section id="showcase" aria-label="Character viewer" hidden>
+    <strong id="modelName" aria-live="polite"></strong>
+    <div id="poses" role="group" aria-label="Miwl animations" hidden>
+      <button data-pose="idle">Idle</button><button data-pose="run">Run</button>
+      <button data-pose="fly">Fly</button><button data-pose="pilot">Aviator</button>
+    </div>
+    <span id="orbitHint">Drag to rotate · Scroll or use + / − to zoom</span>
+    <div>
+      <button id="otherModel" class="glass"></button>
+      <button id="switchModel" class="glass" hidden></button>
+      <button id="leaveView" class="primary">Back to fight</button>
+    </div>
+  </section>
+  <div id="pointer" hidden aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 10L34 20 4 30 11 20Z"/></svg></div>
+  <div id="route" aria-hidden="true"><b></b><i></i></div>
+  <div id="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <div class="sr-only" role="status" id="bossSays"></div>
+  <div id="cue" role="status" hidden></div>
+  <div class="guide" id="guide"><strong id="tip"></strong><span id="hint"></span></div>
+  <div id="raceStatus" hidden><strong id="speed"></strong><span id="speedUnit">km/h</span><small id="boostText">Turbo</small><div><i id="boost"></i></div></div>
+  <div class="touch" id="touch">
+    <button id="stick" aria-label="Drag to move or steer"><i></i></button>
+    <div><button id="left" aria-label="Move left"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg></button><button id="right" aria-label="Move right"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg></button></div>
+    <button id="jump">Jump</button>
+  </div>
+  <button id="dash" class="glass" hidden aria-label="Wing dash (Shift)" title="Dash in your direction of movement (Shift)"><kbd>Shift</kbd><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2L10 10 2 18M12 2L20 10 12 18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6"/></svg>Dash</button>
+  <button id="power" class="glass" title="Moonshield (F)" aria-label="Use Moonshield (F)"><kbd>F</kbd><svg class="icon" aria-hidden="true"><use href="icons.svg#shield"/></svg><span id="powerName">Moonshield</span><b id="charge"></b></button>
+  <div class="controls" id="keys"></div>
+  <div id="overlay" hidden>
+    <section class="panel result" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" tabindex="-1">
+      <small id="eyebrow"></small>
+      <h2 id="overlayTitle"></h2>
+      <div id="score"></div>
+      <p id="summary"></p><p id="quote"></p>
+      <button id="copyRace" class="secondary" hidden>Copy challenge link</button>
+      <input id="raceURL" aria-label="Race challenge link" readonly hidden>
+      <button id="winReward" class="secondary" hidden>Open your mystery envelope</button>
+      <button class="primary" id="primaryAction"></button>
+      <div class="row">
+        <button id="again"><svg class="icon" aria-hidden="true"><use href="icons.svg#retry"/></svg>Retry</button><button id="options"><svg class="icon" aria-hidden="true"><use href="icons.svg#gear"/></svg>Settings</button>
+        <button id="moreBosses" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#crown"/></svg>Rivals</button>
+        <button id="back"><svg class="icon" aria-hidden="true"><use href="icons.svg#home"/></svg>Menu</button>
+      </div>
+      <nav id="winSocialLinks" class="social" aria-label="Find me online" hidden><a href="https://www.instagram.com/aekam27/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">Instagram ↗</a><a href="https://www.linkedin.com/in/jasmeetsinghdhillon2729/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
+    </section>
+  </div>
+</section>
+<dialog id="jobDialog" aria-labelledby="jobHeading">
+  <button id="jobClose" data-close class="round close" aria-label="Close job offers">×</button>
+  <header><small id="jobEmployer"></small><h2 id="jobHeading">Job offers</h2></header>
+  <nav id="jobNav" aria-label="Manage career">
+    <button id="jobGrowth" hidden>Growth</button><button id="jobTeam">Hire friends</button>
+    <button id="jobOpportunities">Offers</button><button id="jobLedger">History</button>
+  </nav>
+  <button id="jobBack" hidden>← Back</button>
+  <section id="jobPanel" tabindex="-1"></section>
+</dialog>
+<dialog id="survivalDialog" aria-labelledby="shiftLabel">
+  <div id="shiftStudio" aria-hidden="true"><span id="shotLabel"></span><span id="shiftTrust" hidden></span></div>
+  <div id="shiftPaper">
+  <header id="shiftTop" tabindex="-1">
+    <span id="shiftLabel">Day one</span><span id="shiftRound"></span>
+    <button id="shiftVoice" aria-pressed="false" title="Read dialogue aloud with your device voice">Voice off</button>
+    <button id="shiftClose" aria-label="Close and return to game" title="Close">×</button>
+  </header>
+  <div id="shiftBar" aria-hidden="true"></div>
+  <section id="survivalContent" tabindex="-1" aria-live="polite"></section>
+  </div>
+</dialog>
+<dialog id="storyInbox" aria-labelledby="inboxTitle">
+ <button data-close class="round close" aria-label="Close inbox"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+ <small>Harbour City · Work messages</small>
+ <h2 id="inboxTitle">Miwl’s inbox</h2>
+ <button class="openJobs" id="jobInbox" aria-haspopup="dialog">Job offers &amp; startup →</button>
+ <button id="tenureRoute" hidden>
+   <svg class="icon" aria-hidden="true"><use href="icons.svg#crown"/></svg>
+   <section><small id="tenureLabel"></small><strong id="tenureTitle"></strong><span id="tenureHint"></span></section>
+   <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+ </button>
+ <section id="careerCard" aria-labelledby="careerTitle">
+  <svg class="icon" aria-hidden="true"><use href="icons.svg#crown"/></svg>
+  <section>
+    <header><small>Performance appraisal</small><b id="careerCount"></b></header>
+    <strong id="careerTitle"></strong>
+    <span id="careerHint"></span>
+    <section id="careerPath" aria-hidden="true"><i></i><i></i><i></i></section>
+    <button id="appraisalRoute" hidden></button>
+  </section>
+ </section>
+ <button id="careerRoute" hidden>
+   <i aria-hidden="true"></i>
+   <section><small id="careerRouteLabel"></small><strong id="careerRouteTitle"></strong><span id="careerRouteHint"></span></section>
+   <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+ </button>
+ <section id="storyList"></section>
+ <p id="inboxHint"></p>
+</dialog>
+<dialog id="coworkerDialog" aria-labelledby="workerName" aria-describedby="workerLine">
+  <button data-close class="round close" aria-label="End conversation"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <header>
+    <i class="badgePhoto" id="workerPhoto" aria-hidden="true"></i>
+    <div><small id="workerRole"></small><h2 id="workerName"></h2></div>
+    <div id="trustLevel"><b id="trustLabel"></b><div id="trustMeter" role="meter" aria-label="Trust" aria-valuemin="-4" aria-valuemax="4"><i></i></div></div>
+  </header>
+  <div aria-live="polite" aria-atomic="true">
+    <p id="workerLine"></p>
+    <p id="workerResult" hidden></p>
+  </div>
+  <div id="workerReplies">
+    <button id="workerFirst"><kbd>1</kbd><span></span></button>
+    <button id="workerSecond"><kbd>2</kbd><span></span></button>
+  </div>
+  <button id="workerRepair" hidden></button>
+  <details id="speakFreely">
+   <summary>Speak freely · Joke, swear or fight</summary>
+   <p id="speakResult" role="status"></p>
+   <button id="sayJoke"></button>
+   <button id="saySwear"></button>
+   <button id="startFight">Start a fight · Arrest · ₹8,000 · Trust −3</button>
+   <small>Win or lose, the police file a case. One HR finding blocks promotion in your next three-week review. Two can get you fired.</small>
+  </details>
+  <div id="workerFooter">
+    <span id="workerHint"></span>
+    <button id="workerNext" hidden>Next coworker →</button>
+    <button id="workerDone" hidden>Back to work</button>
+  </div>
+</dialog>
+<dialog id="caseDialog" aria-labelledby="caseTitle">
+ <button class="round close" data-close aria-label="Close case file"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+ <header><small id="caseLabel"></small><h2 id="caseTitle"></h2></header>
+ <div id="caseBody"></div>
+ <button id="caseClose"></button>
+</dialog>
+<dialog id="afterDialog" aria-labelledby="afterTitle">
+  <button data-close class="round close" aria-label="Back to the city"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <header><small id="afterKicker"></small><h2 id="afterTitle"></h2></header>
+  <nav id="afterTabs" aria-label="After hours">
+    <button id="todayTab">Today</button><button id="nightPlaces">Eastbank</button><button id="nightStory">My story</button><button id="nightPolice">Police file</button>
+  </nav>
+  <div id="afterBody"></div>
+</dialog>
+<dialog id="walletDialog" aria-labelledby="walletTitle">
+  <button data-close class="round close" aria-label="Close wallet"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <header>
+    <small id="walletRole"></small>
+    <h2 id="walletTitle">Miwl’s wallet</h2>
+    <div id="walletFigures">
+      <div><span>Available balance</span><strong id="walletCash"></strong></div>
+      <div><span>Weekly salary</span><strong id="walletSalary"></strong></div>
+    </div>
+  </header>
+  <button class="openJobs" id="jobWallet" aria-haspopup="dialog">Job offers &amp; startup →</button>
+  <div id="walletTabs" role="group" aria-label="Wallet view">
+    <button id="showShop" aria-controls="walletBody">Home &amp; garage</button>
+    <button id="showBills" aria-controls="walletBody">Bills</button>
+    <button id="showSlips" aria-controls="walletBody">Payslips</button>
+  </div>
+  <p id="walletStatus" role="status"></p>
+  <section id="walletBody"></section>
+</dialog>
+<dialog id="weekDialog" aria-labelledby="bookTitle">
+  <button data-close class="round close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small id="bookDay"></small><h2 id="bookTitle">Miwl’s notebook</h2>
+  <p id="bookTip"></p>
+  <button class="openJobs" id="jobBook" aria-haspopup="dialog">Job offers &amp; startup →</button>
+  <button id="shiftBook" aria-haspopup="dialog">My corporate survival report ↗</button>
+  <details id="allianceBook">
+    <summary><strong id="allianceLabel">Office chat</strong><span id="allianceCount"></span></summary>
+    <section id="allianceContent"></section>
+  </details>
+  <button id="nextChapter" hidden></button>
+  <button id="nextPeriod" hidden></button>
+  <section id="tenureNotes" hidden></section>
+  <section id="careerNotes" hidden></section>
+  <details id="reviewBook"><summary id="reviewLabel"></summary>
+    <section id="reviewFile"></section>
+  </details>
+  <details id="contactBook"><summary id="contactCount">Coworkers</summary>
+    <p id="contactTip"></p>
+    <ul id="contactList"></ul>
+  </details>
+  <ol id="logbook"></ol>
+  <p id="bookCount"></p><p id="weekStorage"></p>
+  <button class="primary" id="closeBook">Resume</button>
+  <div class="row"><button id="bookTrack">Follow the week</button><button id="newWeek">Restart week</button></div>
+  <div id="checkWeek" hidden>
+    <p id="resetHint"></p>
+    <div class="row"><button id="keepWeek">Cancel</button><button class="secondary" id="replaceWeek">Start over</button></div>
+  </div>
+</dialog>
+<dialog id="bossDialog" aria-labelledby="bossTitle">
+  <button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>Choose a rival</small><h2 id="bossTitle">Boss battles</h2>
+  <div id="rivals">
+    <button data-boss="bramble"><i aria-hidden="true"></i><span><b>Baron Bramble</b>He sips his tea while Biscuit gives chase.</span><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+    <button data-boss="vesper"><i aria-hidden="true"></i><span><b>Lord Vesper</b>He pulls the strings. Little Pip obeys every order.</span><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+    <button data-boss="byte"><i aria-hidden="true"></i><span><b>Byte</b>This tech whiz spreads lies through the group chat.</span><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+  </div>
+  <p id="bossTally">Survive five rounds. Your adventure stays saved.</p>
+</dialog>
+<dialog id="mapDialog" class="wide"><button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>The adventure</small><h2>Level map</h2>
+  <div id="levelList"></div>
+  <p id="mapNote"></p>
+  <button class="secondary" id="reset"><svg class="icon" aria-hidden="true"><use href="icons.svg#retry"/></svg>Start over</button>
+  <div id="confirm" hidden><p>Restart at level 1? Your feathers, records and cards will stay.</p><div class="row"><button id="cancel">Cancel</button><button class="secondary" id="restart">Restart adventure</button></div></div>
+</dialog>
+<dialog id="collectionDialog"><button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small id="collectionCount"></small><h2>Collection</h2>
+  <div class="treasure"><img src="art/feather.svg" alt=""><strong id="collectionGold"></strong></div>
+  <p>Collect feathers in the adventure to unlock a new trail for Miwl. Choose a color to equip it.</p>
+  <div id="trails"></div>
+  <h3>Cards from Miwl</h3>
+  <p id="cardText"></p>
+  <button class="secondary" id="rewardOpen" hidden></button>
+  <div id="album"></div>
+</dialog>
+<dialog id="challengeDialog">
+  <button data-close class="round close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>A race challenge</small><h2 id="targetTime"></h2>
+  <img id="challengeRide" alt="">
+  <p id="challengeInfo"></p>
+  <button class="primary" id="accept">Start race</button>
+</dialog>
+<dialog id="dailyDialog"><button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>Time trial</small><h2>Daily race</h2>
+  <p>Pick a ride. Race a rival and your fastest ghost on a new course every day.</p>
+  <div id="rides">
+    <button data-vehicle="rally" aria-pressed="true"><img src="art/rally.webp" alt="">Rally car</button>
+    <button data-vehicle="bike" aria-pressed="false"><img src="art/bike.webp" alt="">Dirt bike</button>
+  </div>
+  <p id="dailyBest"></p>
+  <button class="primary" id="race"><svg class="icon" aria-hidden="true"><use href="icons.svg#race"/></svg>Race</button>
+</dialog>
+<dialog id="settingsDialog"><button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>Make it yours</small><h2>Settings</h2>
+  <div class="options">
+   <label>Sound effects<input type="checkbox" id="sfx"></label>
+   <label>Music<input type="checkbox" id="music"></label>
+   <label>Gentle mode<input type="checkbox" id="gentle"></label>
+   <label>Reduced motion<input type="checkbox" id="reduced"></label>
+   <label>Touch controls<input type="checkbox" id="showTouch"></label>
+   <label>Best race ghost<input type="checkbox" id="ghost"></label>
+  </div>
+  <p>Gentle mode gives Miwl a higher jump and more time to take off at a ledge.</p>
+  <button class="secondary" id="fromSettings"><svg class="icon" aria-hidden="true"><use href="icons.svg#help"/></svg>How to play</button>
+</dialog>
+<dialog id="disclaimerDialog" aria-labelledby="disclaimerTitle">
+  <button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>A note from the maker</small>
+  <h2 id="disclaimerTitle">Disclaimer</h2>
+  <p>I used Codex to build this website.</p>
+  <p class="cursor-note">No cursor was hurt in the process.</p>
+  <p>If you’d like to reimburse me for the last three years of Codex and Claude bills, message me for the invoices.</p>
+  <nav class="social" aria-label="Find me online">
+    <a class="secondary" href="https://www.linkedin.com/in/jasmeetsinghdhillon2729/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="icons.svg#linkedin"/></svg>LinkedIn</a>
+    <a class="secondary" href="https://www.instagram.com/aekam27/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="icons.svg#instagram"/></svg>Instagram</a>
+  </nav>
+</dialog>
+<dialog id="helpDialog"><button class="round close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+  <small>A field guide to trying again</small><h2>How to play</h2>
+  <div class="instructions">
+    <div id="officeHelp" hidden>
+      <h3>Survive day one</h3>
+      <p><a href="?view=2d">Open the 2D arcade saved on this site →</a></p>
+      <p>Wake up at Quay Flats. Walk with WASD, the arrows or the stick. Use E or the gold button at the basin, wardrobe and breakfast counter. You can also tap each stop to walk there. Head out, then walk up to your car or bike and press E, or tap your ride.</p>
+      <p>Hold W or push the stick up. Follow the lights to North Gate and press E or tap Park. Go inside, grab the slide from the sofa on the right and take the lift.</p>
+      <p>Walk left to the gold chair. Use E or the gold button to sit and open the laptop. Check three rows in the green band. Coffee is across the aisle. Walk up the middle, jump past Biscuit and sit at the meeting table.</p>
+      <p>Connect your laptop. Tap a chart or aim with A and D and press E. Byte muted you? Unmute three times. Peel Vesper’s name off your work before time runs out. Esc or Stand up lets you leave.</p>
+      <p>For lunch, walk left from the meeting room. Get a tray, walk up to the yellow chair and join the table. Tap each coworker or aim with A and D and press E to share a samosa. You might hear who changed the records.</p>
+      <p>Get back to your car and race Bramble. Find your survival report at the depot, on the map or in your notebook. Share your time or save the image. Its QR code opens the city. Your career stays on this device.</p>
+      <p>For a separate office challenge, choose Desk challenge in the menu. Friends can play your case and compare decisions.</p>
+      <h3>Making career moves</h3>
+      <p>Choose Job offers &amp; startup from the Menu, inbox or wallet. Ask for a raise or take an offer and follow the marker to your new office. Signed offers change your saved career. Your projects at Nightjar will be waiting if you return.</p>
+      <p>Launch Last Bus to run your own startup. Earn a coworker’s trust before you leave, then offer them a role in Hire friends. A lead in the right role can bring in more revenue. Every week you pay the whole team.</p>
+      <p>Open Growth in Last Bus. Invite a client to Southbank and beat your former employer’s bid. Finish weekly work to collect contract fees and open another bid. Strong delivery and trust build reputation. Pitch investors at The Exchange and Meridian, or build up cash without selling shares. Check Takeover for your former company’s price.</p>
+      <p>Taking investment puts your CEO seat on the line. Open Growth to check the vote. Keep 60% for one seat or 75% for two. Staff, riders and the chair hold the rest. You need three. If Vesper takes power, visit Pip at Harbour Hall and bring evidence back to headquarters.</p>
+      <h3>Open world</h3>
+      <p>On later mornings Miwl wakes at Quay Flats or, once he buys it, Harbour House. Tap the gold action or press E to get up, wash, get dressed and eat breakfast. Walk to each spot or use the action to walk there automatically. You can skip steps by walking out the front door.</p>
+      <p>Choose Head out to reach the driveway. Get in the car, follow the gold arrows and park by your office. Tap the clock or press H to mark a route home or catch a shuttle to the front steps. Walk inside after 6 PM and choose Sleep.</p>
+      <p>Open Inbox with I to switch between The Last Shuttle, Friday Deploy and The Stolen Demo. Complete them in any order. Each remembers your progress. Follow the gold marker, take the lift and sit down in the meeting room.</p>
+      <p>One promotion is open. Finish all three stories and follow the appraisal invitation to Harbour Hall, level 5. Win two of three votes against Vesper. Your notebook shows what Operations, Engineering and your team will consider.</p>
+      <p>After the vote, continue from the meeting or your inbox. Lead your team or work under Vesper. Use the assignment board or pin two exhibits. Tap the choices or use the number keys, Backspace to clear and Enter to confirm. Visit the marked desk before each meeting for help.</p>
+      <p>After payroll, each project covers three weeks. Pick a strategy, plan your workdays and face the consequences. Use + and − or keys 1–3 to assign days. Enter commits the plan. At The Exchange, L32, make your case for promotion. Check the notebook for targets, warnings and past reviews. Even CEOs answer to the board.</p>
+      <p>Open Miwl’s wallet with B or tap the wallet. Earn game rupees from story projects, weekly work, bonuses and deliveries. Buy performance kits or save for Harbour House on Harbour Walk. Both rides return to the driveway overnight. The home office gives every new three-week project an extra planning day.</p>
+      <p>Tap the clock or press H to check the day, attend the 9 AM stand-up and 11 AM handover at your office, finish work and go home to sleep. Catch up on missed work in the same office before bed. Nights out advance the clock. Check the wake-up estimate before ordering a highball.</p>
+      <p>Miwl starts at Nightjar Labs at 23. Open After hours (G) for his personal story, six Eastbank destinations and a police file. Go on foot, pin a place on the map, or take the free shuttle between jobs. Press E to visit, and use 1, 2, 3 or the on-screen buttons to dance or spar. A night at Off the Clock gets you into Daybreak Terrace.</p>
+      <p>When a patrol signals you, tap Pull over or press E to stop and pay the fine. Keep driving to flee. Hold a 46 m lead for 1.5 seconds to escape. Get caught or surrender after fleeing and you’re booked. Drink-driving and a third ticket in a day also mean arrest.</p>
+      <p>Approach a coworker and press T to joke, swear or fight. Real fights mean arrest, cost ₹8,000, damage trust and count as misconduct at your next three-week review. Complete a delivery and visit East Precinct to close the case. Friendly sparring at Last Bench carries no penalty.</p>
+      <p>Type OOO during play or enter OOO in Map → Cheats to equip Miwl’s handgun. On foot, tap a character to shoot or press X to fire at the reticle. Six shots, then an automatic reload. The stars and knockdowns are temporary. Type OOO again or tap × to holster.</p>
+      <p>Choose Bills in the wallet to manage food, travel and utilities. Rent costs ₹5,000 every five workdays until you buy a home. Home loans need ₹96,000 down and an EMI every 20 workdays. Dismissal adds ten unpaid job-search days. Income clears overdue bills before shopping. Deliveries earn ₹6,000 and take a day. Time passes through play only.</p>
+      <p>Walk close to a coworker and tap them or press T. Answer with 1 or 2. Press T again to talk to another nearby person. Open the notebook with N to see who trusts Miwl and check in with people you’ve met.</p>
+      <p>Walk anywhere in Harbour City with WASD, arrows or the stick. Drag to look around. Press E near the red car or teal bike to get in, then E again to park. Use W to drive and A or D to steer. Shift boosts your speed.</p>
+      <p>Press F to fly or land. Hold Space to climb or Q to descend. Walk into any tower from the south. Press E by the lift, at a coworker’s desk or by the meeting chair. Deliveries are optional. Press M to pause, find vehicles or mark a destination. Your progress saves in this browser.</p>
+      <h3>Office politics</h3>
+      <p>Save the midnight shuttle by Friday. Speak up or stay quiet in meetings. Pick a reply with 1 or 2, or tap it. How you treat Pip changes who will help you. Listen for gossip on the pavement and in reception. Pause near a visiting rival in the aisle for a private exchange. Reply with 1 or 2, tap a response or keep walking.</p>
+      <p>Walk into the building with WASD, arrows or drag. Follow the gold arrows. Use Space, E or the action button to ride the lift, talk to coworkers and sit down at the meeting. Teal name signs mark people who can help.</p>
+      <p>Drive through downtown traffic on Monday. Beat Bramble or take the teal lanes to count riders. On Tuesday, beat Byte to the backup by bike. Hold W or push the stick up to race. Steer with A and D. Space or Turbo boosts your speed.</p>
+      <p>On Wednesday, fix the cutoff and reach the demo room. Move with WASD, arrows or drag. Jump over Biscuit, stop for gossip and speak up at the gate with Space.</p>
+      <p>On Thursday, fly through gold rings in Sky Rush to get twelve signatures. Use E for steering assistance, then fly forward. Land and walk into The Exchange to deliver them. On Friday, move onto the teal check to disprove Byte’s lies. Press F to reflect a lie with Moonshield.</p>
+      <p>Press N to pause and open Miwl’s notebook. Your week saves separately from the island adventure and the arcade scores.</p>
+    </div>
+    <h3>Reach the orange flag</h3>
+    <p id="footHelp">Move with ← → or A and D. Hold Space, W or ↑ for a higher jump. Press again in the air for one extra wingbeat. On touchscreens, hold a direction and tap Jump.</p>
+    <p>Green lanterns save checkpoints. Avoid red crystals and cross gates when they turn green. Golden feathers unlock trails.</p>
+    <div id="skyHelp" hidden>
+      <h3>Sky Rush</h3>
+      <p>Bank with A and D, climb with W and dive with S. The arrow keys, thumbstick and dragging work too. Thread 30 gold rings between skyscrapers. Hit the center for double points and keep your streak to earn up to a 5× multiplier.</p>
+      <p>Hold Space or Boost to go faster and score an extra 80 points per ring before the multiplier. Fly low over the avenue or through a ring to recharge. Sky Rush keeps its own high score. Copy a challenge link after a flight to give a friend your score to beat.</p>
+    </div>
+    <p id="dashHelp" hidden>Press Shift or tap Dash for a burst in the direction you’re moving, even in midair. Use it to reach a ledge or dodge a charge. Each golden feather immediately restores your dash.</p>
+    <h3>Miwl’s Moonshield</h3>
+    <p>Press F or tap the shield to pass through crystals and gates for two seconds. Pick up a feather to recharge. Watch your footing, as gaps still count.</p>
+    <p>In a boss battle the shield reflects one attack. Wait until the villain gives an order, then activate it. Two clean dodges recharge it.</p>
+    <h3>Race to the line</h3>
+    <p id="rideHelp">Hold → or D for gas, ← or A to brake. Hold Space or ↑ for turbo. Drive over glowing arrows and land jumps to refill it. Use the pedals and Turbo on a touchscreen.</p>
+    <p>Finish to advance. Beat the rival for a gold cup. A faint blue ghost shows your best ride. Finish a daily race to copy a challenge link for a friend. Daily races leave the adventure untouched.</p>
+    <h3>Outsmart the bosses</h3>
+    <p id="battleHelp">At the end of levels 2, 5 and 9, survive three rounds. Jump over Bramble’s bulldog, duck under Pip by staying on the ground, and follow the glowing check mark when Byte spreads a rumor. A retry starts at the boss.</p>
+    <h3>Try again</h3>
+    <p>Press R to retry, P or Escape to pause. You have unlimited tries. The final flag insists on two retries. Falls and R count. The third attempt can win.</p>
+    <p>A new collectible requires a full run through all nine levels in order. You can continue a saved run. Practice from the map keeps your adventure safe.</p>
+    <h3>Where it began</h3>
+    <p>“What would I do?” <s>Know the answer.</s> Probably break something. Then try again with a slightly better idea.</p>
+    <p><a href="classic/">Play the original desk game →</a></p>
+  </div>
+  <footer><span id="storageMessage">Progress stays in this browser.</span>
+    <nav class="social" aria-label="Find me online"><a href="https://www.instagram.com/aekam27/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">Instagram ↗</a><a href="https://www.linkedin.com/in/jasmeetsinghdhillon2729/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
+  </footer>
+</dialog>
+<dialog id="rewardDialog" aria-labelledby="rewardTitle" aria-describedby="rewardStorage"><div class="reward-modal-head"><span id="rewardCategory">MIWL’S CABINET OF CURIOSITIES</span><button id="rewardClose" aria-label="Close collectible">Close ×</button></div><h2 id="rewardTitle">A small, unnecessary surprise.</h2><div id="rewardEnvelope"><svg class="mystery-envelope" viewBox="0 0 360 220" role="img" aria-label="A sealed envelope from Miwl"><path d="M20 35H340V195H20Z" fill="#e9dec1" stroke="#34433d" stroke-width="2"/><path d="M20 35L180 143 340 35M20 195L127 113M340 195L233 113" fill="none" stroke="#34433d" stroke-width="2"/><circle cx="180" cy="133" r="24" fill="#b85e38"/><path d="M168 129L167 118 174 122Q180 119 186 122L193 118 192 129Q199 150 180 150Q161 150 168 129Z" fill="#f5efd9"/><circle cx="174" cy="132" r="4" fill="none" stroke="#34433d"/><circle cx="186" cy="132" r="4" fill="none" stroke="#34433d"/><path d="M178 132H182" stroke="#34433d"/></svg><p>Nine levels. One tiny keepsake.<br>Miwl has already picked yours.</p><button id="rewardReveal" class="primary">Break the seal <span aria-hidden="true">↗</span></button><small>Six collections of 50. Each gift has a 1-in-300 chance.<br>No follow, login or message required.</small></div><div id="rewardResult" hidden><img id="rewardImage" alt="Your collectible" width="900" height="1120"><p id="rewardCaption"></p><a id="rewardDownload" class="primary" download>Download your SVG card <span aria-hidden="true">↓</span></a><small>A digital keepsake with no cash value.</small></div><p id="rewardStorage" class="reward-storage"></p></dialog>
+<noscript>Turn on JavaScript to play Miwl – Survive Corporate Life.</noscript>
+<script type="module">
+  // The title screen can appear before WebGL finishes loading. Remember a
+  // single choice, even if the player taps several times during that wait.
+  const home = document.getElementById('home');
+  let choice;
+  function remember(event) {
+    const button = event.target.closest('button');
+    if (!button) return;
+    choice?.removeAttribute('aria-busy');
+    choice = button;
+    if (button.id === 'cityStart') document.getElementById('cityPlayTitle').textContent = 'Starting…';
+    choice.setAttribute('aria-busy', 'true');
+  }
+  home.addEventListener('click', remember);
+  try {
+    await import('./game.mjs');
+  } catch (error) {
+    console.error(error);
+    const start = document.getElementById('cityStart');
+    document.getElementById('cityPlayTitle').textContent = 'Reload to play';
+    start.onclick = () => location.reload();
+    choice?.removeAttribute('aria-busy');
+    choice = null;
+  } finally {
+    home.removeEventListener('click', remember);
+    choice?.removeAttribute('aria-busy');
+  }
+  if (!home.hidden && !document.querySelector('dialog[open]')) choice?.click();
+</script>
+</body></html>

@@ -1,0 +1,165 @@
+@layer game {
+#city #openPool {
+  position: absolute;
+  left: var(--edge);
+  top: calc(var(--pad) + 9.3em);
+  color: #ffdc89;
+  background: linear-gradient(120deg, #372637f7, #151e33f5);
+  border: 1px solid #efac578f;
+  box-shadow: 0 4px 14px #0003;
+}
+#city #openPool svg {
+  width: 1.38em;
+  height: 1.38em;
+}
+#city.carpooling #openPool {
+  background: #ffd176;
+  color: #182239;
+}
+#afterDialog[data-page='pool'] {
+  width: min(94vw, 595px);
+  --tone: #ffd27e !important;
+}
+#afterBody .rideRoute {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  background: linear-gradient(113deg, #25284a, #11273a);
+  padding: 0.92em 1.1em;
+  font-size: 0.91em;
+  border-radius: 14px;
+  color: #d4fdf0;
+  border: 1px solid #a5caef39;
+  font-weight: 800;
+}
+.rideRoute span.next {
+  color: #ffd27e;
+}
+.rideRoute span + span:before {
+  content: '→';
+  color: #8fbad1;
+  margin-right: 0.62em;
+}
+.rideRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.rideRow strong {
+  color: #ffda88;
+  font-size: 0.89em;
+}
+.ridePeople,
+.ridePlaces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.52em;
+}
+.ridePeople {
+  max-height: min(29dvh, 268px);
+  overflow-y: auto;
+}
+.ridePlaces {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#afterBody :is(.ridePeople, .ridePlaces) button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.6em;
+  padding: 0.8em;
+  background: #1d314a;
+}
+#afterBody .ridePeople button:disabled {
+  opacity: 0.62;
+}
+#afterBody .ridePeople i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 2.2em;
+  width: 2.2em;
+  flex: none;
+  color: #17263c;
+  font-style: normal;
+  font-weight: 900;
+}
+#afterBody .ridePeople strong {
+  margin-left: auto;
+}
+#afterBody :is(.ridePlaces, .ridePeople) button[aria-pressed='true'] {
+  background: #293745;
+  border-color: #ffd27e;
+  color: #ffdc98;
+}
+#afterBody .ridePlaces button {
+  flex-direction: column;
+  gap: 0;
+  text-align: center;
+  justify-content: center;
+}
+#afterBody :is(.ridePeople, .ridePlaces) small {
+  display: block;
+  letter-spacing: 0;
+  color: #c2d4e5;
+  font-weight: 700;
+  margin-top: 0.22em;
+  font-size: 0.81em;
+  text-transform: none;
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #openPool {
+    font-size: 0.88em;
+    top: calc(var(--pad) + 5.8em + 141px);
+    min-height: 38px;
+  }
+  #city #openPool kbd {
+    display: none;
+  }
+  #city.carpooling #cityHint {
+    display: block;
+  }
+}
+@media (max-width: 535px) {
+  #afterBody :is(.ridePeople, .ridePlaces) button {
+    padding: 0.7em 0.56em;
+    font-size: 0.9em;
+  }
+  #afterBody .ridePeople i {
+    display: none;
+  }
+  #afterBody .ridePlaces button {
+    font-size: 0.84em;
+  }
+  #afterBody .rideRoute {
+    font-size: 0.85em;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #city #openPool {
+    font-size: 0.91em;
+    top: calc(var(--pad) + 5.25em + 41px);
+    padding: 0.38em 0.75em;
+    min-height: 34px;
+  }
+  #city #openPool kbd {
+    display: none;
+  }
+}
+#city.carpooling #cityNotice.inline {
+  top: calc(var(--pad) + 14.7em);
+  max-width: min(29vw, 312px);
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city.carpooling #cityNotice.inline {
+    top: calc(var(--pad) + 6em + 184px);
+    max-width: min(76vw, 320px);
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #city.carpooling #cityNotice.inline {
+    display: none;
+  }
+}
+}

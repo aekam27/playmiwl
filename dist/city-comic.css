@@ -1,0 +1,1073 @@
+/* Keep the world visible. Only the controls, mini-map and paper overlays change. */
+#speedInk, #cityInk {
+  position:absolute;
+  pointer-events:none;
+  user-select:none;
+}
+#speedInk[hidden] {display:none}
+#speedInk {
+  inset:0;
+  width:100%;
+  height:100%;
+}
+#cityInk {
+  width:clamp(72px,min(21vw,19vh),154px);
+  aspect-ratio:1.42;
+  filter:drop-shadow(1px 3px 0 var(--print));
+}
+#cityInk::before,#cityInk::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--print);
+  clip-path:polygon(0 46%,16% 37%,5% 11%,32% 22%,39% 0,53% 19%,72% 1%,70% 25%,98% 8%,84% 40%,100% 53%,84% 62%,97% 88%,68% 79%,61% 100%,49% 82%,29% 99%,30% 77%,2% 86%,17% 61%);
+}
+#cityInk::after {
+  background:radial-gradient(#d65a2552 1px,transparent 1.2px) 0 0/5px 5px,var(--sun);
+  transform:scale(.903,.887);
+}
+#cityInk b {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:var(--print);
+  font:400 clamp(17px,min(5vw,4.6vh),36px)/1 var(--display);
+  text-transform:uppercase;
+  text-shadow:1px 1px var(--stock);
+  transform:skewX(-8deg);
+}
+@media (prefers-reduced-motion:reduce) {
+  #cityInk,#speedInk {display:none}
+}
+.spatial #city {
+  --strip: var(--stock);
+  --panel: var(--stock);
+  --line: var(--stroke);
+}
+.spatial
+  #city
+  :where(
+    #cityTask,
+    #cityNotice,
+    #cityRace,
+    #cityPlace,
+    #dayClock,
+    #cityWeek,
+    #cityTools button,
+    #openAfter,
+    #openPool,
+    #cityButtons button,
+    #talkNearby,
+    #rideChat,
+    #rideReport,
+    #cityBanter,
+    #plotBadge
+  ) {
+  background: var(--stock);
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+  color: var(--print);
+  text-shadow: none;
+  border-radius: 13px;
+  backdrop-filter: none;
+}
+.spatial #city :where(#cityPlace, #cityWeek, #dayClock, #cityTask, #cityNotice) {
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+.spatial #city #cityPlace {
+  background: var(--print);
+  color: var(--stock);
+  padding-inline: 10px;
+}
+.spatial #city #cityName {
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.spatial #city #cityMode {
+  color: var(--sun);
+}
+.spatial #city #cityLimit {
+  color: var(--print);
+  border-color: var(--tomato);
+}
+.spatial #city #dayClock {
+  color: var(--print);
+}
+.spatial #city #dayClock i {
+  background: var(--sun);
+  box-shadow: none;
+  outline: 1.5px solid var(--print);
+}
+.spatial #city #dayClock[data-period='Sunset'] i {
+  background: var(--tomato);
+}
+.spatial #city #dayClock:is([data-period='Night'], [data-period='Late night']) i {
+  background: transparent;
+  box-shadow: -0.32em 0.14em 0 var(--print);
+  outline: none;
+}
+.spatial #city #dayClock.late small,
+.spatial #city #dayClock.late strong {
+  color: var(--alert);
+}
+.spatial #city :is(#cityDay, #rideTopic, #cityContact, #banterName) {
+  color: var(--alert);
+  font-weight: 880;
+}
+.spatial #city :is(#cityTask, #cityNotice) {
+  border-radius: 11px;
+  padding: 0.68em 0.95em;
+  font-weight: 690;
+}
+.spatial #city #cityGoal {
+  font-weight: 880;
+  letter-spacing: -0.025em;
+}
+.spatial #city #cityGoal:not(:empty):before {
+  content: '';
+  display: inline-block;
+  border-radius: 50%;
+  width: 0.51em;
+  height: 0.51em;
+  margin-right: 0.42em;
+  vertical-align: 0.1em;
+  background: var(--tomato);
+}
+.spatial #city #cityHint {
+  color: var(--print);
+  margin-top: 0.24em;
+  font-weight: 650;
+  line-height: 1.22;
+}
+.spatial #city #cityNotice {
+  background: var(--highlight);
+}
+.spatial #city #cityRadar {
+  border: 2px solid var(--stock);
+  border-radius: 50%;
+  background: var(--print);
+  box-shadow:
+    0 0 0 2px var(--print),
+    1px 3px 0 1px var(--print);
+}
+.spatial #city #cityRadar:after {
+  color: var(--stock);
+  background: var(--print);
+  font-weight: 850;
+  top: -0.68em;
+}
+.spatial #city #cityButtons button {
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  border-radius: 3em;
+  box-shadow: var(--shadow);
+}
+.spatial
+  #city
+  :is(
+    #cityButtons #cityAct,
+    #shiftPing,
+    #rideListen,
+    .nightMoves button.cue,
+    #cityResume,
+    #cityAccept,
+    #fileDays,
+    #submitWork,
+    #testBooking,
+    #reviewWeek
+  ) {
+  background: var(--sun);
+  border: var(--stroke);
+  color: var(--print);
+  box-shadow: var(--shadow);
+}
+.spatial #city #cityButtons button:active {
+  box-shadow: none;
+  transform: none;
+}
+.spatial #city #shiftPing:before {
+  background: var(--print);
+  box-shadow: none;
+}
+.spatial #city #shiftPing {
+  border-radius: 40px;
+  margin: 0.6em 0 0.2em;
+  min-height: 36px;
+}
+.spatial #city #raceMarker {
+  color: var(--alert);
+}
+.spatial #city #cityRace {
+  border-radius: 12px;
+}
+.spatial #city.compact #cityRace {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule);
+  border-radius: 0;
+  padding: 0.38em 0 0;
+  box-shadow: none;
+}
+.spatial #city #raceMeter {
+  accent-color: var(--tomato);
+  max-width: 100%;
+  width: 100%;
+}
+.spatial #city #cityKeys {
+  color: var(--stock);
+  font-weight: 800;
+}
+.spatial #city #cityKeys :is(#cityMove, #cityExtra) {
+  text-shadow:
+    0 2px 3px #171411,
+    0 1px 6px #171411;
+}
+.spatial #city #openWallet:is([data-risk='risk'], [data-risk='debt']) {
+  color: var(--alert);
+  border-color: var(--alert);
+}
+.spatial #city #openInbox.unread:after,
+.spatial #city #openWallet:not([data-risk='']):after {
+  background: var(--tomato);
+  box-shadow: none;
+}
+.spatial #city #cityStick,
+.spatial #arcade #stick {
+  background: #17141150;
+  border: 2px solid var(--stock);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--print),
+    inset 0 0 0 2px #17141194;
+}
+.spatial :is(#cityStick, #stick) i {
+  background: var(--stock);
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.spatial :is(#cityStick, #stick) i:after {
+  content: '';
+  position: absolute;
+  inset: 36%;
+  background: var(--print);
+  border-radius: 50%;
+}
+/* Mobile gets a single status strip with secondary actions behind the existing menu. */
+.spatial #city.compact:not(.building) #cityPlace:has(+ #dayClock:not([hidden])) {
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+}
+.spatial #city.compact #dayClock {
+  border-radius: 0 12px 12px 0;
+  gap: 6px;
+  padding-inline: clamp(6px, 2.45vw, 11px);
+}
+.spatial #city.compact #dayClock i {
+  margin-right: 2px;
+}
+.spatial #city.compact #cityName,
+.spatial #city.compact #dayTime {
+  font-size: clamp(13px, 3.65vw, 15px);
+}
+.spatial #city.compact #cityTools {
+  gap: clamp(5px, 2vw, 9px);
+}
+.spatial #city.compact #cityTools button {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.spatial #city.compact #cityMore[aria-expanded='true'] {
+  background: var(--sun);
+}
+.spatial #city.compact #cityTask {
+  padding: 8px 12px 9px;
+  top: calc(var(--pad) + 60px);
+}
+.spatial #city.compact #cityGoal {
+  font-size: 14px;
+}
+.spatial #city.compact #cityHint {
+  font-size: 12px;
+}
+.spatial #city.compact #cityRadar {
+  width: clamp(66px, 18.5vw, 93px);
+}
+.spatial #city.compact #cityButtons {
+  gap: 8px;
+  bottom: calc(var(--bottom) + 3px);
+}
+.spatial #city.compact #cityButtons button {
+  font-size: 14px;
+  padding-inline: clamp(10px, 3.65vw, 15px);
+}
+.spatial #city.compact #cityButtons #cityAct {
+  font-size: 15px;
+  min-width: clamp(69px, 20vw, 79px);
+}
+.spatial #city.compact #cityStick {
+  width: clamp(82px, min(25vw, 27dvh), 118px);
+}
+.spatial #city.compact #cityQuick {
+  background: var(--sheet);
+  border: var(--stroke);
+  box-shadow: 3px 4px 0 var(--print);
+  margin-top: 5px;
+  padding: 14px 14px 12px;
+  gap: 3px 8px;
+  border-radius: 15px;
+}
+.spatial #city.compact #cityQuick button {
+  background: none;
+  color: var(--print);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 46px;
+  font: 750 14px/1.1 var(--body-type);
+  letter-spacing: -0.03em;
+}
+.spatial #city.compact #cityQuick button svg {
+  width: 19px;
+  height: 19px;
+}
+.spatial #city.compact #cityQuick #cityWeek {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  padding: 3px 4px 10px;
+  position: relative;
+  border-bottom: var(--stroke);
+  grid-template-columns: minmax(0, 1fr);
+}
+.spatial #city.compact #cityQuick #cityDay {
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 56px;
+}
+.spatial #city.compact #cityStory {
+  font: 400 26px/1.15 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  max-width: 100%;
+  padding-right: 56px;
+}
+.spatial #city.compact #cityWeek::after {
+  content: '';
+  position: absolute;
+  width: 54px;
+  height: 53px;
+  background: url(art/late.webp) center/contain no-repeat;
+  right: 0;
+  bottom: 6px;
+}
+.spatial #city.compact #cityQuick :is(#openPool, #openAfter) {
+  border-top: var(--rule);
+}
+.spatial #city.compact #cityQuick :is(#openInbox, #openAfter)::after {
+  background: var(--tomato);
+  box-shadow: none;
+  width: 7px;
+  height: 7px;
+}
+@media (max-width: 375px) {
+  .spatial #city.compact #cityPlace {
+    padding-inline: 6px;
+  }
+  .spatial #city.compact #cityButtons button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .spatial #city.compact #cityName {
+    font-size: 12px;
+  }
+  .spatial #city.compact #cityTools {
+    padding-left: 5px;
+    gap: 4px;
+  }
+  .spatial #city.compact #dayClock small {
+    max-width: 20vw;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .spatial #city.compact #cityTask {
+    top: calc(var(--pad) + 51px);
+    padding: 6px 9px;
+  }
+  .spatial #city.compact #cityRadar {
+    width: 64px;
+  }
+}
+/* Keep movement and interaction controls clear of the morning caption. */
+.spatial #city.firstMorning #cityTask {
+  top: auto;
+  bottom: var(--bottom);
+  margin-inline: auto;
+  left: 0;
+  right: 0;
+  text-align: center;
+  max-width: min(56vw, 460px);
+}
+.spatial #city .rideTag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 65px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--sun);
+  border: var(--stroke);
+  color: var(--print);
+  font-weight: 850;
+  box-shadow: var(--shadow);
+  padding: 5px 12px;
+  font-size: 15px;
+}
+.spatial #city .rideTag::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: calc(50% - 6px);
+  bottom: -7px;
+  background: var(--sun);
+  border-right: var(--stroke);
+  border-bottom: var(--stroke);
+  transform: rotate(45deg);
+}
+.spatial #city.choosingRide :is(#cityRadar, #cityWeek, #openAfter, #cityBoost, #cityFly) {
+  display: none;
+}
+@media (max-width: 620px) {
+  .spatial #city.firstMorning #cityTask {
+    max-width: 90vw;
+    bottom: calc(var(--bottom) + 120px);
+  }
+}
+/* Keep the three checks in the playfield. The keyboard and the phone
+   button read the same marker as the laptop, even at reduced frame rates. */
+.spatial #city.atCubicles:not(.compact) #openAfter,
+.spatial #city.working :is(#openWallet, #openInbox, #cityMore, #talkNearby, #openAfter, #openPool, #cityWeek, #dayClock, #plotBadge) {
+  display: none;
+}
+.spatial #city.working #cityTask {
+  max-width: min(88vw, 420px);
+  text-align: center;
+  margin-inline: auto;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: var(--bottom);
+}
+.spatial #city.working #cityHint {
+  display: block;
+}
+.spatial #city #leaveDesk {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--bottom);
+  border: var(--stroke);
+  border-radius: 12px;
+  padding: 9px 15px;
+  min-height: 44px;
+  box-shadow: var(--shadow);
+  background: var(--paper);
+  color: var(--print);
+  font-weight: 820;
+}
+.spatial #city #workTrack {
+  position: relative;
+  margin: 10px auto 3px;
+  width: min(65vw, 284px);
+  height: 18px;
+  background: #2a3b51;
+  border: 2px solid var(--print);
+  border-radius: 6px;
+}
+#workZone, #workCursor {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 3px;
+}
+#workZone {
+  background: repeating-linear-gradient(-45deg, #32df92 0 7px, #66f9a4 7px 10px);
+}
+#workCursor {
+  height: 28px;
+  width: 10px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--print);
+  background: var(--sun);
+}
+#workTrack.onTarget #workCursor {
+  background: white;
+}
+#workTrack.missed:not(.onTarget) #workCursor {
+  background: var(--tomato);
+}
+@media (max-width: 710px) {
+  .spatial #city.working #cityTask {
+    bottom: calc(var(--bottom) + 74px);
+  }
+}
+.spatial #city.presenting #cityTask {
+  min-width: min(225px, 74vw);
+}
+.spatial #city.cafeteria :is(#talkNearby,#openPool,#openAfter,#cityWeek,#plotBadge){
+  display:none;
+}
+.spatial #city.cafeteria #cityHint{
+  display:block;
+}
+#pitchTimer {
+  background: #392735;
+  height: 9px;
+  margin: 7px auto 2px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#pitchTimer span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--tomato);
+}
+/* Paused city directory */
+.spatial #cityMap .atlas {
+  padding: clamp(13px, 3.8vw, 24px);
+}
+.spatial #cityMap #cityProgress {
+  font-size: clamp(10px, 1.1vw, 13px);
+  letter-spacing: 0.07em;
+  text-wrap: balance;
+}
+.spatial #cityMap #cityMapTitle {
+  font-size: clamp(28px, 8.5vw, 43px);
+  margin: 0.1em 0 0;
+}
+.spatial #cityMap .city-chart {
+  margin: 14px 0;
+  gap: 16px;
+}
+.spatial #cityMap #cityRoads {
+  border: var(--stroke);
+  border-radius: 12px;
+}
+.spatial #cityMap #cityPlan button {
+  border: var(--stroke);
+  color: var(--print);
+  background: var(--stock);
+  font-weight: 900;
+  box-shadow: 0 1px 0 var(--print);
+  font-family: var(--body-type);
+}
+.spatial #cityMap #cityPlan button.selected {
+  background: var(--sun);
+  box-shadow: 0 0 0 2px var(--sun);
+}
+.spatial #cityRoute {
+  font-size: 1.25em;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+}
+.spatial #cityRouteHint {
+  font-size: 1em;
+  color: var(--muted);
+  line-height: 1.28;
+}
+.spatial #cityMap :is(#cityGuide, header, footer) button {
+  border-radius: 40px;
+  min-height: 42px;
+  font-size: max(13px, 1em);
+  font-weight: 800;
+  box-shadow: none;
+}
+.spatial #cityMap #cityResume {
+  min-width: 100px;
+  box-shadow: var(--shadow);
+}
+.spatial #cityMap #cityTrack {
+  background: var(--print);
+  color: var(--stock);
+  padding-inline: 20px;
+}
+.spatial #cityMap #cityPlaces {
+  gap: 0 9px;
+}
+.spatial #cityMap #cityPlaces button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: var(--rule);
+  padding: 0.35em 0.45em;
+  min-height: 38px;
+  font-size: max(12px, 0.93em);
+  font-weight: 670;
+  background: transparent;
+}
+.spatial #cityMap #cityPlaces button.selected {
+  background: var(--sun);
+  font-weight: 890;
+  border-radius: 6px;
+}
+.spatial #cityMap #cityLegend b {
+  color: var(--alert);
+}
+.spatial #cityMap #cityLegend em {
+  color: var(--ok);
+}
+.spatial #cityMap #cityHow {
+  color: var(--muted);
+}
+@media (min-width: 741px) and (min-aspect-ratio: 9/10), (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  .spatial #cityMap #cityPlan {
+    position: sticky;
+    top: 6px;
+    align-self: start;
+    margin-block: 5px 0;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 9/10) {
+  .spatial #cityMap .atlas {
+    width: 100%;
+  }
+  .spatial #cityMap #cityPlan {
+    width: 100%;
+    max-width: min(100%, 460px);
+  }
+  .spatial #cityMap #cityProgress {
+    max-width: 190px;
+  }
+  .spatial #cityMap .atlas footer {
+    flex-wrap: wrap;
+  }
+}
+/* Keep the police rear-view camera transparent and its meters live. */
+.spatial #city :is(#cityPursuit, #cityPolice) {
+  border: 3px solid var(--print);
+  border-radius: 14px;
+  box-shadow: 3px 4px var(--print);
+  color: var(--stock);
+  --accent: var(--sun);
+  --signal: #b62011;
+}
+.spatial #city #cityPolice {
+  background: var(--signal);
+}
+.spatial #city :is(#cityPursuit[data-state='clear'], #cityPolice.escape) {
+  --signal: var(--ok);
+}
+.spatial #city #cityPursuit[data-state='danger'] {
+  --signal: #a41008;
+}
+.spatial #city :is(#patrolOrder, #patrolHint) {
+  background: var(--signal);
+  color: var(--stock);
+}
+.spatial #patrolOrder {
+  font-weight: 900;
+}
+.spatial #rearMirror {
+  text-shadow: 0 2px 3px black;
+}
+.spatial #city #cityPolice i {
+  background: var(--sun);
+}
+.spatial #city #cityPolice small {
+  color: var(--stock);
+}
+.spatial #city #cityPolice strong {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: 1.32em;
+  font-weight: 400;
+}
+.spatial #city.pursuit #cityButtons #cityAct {
+  background: var(--alert);
+  color: var(--chalk);
+}
+.spatial #city #plotBadge {
+  color: var(--print);
+  background: var(--highlight);
+}
+.spatial #city #plotBadge[data-state='pressure'] {
+  background: var(--alert);
+  color: var(--chalk);
+}
+
+/* Open-world conversations, the review table and the work boards. */
+.spatial #city #talkMarker {
+  color: var(--stock);
+  background: var(--print);
+  border-color: var(--print);
+  box-shadow: none;
+}
+.spatial #talkMarker::after {
+  border-top-color: var(--print);
+}
+.spatial #city #talkMarker.opposing {
+  background: var(--alert);
+  border-color: var(--alert);
+}
+.spatial #talkMarker.opposing::after {
+  border-top-color: var(--alert);
+}
+.spatial #city #cityBanter {
+  border-radius: 18px;
+  background: var(--chalk);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+.spatial #cityBanter:after {
+  background: var(--chalk);
+  border: solid var(--print);
+  border-width: 0 2px 2px 0;
+  bottom: -0.56em;
+}
+.spatial #cityBanter[data-kind='reply'] #banterName {
+  color: var(--ok);
+}
+.spatial #city #talkNearby {
+  border-radius: 30px;
+}
+.spatial #city #cityMeeting {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1em 1.2em;
+}
+.spatial #cityTitle {
+  font-size: clamp(23px, 3.1vmin, 33px);
+  margin-block: 0.19em 0.27em;
+}
+.spatial #cityMeeting #speech:not(:empty) {
+  margin: 0.88em 0 0.65em;
+}
+.spatial #cityMeeting[data-outcome='win'] #cityTitle {
+  color: var(--ok);
+}
+.spatial #cityMeeting[data-outcome='loss'] #cityTitle {
+  color: var(--alert);
+}
+.spatial #cityMeeting :is(p, aside, section) {
+  text-shadow: none;
+}
+.spatial #cityMeeting :is(#testResult, #cutoffTime, #reviewWeek, #followMessage, #cityBrief, #labHint) {
+  color: var(--print);
+}
+.spatial #cityMeeting #cityBrief {
+  font-weight: 600;
+}
+.spatial #cityMeeting #replyList {
+  gap: 0.6em;
+}
+.spatial #cityMeeting #replyList button {
+  padding: 0.72em 0.85em;
+}
+.spatial #cityMeeting #replyList b {
+  font-weight: 850;
+}
+.spatial #cityMeeting #replyList span {
+  color: var(--muted);
+}
+.spatial #cityMeeting :is(#careerWork, #tenureWork, #labButtons) button {
+  border-radius: 10px;
+}
+.spatial #cityMeeting :is(#careerWork, #tenureWork, #labButtons) [aria-pressed='true'] {
+  background: var(--sun);
+  box-shadow: var(--pressed);
+}
+.spatial :is(#meetingVoices, #caseBody, #careerWork, #tenureWork) :where(section, article, li, q, div, time) {
+  color: var(--print);
+}
+.spatial #meetingVoices > section {
+  border-left: 4px solid var(--print);
+  background: #f2dfbc;
+}
+.spatial #meetingVoices > section[data-stance='friend'] {
+  border-color: var(--ok);
+  background: #e2f2cf;
+}
+.spatial #meetingVoices > section[data-stance='gossip'] {
+  border-color: var(--alert);
+  background: #ffddc8;
+}
+.spatial #meetingVoices.hearing {
+  background: var(--chalk);
+  border: var(--rule);
+}
+.spatial #meetingVoices .onFloor[data-stance='friend'] b {
+  color: var(--ok);
+}
+.spatial #meetingVoices .onFloor[data-stance='gossip'] b {
+  color: var(--alert);
+}
+.spatial #meetingVoices .camps button[aria-pressed='false'] {
+  background: var(--stock);
+  border: var(--rule);
+}
+.spatial #city :is(#careerStats, #tenureStats) {
+  color: var(--print);
+  background: transparent;
+}
+.spatial #city :is(.dayTask, .rota, .planInfo, .upNext, .paperTrail) {
+  color: var(--print);
+  border-color: #17141160;
+}
+.spatial #city :is(.dayTask, .planInfo) {
+  background: #f5e4c6;
+}
+.spatial #city :is(#followWork, #nextSpeaker, #presentProof, #meetingPressure, .dayTask.funded) {
+  background: var(--highlight);
+  color: var(--print);
+}
+.spatial #cityMeeting :is(#techLab, #casework) {
+  background: var(--chalk);
+  border: var(--rule);
+  border-radius: 12px;
+  padding: 0.7em;
+}
+.spatial #cityMeeting #cutoffTime {
+  color: var(--alert);
+  font-variant-numeric: tabular-nums;
+}
+.spatial #city #incidentChart {
+  background: var(--print);
+  color: var(--stock);
+  border-radius: 12px;
+  padding: 0.58em 0.76em;
+}
+.spatial #incidentChart section {
+  color: var(--stock);
+}
+.spatial #incidentChart :is(b, strong) {
+  color: var(--sun);
+}
+.spatial #city #demoPhone {
+  border-color: var(--print);
+  background: var(--print);
+  color: var(--stock);
+}
+.spatial #demoPhone #demoSignal {
+  color: var(--sun);
+}
+.spatial #demoPhone[data-state='4'] #demoQueue {
+  color: #ffb4a0;
+}
+.spatial #city :is(#rideReport, #rideChat) {
+  background: var(--sheet);
+}
+.spatial #city #rideThread button {
+  border-radius: 10px;
+  background: var(--chalk);
+  border-color: var(--print);
+}
+.spatial #city #rideThread button.now,
+.spatial #city #rideChange {
+  background: var(--highlight);
+}
+.spatial #city #rideSpeaker {
+  color: var(--print);
+}
+.spatial #city #miwlSaid {
+  color: var(--muted);
+}
+.spatial #city #rideLine {
+  margin-top: 1em;
+}
+/* Keep the dance floor visible between the score and timing controls. */
+.spatial #city :is(.nightHead, .nightControls) {
+  background: var(--sheet);
+  color: var(--print);
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+}
+.spatial #city :is(#nightCue, #nightScore, #nightFeedback, #nightSpot) {
+  color: var(--print);
+}
+.spatial #city #nightSpot {
+  font-weight: 850;
+  color: var(--alert);
+}
+.spatial #nightBeat {
+  background: #cab794;
+}
+.spatial #nightBeat i {
+  background: var(--ok);
+}
+.spatial #nightBeat b {
+  box-shadow: 0 0 0 2px var(--print);
+  background: var(--chalk);
+}
+.spatial #city :is(.nightMoves button.cue, #nightInvite, #nightSleep) {
+  background: var(--sun);
+  box-shadow: var(--shadow);
+}
+@media (max-height: 530px) {
+  .spatial #city #cityMeeting {
+    padding: 0.72em 0.9em;
+  }
+  .spatial #city #cityTitle {
+    font-size: 21px;
+  }
+}
+
+/* OOO sits in the regular objective slot only while the gun is drawn. */
+.spatial #cityMap #cheatPrompt {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  padding-inline: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.spatial #cityMap #cheatForm {
+  display: grid;
+  grid-template-columns: auto minmax(50px, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 12px;
+  margin-top: 12px;
+  border: var(--stroke);
+  border-radius: 12px;
+  background: var(--stock);
+}
+.spatial #cityMap #cheatEntry {
+  border: 2px solid var(--print);
+  background: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--print);
+  min-width: 0;
+  text-transform: uppercase;
+  font: 800 16px var(--body-type);
+  letter-spacing: .12em;
+}
+.spatial #cityMap #cheatForm button { background: var(--sun); color: var(--print); border: var(--stroke); }
+#cheatResult { grid-column: 1/-1; }
+#city.armed #cityLook { cursor: crosshair; }
+#city.armed :is(#cityTask,#talkNearby,#hallReplies,#cityBanter) {display: none;}
+.spatial #city :is(#oooPanel,#oooAim,#cheatForm)[hidden] {display: none;}
+#oooAim {
+  position: absolute;
+  pointer-events: none;
+  width: 21px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed #fff;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 1px #000);
+}
+#oooAim::before {
+  content:'';
+  position:absolute;
+  inset: calc(50% - 2px);
+  border-radius:50%;
+  background:white;
+}
+#oooAim.locked {
+  width: 34px;
+  border: 3px solid var(--sun);
+  outline: 1px solid var(--print);
+}
+#oooAim.confirmed {width: 42px; border-color: var(--tomato); transform:translate(-50%, -50%) rotate(45deg);}
+#oooAim:is(.locked,.confirmed)::after {
+  content:'';
+  position:absolute;
+  inset:-6px;
+  background:
+    linear-gradient(#fff,#fff) center top/2px 9px,
+    linear-gradient(#fff,#fff) center bottom/2px 9px,
+    linear-gradient(#fff,#fff) left center/9px 2px,
+    linear-gradient(#fff,#fff) right center/9px 2px;
+  background-repeat:no-repeat;
+}
+.spatial #city #oooPanel {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  z-index: 2;
+  padding: 5px;
+  border: var(--stroke);
+  background: var(--print);
+  box-shadow: 2px 3px 0 #120f16a6;
+  border-radius: 16px;
+  color: var(--stock);
+}
+#oooPanel strong {
+  font: 800 12px/1.1 var(--body-type);
+  letter-spacing:.055em;
+  text-transform:uppercase;
+  display:block;
+  white-space:nowrap;
+}
+#oooPanel.hot strong { color: #ffa08d; }
+.oooMeters, #oooAmmo { display:flex; align-items:center; }
+.oooMeters {gap:10px; margin-top:3px; justify-content:space-between;}
+#oooAmmo {gap:3px;}
+#oooAmmo i {width:5px;height:12px;background:var(--sun); border-radius:5px 5px 1px 1px;}
+#oooAmmo i.empty {opacity:.22;}
+#oooHeat {font:bold 16px/1 system-ui;color:var(--sun);}
+.spatial #city #oooPanel button {
+  display: flex;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  padding: 0 11px;
+  min-height:42px;
+  background: var(--sun);
+  border:0;
+  box-shadow:none;
+  border-radius:10px;
+  color: var(--print);
+  font-size:16px;
+  font-weight:900;
+  touch-action:manipulation;
+}
+.spatial #city #oooPanel #oooOff {
+  font: 500 24px/1 system-ui;
+  padding:0;
+  width:36px;
+  background:#ffffff1a;
+  color:var(--stock);
+}
+.spatial #city #oooPanel button:active { transform: translateY(2px); }
+.spatial #city #oooPanel button[hidden] {display:none;}
+.spatial #city.compact #oooPanel {
+  top: calc(var(--pad) + 59px);
+  bottom:auto;
+  left:var(--edge);
+  transform:none;
+  gap:7px;
+  padding:3px;
+}
+.spatial #city.compact #oooPanel #oooFire { padding:0 9px; }
+#city.compact #oooPanel kbd {display:none;}
+#city.compact.armed :is(#cityNotice,#plotBadge) {visibility:hidden;}
+#city.armed:not(.compact) #cityNotice:not(.inline) {bottom:calc(var(--bottom) + 71px);}
+@media(max-width:600px) {
+  .spatial #cityMap .atlas header { gap:5px;flex-wrap:wrap; }
+  .spatial #cityMap #cheatForm {gap:6px;padding:7px;}
+  .spatial #cityMap #cheatForm label {font-size:13px;}
+  .spatial #cityMap #cheatForm button {padding-inline:10px;}
+}
+@media(max-height:480px) {
+  .spatial #city.compact #oooPanel {top:calc(var(--pad) + 45px);}
+}

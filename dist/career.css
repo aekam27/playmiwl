@@ -1,0 +1,299 @@
+@layer game {
+#careerRoute {
+  --career: #8ff2d8;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #76ecd3a8;
+  background: linear-gradient(108deg, #123944, #14283f);
+  color: var(--career);
+  border-radius: 1em;
+  padding: 0.8em 1.05em;
+  gap: 0.92em;
+}
+#careerRoute[data-team='staff'] {
+  --career: #f3cbff;
+  border-color: #dcacf2a8;
+  background: linear-gradient(108deg, #3a2956, #14283f);
+}
+#careerRoute > section {
+  flex: 1;
+  display: grid;
+  gap: 0.21em;
+}
+#careerRoute > i,
+.badgePhoto.pipBadge {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #071932 url(art/pip.webp) no-repeat left 40% / 200% auto;
+}
+#careerRoute > i {
+  width: 3.48em;
+  height: 3.48em;
+}
+#careerRoute[data-team='staff'] > i {
+  background-image: url(art/vesper.webp);
+}
+#careerRoute small {
+  color: inherit;
+  letter-spacing: 0.09em;
+  font-size: 0.7em;
+}
+#careerRoute strong {
+  color: var(--cream);
+  font: 680 1.36em/1.16 var(--title);
+}
+#careerRoute span {
+  font-size: 0.88em;
+}
+#careerRoute:hover,
+#nextChapter:hover {
+  filter: brightness(1.2);
+}
+#careerRoute .icon {
+  flex: none;
+}
+#storyInbox:has(#careerRoute:not([hidden])) #careerPath {
+  display: none;
+}
+#storyInbox:has(#careerRoute:not([hidden])) #careerCard {
+  padding-block: 0.66em;
+}
+#storyInbox:has(#careerRoute:not([hidden])) #appraisalRoute {
+  font-size: 0.84em;
+  padding: 0.35em 0;
+  margin: 0;
+  min-height: 2.45em;
+  background: none;
+  color: inherit;
+}
+#storyInbox:has(#careerRoute:not([hidden])) #storyList span {
+  display: none;
+}
+#nextChapter {
+  margin: 0.78em 0 0.22em;
+  padding: 0.8em 1.2em;
+  border-radius: 2em;
+  font-size: 0.95em;
+  color: #082336;
+  background: #8ef2d7;
+}
+#careerNotes {
+  margin-top: 1em;
+}
+#careerNotes,
+#careerWork {
+  --ice: #91fae3;
+  --violet: #dfbaff;
+  --signal: var(--ice);
+}
+#careerWork[data-kind='case'] {
+  --signal: var(--violet);
+}
+#careerWork {
+  margin: 0.78em 0;
+  display: grid;
+  gap: 0.66em;
+}
+.shiftStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #05192cba;
+  border-radius: 0.82em;
+  border: 1px solid #9ad4e434;
+  overflow: hidden;
+}
+.shiftStats section {
+  display: grid;
+  text-align: center;
+  gap: 0.16em;
+  padding: 0.52em 0.2em;
+}
+.shiftStats section + section {
+  border-left: 1px solid #94d0e034;
+}
+#careerWork .shiftStats small,
+#careerNotes .shiftStats small {
+  font-size: 0.67em;
+  letter-spacing: 0.09em;
+  color: #b2cedf;
+}
+.shiftStats b {
+  font: 700 1.17em/1.23 var(--title);
+  color: #f8da9c;
+}
+.shiftStats .risk b {
+  color: #ffb598;
+}
+.shiftStats .safe b {
+  color: var(--ice);
+}
+#city #careerWork button {
+  border-radius: 0.66em;
+  padding: 0.56em 0.73em;
+  background: #173952;
+  color: #eaf7ff;
+  border: 1px solid #87c1dc57;
+  touch-action: pan-y;
+  white-space: normal;
+  min-height: 2.65em;
+}
+#city #careerWork button:enabled:hover,
+#city #careerWork button:focus-visible {
+  border-color: var(--signal);
+  filter: brightness(1.13);
+}
+#city #careerWork button[aria-pressed='true'] {
+  border-color: var(--signal);
+  background: #1b5b60;
+  color: var(--signal);
+}
+.rota {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 0.33em;
+  align-items: center;
+}
+#city .rota small {
+  letter-spacing: 0.07em;
+}
+.rota > section {
+  display: grid;
+  justify-items: center;
+  gap: 0.04em;
+  padding: 0.2em 0;
+}
+.rota .badgePhoto {
+  width: 2.08em;
+  height: 2.08em;
+  margin-bottom: 0.21em;
+}
+.rota strong {
+  font-size: 0.94em;
+}
+.rota span {
+  font-weight: 650;
+  font-size: 0.78em;
+  color: #c8dce8;
+}
+.rota b {
+  font-size: 0.93em;
+  color: #f1f8ff;
+}
+.rota b.upNext {
+  color: #ffda82;
+}
+#city #careerWork .rota button {
+  font-size: 1.02em;
+  min-height: 2.35em;
+  padding: 0.35em 0.5em;
+}
+.rota .planInfo {
+  grid-column: 1/-1;
+  text-align: center;
+  font-size: 0.88em;
+  color: var(--signal);
+  padding: 0.27em 0;
+}
+.paperTrail {
+  display: grid;
+  gap: 0.37em;
+}
+#city #careerWork .paperTrail button {
+  text-align: left;
+  justify-content: start;
+  gap: 0.82em;
+}
+#city #careerWork .paperTrail button[aria-pressed='true'] {
+  background: #392f5e;
+}
+.paperTrail b {
+  font-size: 0.94em;
+  color: #ecd5ff;
+}
+.paperTrail span {
+  display: block;
+  font-size: 0.89em;
+  color: #f3f3fa;
+  font-weight: 600;
+}
+#city .paperTrail kbd {
+  color: var(--signal);
+  min-width: 1.85em;
+  text-align: center;
+}
+#careerActions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.47em;
+}
+#city #careerWork #submitWork {
+  color: #0c253b;
+  background: var(--signal);
+  font-weight: 950;
+}
+#city #careerWork #clearWork {
+  background: none;
+  color: #d6e5f2;
+}
+#careerWork:not([hidden]) ~ #replyList:empty {
+  display: none;
+}
+#cityMeeting:has(#careerWork:not([hidden])) #cityContact {
+  letter-spacing: 0.11em;
+}
+#cityMeeting:has(#careerWork:not([hidden])) #speech {
+  margin: 0.52em 0;
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #cityMeeting.talk:has(#careerWork:not([hidden])) {
+    max-height: 66dvh;
+    padding: 0.87em 1em;
+    overscroll-behavior: contain;
+  }
+  #city #cityMeeting:has(#careerWork:not([hidden])) blockquote {
+    font-size: 1.04em;
+    margin: 0.35em 0;
+  }
+  #city #cityMeeting:has(#careerWork:not([hidden])) #cityBrief {
+    margin: 0.39em 0;
+  }
+  #city #careerWork {
+    margin: 0.55em 0;
+    gap: 0.5em;
+  }
+  #city #careerWork .rota button {
+    min-height: 36px;
+  }
+  #city #careerWork .paperTrail button {
+    padding: 0.45em 0.66em;
+  }
+  #city .paperTrail span {
+    font-size: 0.95em;
+  }
+  .shiftStats section {
+    padding: 0.41em 0.08em;
+  }
+  #careerRoute {
+    gap: 0.65em;
+    padding: 0.79em;
+  }
+  #careerRoute > i {
+    height: 3em;
+    width: 3em;
+  }
+  #careerRoute small {
+    letter-spacing: 0.055em;
+  }
+}
+@media (max-width: 365px) {
+  #careerRoute > i {
+    display: none;
+  }
+  #careerWork .rota > section .badgePhoto {
+    display: none;
+  }
+  #careerWork .rota span {
+    font-size: 0.81em;
+  }
+}
+}

@@ -1,0 +1,279 @@
+@layer game {
+/* A route strip shows who holds each contract, even before a takeover. */
+#jobDialog.business > header {
+  background:
+    linear-gradient(90deg, #08243e 12%, #092440f2 37%, #09244000 72%),
+    url(art/last-bus.svg) right center / auto 100% no-repeat #092440;
+  padding-right: 36%;
+}
+#jobDialog.business h2 {
+  font-size: clamp(25px, 3.8vh, 35px);
+  line-height: 1.07;
+}
+#jobDialog.business .jobFact {
+  min-width: 0;
+  padding-inline: 0.78em;
+}
+#jobDialog.business .jobFact b {
+  font-size: 1.06em;
+  white-space: nowrap;
+}
+#jobDialog.business .jobFacts {
+  padding: 0.75em 0;
+}
+#jobDialog.business .jobFact:first-child {
+  flex: 1.15;
+}
+#jobNav button {
+  padding-inline: 0.45em;
+}
+#jobNav #jobTeam {
+  flex: 1.36;
+  white-space: nowrap;
+}
+#jobDialog button:disabled,
+#replyList button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ventureBoard {
+  padding: 0.2em 0.5em 0.4em;
+}
+.ventureTeams,
+.ventureStops,
+.ventureChecklist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ventureTeams {
+  color: #ffc8a3;
+  font-weight: 880;
+  font-size: 0.92em;
+}
+.ventureTeams b {
+  color: var(--mint);
+}
+.ventureStops {
+  margin: 0.68em 0.45em 0;
+  position: relative;
+  isolation: isolate;
+}
+.ventureStops:before {
+  content: '';
+  height: 3px;
+  position: absolute;
+  inset: calc(50% - 1.5px) 0 auto;
+  z-index: -1;
+  background: linear-gradient(90deg, #5cdabb, #8fb1cd 42%, #ffb385);
+}
+.ventureIcon {
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.48em;
+  aspect-ratio: 1;
+  background: #092039;
+  color: #badff9;
+}
+.ventureIcon svg {
+  width: 1.37em;
+  height: 1.37em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ventureStops .ventureIcon {
+  border-radius: 100%;
+  width: 2.25em;
+  color: #ffc79c;
+  background: #383348;
+  border: 1.5px solid #ebb48e;
+}
+.ventureStops .won .ventureIcon {
+  background: #135254;
+  color: #a9ffe1;
+  border-color: #95fadd;
+}
+#jobDialog .ventureRow {
+  min-width: 0;
+  padding: 0.75em 0.85em;
+  gap: 0.72em;
+}
+#jobDialog .ventureRow > b {
+  font-size: 1em;
+}
+#jobDialog div.ventureRow {
+  box-shadow: none;
+  background: #132e48;
+}
+#jobDialog div.ventureRow:not(.signed) > b {
+  font-size: 0.8em;
+  color: #bed6ec;
+}
+#jobDialog .ventureRow.nextDeal {
+  border-color: #ffdb8acf;
+  background: linear-gradient(120deg, #284e62, #19394e);
+}
+.nextDeal .ventureIcon {
+  background: #ffcf71;
+  color: #412307;
+}
+#jobDialog .nextDeal > b {
+  color: var(--gold);
+}
+#jobDialog .ventureRow.signed .ventureIcon {
+  color: var(--mint);
+}
+.ventureChecklist {
+  margin: 0;
+  padding: 0.5em 1em;
+  background: #06192cc4;
+  border: 1px solid #8fb5d43d;
+  border-radius: 16px;
+}
+.ventureChecklist li {
+  color: #ffd28a;
+  padding: 0.52em 0;
+  font-size: 0.92em;
+  gap: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.ventureChecklist .ready {
+  color: var(--mint);
+}
+.ventureChecklist li + li {
+  border-top: 1px solid #d5eeff1f;
+}
+@media (max-width: 520px) {
+  #jobDialog.business > header {
+    padding-right: 36%;
+    background-position:
+      0 0,
+      right -22px center;
+  }
+  #jobDialog.business .jobFact {
+    padding-inline: 0.55em;
+  }
+  #jobDialog.business .jobFact b {
+    font-size: clamp(12px, 3.68vw, 15px);
+  }
+  #jobNav button {
+    font-size: clamp(12px, 3.4vw, 14px);
+    padding-inline: 0.15em;
+  }
+  #jobDialog .ventureRow {
+    padding: 0.65em 0.72em;
+  }
+}
+@media (max-width: 355px) {
+  #jobDialog.business > header {
+    background-position:
+      0 0,
+      right -41px center;
+  }
+  #jobDialog.business .jobFact {
+    font-size: 12px;
+  }
+  #jobNav {
+    gap: 0.17em;
+  }
+  #jobNav button {
+    font-size: 11.5px;
+  }
+}
+
+/* The same seats are visible before booking and as the votes come in. */
+.boardVotes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0.34em;
+  text-align: center;
+  font-size: 0.9em;
+}
+#ceoVotes {
+  margin: 0.7em 0 0.45em;
+}
+.boardVotes li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  line-height: 1.25;
+  padding: 0.45em 0;
+  gap: 0.23em;
+  border-radius: 0.8em;
+  border: 1px solid #86b9d04a;
+  background: #0a223c;
+  color: #c5dbef;
+}
+.boardVotes .open {
+  border-style: dashed;
+}
+.boardVotes .for {
+  background: #10434a;
+  border-color: #6bf1c794;
+  color: #8ffada;
+}
+.boardVotes .against {
+  background: #412e3b;
+  border-color: #ff946a8a;
+  color: #ffbd99;
+}
+.boardVotes .ventureIcon {
+  background: none;
+  color: inherit;
+  width: 1.6em;
+}
+.boardVotes span {
+  font-weight: 780;
+  font-size: 0.9em;
+}
+.boardVotes b {
+  font-weight: 930;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ceoVotes li:not(.open) .ventureIcon {
+    animation: castVote 0.3s ease-out both;
+  }
+  #ceoVotes li:nth-child(4) .ventureIcon {
+    animation-delay: 0.12s;
+  }
+  #ceoVotes li:nth-child(5) .ventureIcon {
+    animation-delay: 0.22s;
+  }
+  @keyframes castVote {
+    from {
+      transform: translateY(-0.34em);
+      opacity: 0.2;
+    }
+  }
+}
+
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #cityMeeting.talk:has(#ceoVotes:not([hidden])) {
+    max-height: 62dvh;
+  }
+  #ceoVotes {
+    margin: 0.38em 0;
+  }
+  #ceoVotes .boardVotes li {
+    gap: 0.05em;
+    padding: 0.3em 0;
+  }
+  #ceoVotes:not([hidden]) ~ #jobMeeting {
+    margin: 0.24em 0;
+  }
+  #ceoVotes:not([hidden]) ~ #meetingVoices {
+    margin: 0.28em 0;
+  }
+  #ceoVotes:not([hidden]) ~ #meetingVoices > section {
+    padding: 0.45em 0.72em;
+  }
+}
+}

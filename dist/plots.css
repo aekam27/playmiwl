@@ -1,0 +1,339 @@
+@layer game {
+/* Case files use one visual identity from the private tip to the public hearing. */
+#city #plotBadge {
+  position: absolute;
+  right: var(--edge);
+  top: calc(var(--pad) + 5.1em);
+  min-height: 40px;
+  gap: 0.58em;
+  padding: 0.65em 1em;
+  border: 1px solid #ffda91aa;
+  color: #ffdf9d;
+  background: linear-gradient(125deg, #463249f5, #231f39f5);
+  box-shadow: 0 5px 18px #02122142;
+}
+#city #plotBadge svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+#city #plotBadge[data-state='ready'] {
+  background: #123e44;
+  color: #aeffe2;
+  border-color: #84ebce;
+}
+#allianceContent .privateTip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75em;
+  text-align: left;
+  color: #ffefd3;
+  background: linear-gradient(115deg, #3f2e41, #262941);
+  border: 1px solid #ffda9169;
+  padding: 0.85em 0.92em;
+  margin: 0.76em 0;
+  text-wrap: pretty;
+}
+.privateTip > span {
+  display: grid;
+  gap: 0.22em;
+}
+#allianceContent .privateTip small {
+  color: #ffd28a;
+}
+.privateTip .badgePhoto,
+#caseDialog .caseMessage .badgePhoto {
+  width: 2.84em;
+  height: 2.84em;
+}
+.privateTip b {
+  margin-left: auto;
+  color: #ffda91;
+  font-size: 1.5em;
+}
+#city #meetingVoices #presentProof {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 0.69em;
+  background: #203650;
+  color: #c4ddf5;
+  padding: 0.52em 0.84em;
+  border: 1px solid #98c8f329;
+  min-height: 35px;
+  font-size: 0.95em;
+}
+#city #meetingVoices #presentProof[data-state='ready'] {
+  background: linear-gradient(125deg, #ffd987, #ffb750);
+  border-color: #ffe5b6;
+  color: #271b24;
+}
+#city #meetingVoices #presentProof[data-state='cleared'] {
+  background: #174047;
+  color: #95ffdb;
+  border-color: #63cdb477;
+}
+#caseDialog {
+  width: min(94vw, 536px);
+  max-height: 92dvh;
+  overflow: auto;
+  text-align: left;
+  padding: 1.4em 1.55em;
+  background: radial-gradient(ellipse at 90% 0%, #2c4664, transparent 64%), #0d1d33;
+  color: #fdf0d3;
+  border: 1px solid #89b9e06b;
+  border-radius: 24px;
+  box-shadow: 0 24px 100px #03142580;
+  font:
+    720 16px/1.35 Nunito,
+    sans-serif;
+}
+#caseDialog::backdrop {
+  background: #0412259c;
+  backdrop-filter: blur(5px);
+}
+#caseDialog header {
+  margin-right: 2.2em;
+}
+#caseDialog small {
+  color: #ffda92;
+  font:
+    950 0.71em/1.2 Nunito,
+    sans-serif;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+#caseDialog h2,
+#caseDialog h3 {
+  font: 680 1.78em/1.1 var(--title);
+  margin: 0.2em 0 0.55em;
+  letter-spacing: -0.02em;
+}
+#caseDialog h3 {
+  font-size: 1.19em;
+  margin: 0.3em 0 0.6em;
+}
+#caseDialog p {
+  margin: 0;
+}
+#caseDialog .caseDocs p {
+  color: inherit;
+  font-size: 1em;
+  line-height: 1.34;
+}
+#caseDialog .caseMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.84em;
+  padding: 0.86em 1em;
+  background: #102637b8;
+  border: 1px solid #91dade47;
+  border-radius: 1em;
+}
+#caseDialog .caseMessage b {
+  color: #87f4d9;
+  font-size: 0.88em;
+}
+#caseDialog q {
+  display: block;
+  color: #f2f7fc;
+  font-size: 0.96em;
+  margin-top: 0.22em;
+}
+.caseWho {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  margin: 1.18em 0 0.75em;
+  font-size: 0.94em;
+}
+.caseWho small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.caseDocs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.74em;
+}
+.caseDocs article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.92em;
+  padding: 1.02em;
+  border-radius: 12px;
+  gap: 0.45em;
+}
+.caseDocs article[data-collected='true'] {
+  box-shadow: 0 6px 11px #00122c32;
+  background: linear-gradient(#fff6d9, #f8e7bc);
+  color: #312536;
+}
+.caseDocs article:nth-child(2)[data-collected='true'] {
+  background: linear-gradient(#d4fcf4, #b8e2e5);
+  color: #11283d;
+}
+#caseDialog .caseDocs article[data-collected='true'] small {
+  color: #76440b;
+}
+#caseDialog .caseDocs article:nth-child(2)[data-collected='true'] small {
+  color: #135a5a;
+}
+.caseDocs article[data-collected='true']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1.15em;
+  height: 1.15em;
+  background: linear-gradient(45deg, #01213329 50%, #162941 51%);
+  border-radius: 0 0 0 5px;
+}
+.caseDocs article span {
+  font-size: 0.84em;
+}
+.caseDocs article b {
+  border-top: 1px dashed #1f334553;
+  padding-top: 0.58em;
+}
+.caseDocs article[data-collected='false'] {
+  color: #b9cadc;
+  background: #08162b76;
+  border: 1px dashed #98bad666;
+}
+.caseDocs article[data-collected='false'] b {
+  border-color: #8babc54d;
+}
+#caseDialog .caseNext,
+#caseDialog .caseHuddle,
+#caseDialog .caseFinding,
+#caseDialog .caseQuestion {
+  margin: 1em 0 0;
+  padding: 0.85em 1em;
+  border: 1px solid #759ed733;
+  border-radius: 1em;
+  background: #08162b8c;
+}
+#caseDialog .caseNext {
+  font-size: 0.94em;
+  color: #e1edfe;
+}
+#caseDialog .caseHuddle p {
+  margin-top: 0.44em;
+}
+#caseDialog .caseHuddle strong {
+  color: #ffbbc3;
+}
+#caseDialog .caseHuddle q {
+  display: inline;
+}
+#caseDialog .caseFinding {
+  display: grid;
+  gap: 0.4em;
+  background: #12383f;
+  border-color: #79dbb582;
+}
+#caseDialog .caseFinding small {
+  color: #8dffd9;
+}
+#caseDialog .caseFinding span {
+  color: #a0cfcc;
+  font-size: 0.84em;
+}
+#caseDialog .caseQuestion {
+  padding: 0.93em;
+}
+#caseDialog .caseQuestion button,
+#caseDialog #caseClose {
+  width: 100%;
+  min-height: 43px;
+  border-radius: 0.8em;
+  font-size: 0.94em;
+  padding: 0.59em 0.96em;
+  line-height: 1.25;
+}
+#caseDialog .caseQuestion button {
+  justify-content: flex-start;
+  text-align: left;
+  margin: 0.22em 0;
+  background: #18434b;
+  color: #a6ffea;
+  border: 1px solid #80d7d068;
+}
+#caseDialog .caseQuestion button.unsupported {
+  background: #462a40;
+  color: #ffb6be;
+  border-color: #ff9c9c66;
+}
+#caseDialog .caseQuestion p {
+  color: #bdd2e4;
+  font-size: 0.82em;
+  margin-top: 0.58em;
+}
+#caseDialog #caseClose {
+  margin-top: 1em;
+  color: #33223e;
+  background: #ffcf74;
+  border-color: #ffe2ac;
+}
+#caseDialog[data-phase='floor'] #caseClose {
+  color: #d3e4f6;
+  background: #ffffff09;
+  border: 1px solid #adcbeb4f;
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #plotBadge {
+    top: calc(var(--pad) + 6.25em);
+    font-size: 0.84em;
+    min-height: 36px;
+    padding: 0.63em 0.88em;
+  }
+  #caseDialog {
+    font-size: 14px;
+    padding: 1.15em;
+    border-radius: 20px;
+    max-height: 94dvh;
+  }
+  #caseDialog h2 {
+    font-size: 1.58em;
+  }
+  .caseDocs article {
+    padding: 0.9em;
+  }
+  #caseDialog .caseMessage {
+    padding: 0.71em 0.84em;
+  }
+  #city #meetingVoices #presentProof {
+    min-height: 32px;
+  }
+  #city:has(#plotBadge:not([hidden])) :is(#cityTask, #cityNotice) {
+    max-width: calc(100vw - 145px);
+  }
+  #city #cityMeeting.talk:has(#meetingVoices #presentProof) {
+    max-height: 65dvh;
+    padding-block: 0.72em;
+  }
+  #city #cityMeeting.talk:has(#presentProof) #meetingVoices {
+    gap: 0.29em;
+  }
+  #city #cityMeeting.talk:has(#presentProof) #replyList {
+    margin: 0.43em 0;
+  }
+  #city #cityMeeting.talk:has(#presentProof) #replyList button {
+    padding-block: 0.46em;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #city #plotBadge {
+    top: calc(var(--pad) + 5.25em);
+    font-size: 0.91em;
+    min-height: 34px;
+  }
+}
+@media (max-width: 340px) {
+  .caseDocs {
+    grid-template-columns: 1fr;
+  }
+}
+}

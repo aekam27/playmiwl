@@ -1,0 +1,38 @@
+@layer game {
+/* Miwl's workweek */
+/* Keep the 3D cast and dialogue in separate regions on narrow screens. */
+#arcade.inOffice > :not(#game) {
+  display: none !important;
+}
+#weekDialog {
+  max-width: min(90%, 540px);
+}
+#logbook {
+  padding: 0;
+  text-align: left;
+  list-style-type: none;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#logbook li {
+  border-left: 2px solid #62dec9;
+  padding-left: 13px;
+  margin: 0.85em auto;
+  color: #d7e4f1;
+}
+#logbook strong {
+  color: #ffda86;
+  display: block;
+}
+#weekStorage {
+  font-size: 14px;
+  margin: 7px 0 16px;
+}
+#bookCount {
+  color: var(--gold);
+  font-weight: 850;
+}
+#checkWeek {
+  margin-top: 16px;
+}
+}

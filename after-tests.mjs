@@ -1,0 +1,198 @@
+import assert from 'node:assert/strict';
+import { City, coast, east, towers } from './dist/roam.mjs';
+import { venues } from './dist/after-hours.mjs';
+import { offer, accept, pages, decide } from './dist/first-job.mjs';
+import { start, review, reload } from './tenure-fixtures.mjs';
+
+const data = new Map(),
+  storage = { getItem: (k) => data.get(k), setItem: (k, v) => data.set(k, v) };
+let m = new City(storage),
+  a = m.after;
+assert(!a.intro);
+assert(offer.text.includes('23'));
+assert(!accept(a, 42));
+assert(accept(a, 0));
+assert(!accept(a, 1));
+assert.equal(a.guest.name, 'Ren Day');
+assert.equal(a.guest.trust, 1);
+assert(!decide(a, 0, 1));
+assert(decide(a, 0, 0));
+assert(!decide(a, 0, 0));
+assert(!decide(a, 4, 0));
+m = new City(storage);
+a = m.after;
+assert(a.intro);
+assert.equal(a.guest.trust, 1);
+assert.equal(a.decisions[0], 0);
+assert.equal(coast.right - coast.left, 438);
+assert.equal(east.length, 7);
+assert.equal(new Set([...towers, ...venues].map((v) => v.id)).size, 18);
+for (const v of venues) {
+  m.pin = v;
+  m.save();
+  m = new City(storage);
+  a = m.after;
+  assert.equal(m.pin, v);
+  assert(a.arrive(v));
+  assert.equal(a.place, v);
+  assert.equal(m.pin, null);
+  assert.equal(m.action, 'Visit');
+  assert(!m.blocked(m.p, 0.45, 0, null, false));
+  assert(m.blocked({ x: v.x, z: v.z + 14 }, 0.45, 0, null, false));
+  m = new City(storage);
+  a = m.after;
+  assert.equal(a.place, v);
+}
+const [club, dinner, campus, terrace, precinct, water] = venues;
+assert(a.arrive(terrace));
+assert(!a.act(0));
+assert(!a.invite);
+assert(a.arrive(club));
+assert(!a.act(1));
+assert(!a.act(-1));
+assert(a.act(0));
+assert(!a.arrive(terrace));
+assert(!a.act(0));
+function perfectDance(m, hz) {
+  const a = m.after;
+  for (let n = 0; a.game && n < 16 * hz; n++) {
+    if (a.game.t > 0.68) {
+      a.move(a.target);
+      a.move(a.target);
+    }
+    m.step(1 / hz);
+  }
+  assert.equal(a.game, null);
+  assert.match(a.outcome.line, /12\/12/);
+}
+perfectDance(m, 60);
+assert(a.invite);
+assert.equal(a.guest.trust, 2);
+assert.equal(m.people.friend, a.guest);
+assert.equal(new City(storage).after.best, 12);
+assert(new City(storage).after.covered);
+assert(a.arrive(terrace));
+assert(a.act(0));
+assert(!a.covered);
+perfectDance(m, 60);
+assert.equal(m.wallet.balance, 0);
+assert(a.arrive(club));
+assert(a.act(0));
+a.finish('leave');
+assert(a.arrive(terrace));
+assert(!a.act(0));
+assert(a.act(2));
+assert(!a.invite);
+assert.equal(a.guest.trust, 0);
+assert(!a.act(2));
+assert.equal(m.wallet.bills.days, 0);
+m = start();
+a = m.after;
+assert(a.intro);
+assert(!accept(a, 0));
+assert.equal(a.guestId, 11);
+a.chooseGuest(21);
+assert.equal(a.guestId, 11);
+assert(a.arrive(dinner));
+assert(a.act(1));
+assert(a.game.seated);
+assert.equal(a.guest.trust, 2);
+assert.equal(m.wallet.balance, 67600);
+a.finish('leave');
+assert(a.arrive(water));
+assert(a.act(0));
+a.finish('leave');
+assert.equal(a.guest.trust, 2);
+assert.equal(reload(m).wallet.balance, 64400);
+assert.equal(reload(m).people.friend.id, 11);
+assert(a.arrive(club));
+assert(a.act(1));
+a.finish('leave');
+assert(a.invite);
+assert(a.arrive(terrace));
+assert(a.act(0));
+assert(!a.invite);
+perfectDance(m, 30);
+assert.equal(m.wallet.balance, 62350);
+assert(a.goBack());
+assert.equal(a.place, null);
+m.startJob(towers[0]);
+assert(!a.arrive(club));
+m.job = null;
+m.enter(towers[0]);
+assert(!a.canTravel);
+assert(!a.arrive(club));
+
+function victory(m) {
+  const a = m.after;
+  for (let i = 0; i < 1400 && a.game; i++) {
+    const g = a.game;
+    if (g.t > 0.65 && g.t < 0.91) a.move(a.target);
+    if (g.t > 1.4) a.move(0);
+    m.step(1 / 120);
+  }
+  assert.equal(a.game, null);
+  assert.match(a.outcome.line, /won/);
+}
+m = start();
+a = m.after;
+assert(a.arrive(campus));
+assert(a.act(1));
+victory(m);
+assert.equal(a.incidents, 0);
+assert.equal(m.wallet.balance, 75000);
+assert(a.goBack());
+for (let i = 0; i < 100; i++) m.step(1 / 120, { forward: 1 });
+const colleague = m.people.nearby()[0];
+assert(colleague);
+assert(!a.meet(colleague, 'fight'));
+assert(m.people.begin(colleague));
+assert(a.meet(colleague, 'joke'));
+assert(!a.meet(colleague, 'joke'));
+assert(a.meet(colleague, 'swear'));
+assert.equal(colleague.trust, -1);
+assert(a.meet(colleague, 'fight'));
+m.people.end();
+assert(!a.meet(colleague, 'fight'));
+victory(m);
+assert.equal(colleague.trust, -4);
+assert.equal(m.wallet.balance, 67000);
+assert.equal(a.openCases, 1);
+assert.equal(a.pending, 1);
+assert.equal(m.patrol.arrests, 1);
+assert.equal(a.outcome.kind, 'custody');
+assert(Math.abs(m.p.x - precinct.x) <= 8 && Math.abs(m.p.z - precinct.z) <= 9);
+m = reload(m);
+assert.equal(m.patrol.arrests, 1);
+assert.equal(m.wallet.bills.fines, 8000);
+a = m.after;
+assert.equal(m.people.gossip.id, colleague.id);
+assert(m.people.begin(m.people.gossip, true));
+assert(!a.meet(m.people.gossip, 'fight'));
+m.people.end();
+assert(a.arrive(precinct));
+assert(!a.service());
+m.wallet.deliver();
+assert(a.service());
+assert(!a.service());
+assert.equal(a.openCases, 0);
+assert.equal(a.cases.length, 1);
+assert.equal(a.pending, 1);
+assert(a.goBack());
+const r = review(m, 0, [2, 3, 0], 1, 1, [0, 1, 2, 3]);
+assert(!r.excellent);
+assert.equal(r.conduct, 1);
+assert.equal(a.pending, 0);
+m = reload(m);
+assert.equal(m.after.cleared, 1);
+assert.equal(m.tenure.final.conduct, 1);
+assert(m.tenure.next());
+assert.equal(m.tenure.score.risks, 0);
+assert.equal(reload(m).tenure.records[0].conduct, 1);
+m = start(true, { after: { intro: true, pending: 2, incidents: 2 } });
+assert(review(m, 0, [2, 3, 0], 1, 1, [0, 1, 2, 3]).fired);
+assert(pages(m.after).some((p) => p.title.includes('Fired')));
+assert.equal(reload(m).tenure.final.conduct, 2);
+console.log(
+  'First job, Eastbank travel, invitations, dance timing, dining, trust, sparring, case files, service and HR reviews passed.',
+);

@@ -1,0 +1,354 @@
+@layer game {
+/* The same gold paper marks the invitation in the inbox, the next
+   appointment after a meeting and the career file in Miwl's notebook. */
+#careerCard {
+  --accent: #ffda8a;
+  margin: 0.84em 0;
+  padding: 0.86em 1.08em;
+  border-radius: 1em;
+  border: 1px solid #dfb87880;
+  background:
+    radial-gradient(ellipse at -8% 0%, #714833a0, transparent 68%), linear-gradient(130deg, #2a2434, #112339);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  color: var(--accent);
+}
+#careerCard[data-stage='promoted'] {
+  --accent: #8ef2d7;
+  background: linear-gradient(124deg, #154c50, #153451);
+  border-color: #78ffda8e;
+}
+#careerCard[data-stage='passed'] {
+  --accent: #ffb69a;
+}
+#careerCard > .icon {
+  flex: none;
+  width: 3.3em;
+  height: 3.3em;
+  padding: 0.66em;
+  border-radius: 50%;
+  color: var(--accent);
+  background: #412e29a0;
+  border: 1px solid currentColor;
+  box-shadow:
+    0 0 0 4px #fce1810d,
+    inset 0 0 12px #f8c26917;
+}
+#careerCard > section {
+  flex: 1;
+  min-width: 0;
+}
+#careerCard header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24em;
+  align-items: center;
+  justify-content: space-between;
+}
+#careerCard small {
+  color: inherit;
+  font-size: 0.7em;
+  letter-spacing: 0.11em;
+}
+#careerCount {
+  font-size: 0.78em;
+  font-weight: 900;
+}
+#careerTitle {
+  color: var(--cream);
+  display: block;
+  font: 680 1.3em/1.18 var(--title);
+  margin: 0.15em 0;
+}
+#careerHint {
+  font-size: 0.89em;
+  line-height: 1.28;
+  color: #f1f5f7;
+  display: block;
+}
+#careerPath {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 0.64em;
+}
+#careerPath i {
+  height: 4px;
+  background: #e2e9f340;
+  border-radius: 2em;
+}
+#careerPath i.filed {
+  background: var(--accent);
+}
+#appraisalRoute {
+  background: var(--accent);
+  color: #192537;
+  font-size: 0.93em;
+  font-weight: 950;
+  border-radius: 1.6em;
+  margin-top: 0.8em;
+  padding: 0.64em 1.15em;
+  min-height: 38px;
+}
+#city #followWork {
+  display: flex;
+  width: 100%;
+  background: linear-gradient(105deg, #513934, #363041);
+  color: #fff3d6;
+  border: 1px solid #ffdf8b8c;
+  text-align: left;
+  border-radius: 0.87em;
+  justify-content: space-between;
+  touch-action: pan-y;
+  margin: 0.65em 0 1em;
+  white-space: normal;
+}
+#appraisalRoute:hover,
+#city #followWork:hover {
+  filter: brightness(1.16);
+}
+#city #followWork small {
+  color: #ffdb92;
+  margin-bottom: 0.34em;
+  font-size: 0.71em;
+  letter-spacing: 0.1em;
+}
+#city #followMessage {
+  display: block;
+  font-size: 0.92em;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 0.34em 0;
+  color: #f0ebee;
+}
+#city #followWork .icon {
+  color: #ffdc8a;
+  flex: none;
+}
+#reviewBook {
+  text-align: left;
+  color: #d7e7f3;
+  border: 1px solid #ffcb6b59;
+  border-radius: 1em;
+  margin: 0.92em auto;
+  background: #071c30a6;
+  padding: 0.85em 1.08em;
+  font-size: 0.94em;
+}
+#reviewBook summary {
+  cursor: pointer;
+  font-weight: 850;
+  color: #ffdc92;
+  line-height: 1.26;
+}
+#reviewBook p {
+  font-size: 0.98em;
+  margin-top: 0.82em;
+}
+#reviewFile section {
+  display: grid;
+  gap: 0.15em;
+  margin: 0.83em 0;
+  line-height: 1.33;
+}
+#reviewFile section b {
+  color: #a4fbe5;
+}
+#reviewFile details {
+  margin-top: 0.86em;
+  padding-top: 0.8em;
+  border-top: 1px solid #acd0e136;
+}
+#reviewFile details summary {
+  color: #c6e7fb;
+}
+.panelSheet {
+  margin: 0.78em 0;
+  list-style: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.9em;
+  background: #061729a8;
+  border: 1px solid #c1d8ea2e;
+  text-align: left;
+}
+.panelSheet li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.17em 0.72em;
+  border-bottom: 1px solid #9ebdd422;
+  padding: 0.53em 0.87em;
+  font-size: 0.95em;
+  line-height: 1.28;
+  align-items: center;
+}
+.panelSheet li:last-child {
+  border: none;
+}
+.panelSheet li[data-vote='yes'] {
+  --vote: #82f7d5;
+}
+.panelSheet li[data-vote='no'] {
+  --vote: #ffb592;
+}
+.panelSheet b {
+  color: #f9f4e7;
+}
+.panelSheet strong {
+  color: var(--vote);
+  font-size: 0.89em;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.panelSheet strong::before {
+  content: '';
+  width: 0.54em;
+  height: 0.54em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.panelSheet span {
+  grid-column: 1/-1;
+  color: #c1d7e9;
+  font-size: 0.94em;
+  font-weight: 610;
+}
+#city #panelVotes .rollCall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+#city .rollCall li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding: 0.59em 0.26em;
+  border: 0;
+}
+#city .rollCall li + li {
+  border-left: 1px solid #afd6f827;
+}
+#city .rollCall span {
+  display: none;
+}
+#panelVotes:has(.rollCall) ~ #meetingVoices strong {
+  display: none;
+}
+#panelVotes:not([hidden]) ~ #replyList:empty {
+  display: none;
+}
+#panelVotes:not([hidden]) ~ #meetingVoices > section {
+  padding: 0.5em 0.71em;
+}
+#storyInbox #storyList {
+  gap: 0.65em;
+  margin: 0.75em 0;
+}
+#storyInbox #storyList button {
+  padding: 0.83em 0.97em;
+}
+@media (max-height: 830px), (max-width: 740px) {
+  #storyInbox {
+    padding-block: 1.38em;
+    font-size: 14px;
+  }
+  #storyInbox #storyList button {
+    padding: 0.68em 0.87em;
+  }
+  #storyInbox #storyList section {
+    gap: 0.13em;
+  }
+  #storyInbox #storyList i {
+    width: 3.49em;
+    height: 3.49em;
+  }
+  #careerCard {
+    padding: 0.8em 0.87em;
+    gap: 0.78em;
+  }
+  #careerCard > .icon {
+    width: 2.88em;
+    height: 2.88em;
+  }
+  #careerCard small {
+    letter-spacing: 0.056em;
+  }
+  #careerCount {
+    font-size: 0.76em;
+  }
+  #careerCard header {
+    column-gap: 0.42em;
+  }
+}
+@media (max-width: 460px) {
+  #careerCard > .icon {
+    display: none;
+  }
+  #storyInbox #storyList button {
+    gap: 0.58em;
+  }
+  #careerTitle {
+    font-size: 1.26em;
+  }
+  #careerCard small {
+    font-size: 0.68em;
+  }
+  #reviewBook {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #cityMeeting.talk:has(#meetingVoices:not([hidden]), #panelVotes:not([hidden])) {
+    max-height: 61dvh;
+  }
+  #cityMeeting.talk #meetingVoices:not([hidden]) {
+    margin: 0.44em 0;
+  }
+  #cityMeeting.talk #meetingVoices:not([hidden]) > section {
+    padding-block: 0.38em;
+  }
+  #cityMeeting.talk:has(#meetingVoices:not([hidden])) #cityBrief {
+    margin-bottom: 0.44em;
+  }
+  #city #meetingVoices:not([hidden]) ~ #replyList,
+  #city #panelVotes:not([hidden]) ~ #replyList {
+    margin: 0.57em 0;
+  }
+  #panelVotes li {
+    padding: 0.49em 0.77em;
+  }
+  #panelVotes:not([hidden]) ~ #meetingVoices .badgePhoto {
+    display: none;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #storyInbox #careerCard {
+    padding: 0.73em 1em;
+  }
+  #storyInbox #careerCard .icon,
+  #storyInbox #inboxHint {
+    display: none;
+  }
+  #storyInbox {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #panelVotes [aria-label='Final votes'] li {
+    animation: markVote 0.28s ease-out backwards;
+  }
+  #panelVotes [aria-label='Final votes'] li:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  #panelVotes [aria-label='Final votes'] li:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  @keyframes markVote {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+}

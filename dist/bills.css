@@ -1,0 +1,299 @@
+@layer game {
+/* Accounts and housing share the Harbour City wallet. */
+#city #openWallet[data-risk='debt'],
+#city #openWallet[data-risk='risk'] {
+  color: #ffd4be;
+  background: #522637;
+  border-color: #ffac81;
+}
+#city #openWallet:not([data-risk=''])::after,
+#showBills.attention::after {
+  content: '';
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: #ff956e;
+  border: 2px solid #362c39;
+  position: absolute;
+  top: 1px;
+  right: 0;
+}
+#showBills.attention::after {
+  top: 9px;
+  right: -10px;
+}
+#walletStatus.warning,
+#walletDialog .short {
+  color: #ffb79e;
+}
+#walletDialog .gain {
+  color: #8bf9d4;
+}
+#walletDialog .loanLink {
+  min-height: 25px;
+  font-size: 0.83em;
+  padding: 0;
+  margin-top: 4px;
+}
+#walletDialog .forecast,
+#walletDialog .housingCard,
+.loanOffers article,
+.loanConfirm {
+  padding: 14px 16px;
+  border: 1px solid #9de9e445;
+  border-radius: 17px;
+  background: linear-gradient(118deg, #103e4e, #102944);
+}
+.forecast header,
+.expenseHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.forecast header strong {
+  color: #97ffdd;
+  line-height: 1.18;
+  font-size: 1.17em;
+}
+.costBar {
+  display: flex;
+  overflow: hidden;
+  height: 8px;
+  border-radius: 12px;
+  gap: 2px;
+  margin: 12px 0 9px;
+  background: #77e0bf;
+}
+.costBar i {
+  background: #7bb4fc;
+}
+.costBar i + i {
+  background: #ffbb62;
+}
+.forecast section,
+.expensePlans,
+.loanOffers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.forecast section div {
+  display: grid;
+}
+.forecast section span,
+.expenseHeading span {
+  color: #bdd4e4;
+  font-size: 0.84em;
+}
+.forecast section div:nth-child(2) strong {
+  color: #9fcdff;
+}
+.forecast section div:last-child strong {
+  color: #ffce85;
+}
+#walletDialog :is(.billHint, .forecast p, .housingCard p, .loanOffers p, .lastBill) {
+  color: #cfdfef;
+  font-size: 0.855em;
+  line-height: 1.38;
+}
+.forecast p {
+  margin-top: 9px;
+}
+#walletDialog .housingCard {
+  background: radial-gradient(ellipse at 0% 100%, #785442 0, transparent 58%), #292d41;
+  border-color: #fdd28459;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.housingCard img {
+  width: 18%;
+  max-width: 111px;
+  filter: drop-shadow(0px 7px 4px #04112075);
+}
+.housingCard strong {
+  font: 670 1.19em/1.45 var(--title);
+}
+.housingCard .walletLink {
+  margin-left: auto;
+  flex: none;
+  min-height: 40px;
+}
+.housingCard small,
+.forecast small {
+  letter-spacing: 0.11em;
+}
+.expenseHeading strong {
+  font: 650 1.28em var(--title);
+}
+.expensePlans button {
+  display: grid;
+  justify-content: stretch;
+  align-items: start;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.28em;
+  text-align: left;
+  font-size: 0.9em;
+  background: #0e2a45;
+  border: 1px solid #81afce48;
+  border-radius: 13px;
+  padding: 11px;
+}
+.expensePlans button span {
+  font-size: 0.94em;
+}
+.expensePlans button span:last-child {
+  font-size: 0.85em;
+  color: #b9d2e8;
+  font-weight: 680;
+}
+.expensePlans button strong {
+  font-size: 1.12em;
+  color: #fff;
+}
+.expensePlans button[aria-pressed='true'] {
+  border-color: #7bf4d0;
+  background: #144a51;
+  color: #96ffe5;
+}
+.expensePlans button[aria-pressed='true'] span:last-child {
+  color: #c4f6ea;
+}
+#walletDialog .billHint + .billHint {
+  margin-top: -6px;
+}
+#walletDialog .lastBill {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 3px solid #81e4d2;
+  background: #8af9ed0b;
+}
+#walletBody summary {
+  font-size: 0.95em;
+}
+.loanOffers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.loanOffers article {
+  display: grid;
+  gap: 7px;
+}
+.loanOffers strong {
+  font: 720 1.3em/1.2 var(--title);
+}
+.loanOffers b {
+  font-size: 0.91em;
+}
+#walletDialog .loanOffers p + p {
+  margin: 0;
+}
+.loanOffers .walletBuy {
+  margin-top: 5px;
+}
+.loanConfirm {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.loanConfirm img {
+  width: min(43%, 190px);
+}
+.loanConfirm h3 {
+  font-size: 1.5em;
+  margin: 0;
+}
+.loanConfirm p {
+  max-width: 44ch;
+}
+.loanConfirm div {
+  display: flex;
+  gap: 14px;
+}
+@media (max-width: 620px) {
+  #walletTabs {
+    justify-content: space-between;
+    gap: 0.51em;
+  }
+  #walletTabs button {
+    font-size: 0.97em;
+  }
+  #walletDialog .forecast,
+  #walletDialog .housingCard,
+  .loanOffers article,
+  .loanConfirm {
+    padding: 12px;
+  }
+  .forecast header {
+    display: grid;
+  }
+  .forecast section strong {
+    font-size: 1.03em;
+  }
+  .forecast section span {
+    font-size: 0.82em;
+  }
+  #walletDialog .housingCard {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    gap: 0 10px;
+  }
+  .housingCard img {
+    width: 100%;
+  }
+  .housingCard .walletLink {
+    grid-column: 2;
+    justify-self: start;
+    padding: 5px 0;
+    margin-left: 0;
+    min-height: 33px;
+    font-size: 0.96em;
+  }
+  .housingCard strong {
+    font-size: 1.1em;
+  }
+  .expensePlans,
+  .loanOffers {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .expensePlans button {
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    gap: 2px;
+    align-items: center;
+    padding: 9px 11px;
+  }
+  .expensePlans button span:last-child {
+    grid-column: 1/-1;
+    font-size: 0.91em;
+  }
+  .expensePlans button span {
+    font-size: 1em;
+  }
+  .expensePlans strong {
+    justify-self: end;
+  }
+  .loanOffers article {
+    gap: 4px;
+  }
+  .loanOffers .walletBuy {
+    min-height: 35px;
+  }
+}
+@media (max-width: 360px) {
+  #walletTabs button {
+    font-size: 0.84em;
+  }
+  .forecast section strong {
+    font-size: 0.93em;
+  }
+  .forecast section {
+    gap: 4px;
+  }
+  .expensePlans button {
+    font-size: 0.82em;
+  }
+}
+}

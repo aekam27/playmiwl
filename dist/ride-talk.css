@@ -1,0 +1,490 @@
+@layer game {
+#rideChat,
+#city #rideReport {
+  position: absolute;
+  left: var(--edge);
+  top: calc(var(--pad) + 13em);
+  width: min(27vw, 365px);
+  max-height: calc(100% - var(--pad) - var(--bottom) - 17em);
+  text-align: left;
+  border-radius: 19px;
+  background: linear-gradient(133deg, #092039fa, #221f3bfa);
+  color: #fff4db;
+  border: 1px solid #e3f3ff36;
+  box-shadow: 0 10px 32px #06132650;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1em;
+  font-size: 0.97em;
+}
+#city #rideReport {
+  display: grid;
+  gap: 0.56em;
+  white-space: normal;
+  line-height: 1.39;
+}
+#rideReport strong,
+#city #rideReport small {
+  color: var(--tone);
+}
+#city #rideChat {
+  touch-action: pan-y;
+}
+.cabinMessage header {
+  display: flex;
+  align-items: center;
+  gap: 0.67em;
+}
+.cabinMessage header > div {
+  flex: 1;
+}
+#rideChat .badgePhoto {
+  width: 2.8em;
+  height: 2.8em;
+}
+#city #rideTopic {
+  color: var(--tone);
+  display: block;
+  letter-spacing: 0.105em;
+  line-height: 1.25;
+}
+#rideSpeaker {
+  display: block;
+  font-size: 0.98em;
+  line-height: 1.2;
+  margin-top: 0.21em;
+}
+.cabinMessage p {
+  margin: 0.72em 0 0;
+  color: #fff6df;
+  font:
+    740 1.07em/1.34 Nunito,
+    sans-serif;
+}
+#city #miwlSaid {
+  color: #bfd5f1;
+  font-size: 0.89em;
+}
+#rideChange {
+  color: var(--tone);
+  display: block;
+  margin-top: 0.72em;
+  font-size: 0.93em;
+  font-weight: 850;
+}
+#city #rideAudio {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: #c6daee;
+  background: #0e172859;
+  border: 1px solid #c4e6ff2b;
+  border-radius: 12px;
+  padding: 0.52em 0.69em;
+  min-height: 38px;
+  font-size: 0.72em;
+}
+#rideAudio svg {
+  width: 18px;
+  height: 18px;
+}
+#city #rideAudio[aria-pressed='true'] {
+  background: #0f433e;
+  color: #87f5d9;
+  border-color: #5cd8ba;
+}
+#rideChat footer {
+  display: flex;
+  gap: 0.5em;
+  padding-top: 0.8em;
+}
+#city #rideChat footer button {
+  flex: 1;
+  min-height: 37px;
+  font-size: 0.91em;
+  padding: 0.51em 0.66em;
+  border-radius: 0.85em;
+  background: #243c54;
+  color: #d6eefb;
+  border: 1px solid #c3d9f02e;
+}
+#city #rideChat #rideListen {
+  background: #ffe0a2;
+  color: #2c2531;
+  border: 0;
+}
+#city #rideListen kbd {
+  color: #5a3b18;
+}
+#rideChoices {
+  display: grid;
+  gap: 0.43em;
+  padding-top: 0.88em;
+}
+#city #rideChoices button {
+  font:
+    800 0.94em/1.25 Nunito,
+    sans-serif;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 0.75em;
+  background: #cde4ff12;
+  border-radius: 0.89em;
+  min-height: 39px;
+  color: #edf5ff;
+  border: 1px solid #a1c8ed42;
+  padding: 0.55em 0.76em;
+}
+#city #rideChoices button:is(:hover, :focus-visible) {
+  border-color: #ffdf89;
+  color: #ffdf89;
+  background: #3b3440;
+}
+#city #rideChoices kbd {
+  flex: none;
+  text-align: center;
+}
+#city.passengerSpeaking :is(#cityNotice, #cityBanter),
+#city.officeReport #cityBanter {
+  display: none;
+}
+#city.rideFocus > :not(#rideChat) {
+  display: none;
+}
+#city.rideFocus {
+  background: linear-gradient(270deg, #020b1da3, transparent 65%);
+}
+#city.rideFocus #rideChat {
+  width: min(39vw, 470px);
+  left: auto;
+  right: 4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  max-height: 90dvh;
+  font-size: clamp(15px, 1.25vw, 19px);
+  padding: 1.28em;
+  border-radius: 24px;
+}
+#city.rideFocus .cabinMessage p {
+  font-size: 1.2em;
+  font-weight: 760;
+}
+#city.rideFocus #rideChoices button {
+  min-height: 46px;
+}
+#city.rideFocus #rideListen {
+  min-height: 43px;
+}
+#city.rideFocus #rideChat .badgePhoto {
+  width: 3.5em;
+  height: 3.5em;
+}
+#afterBody .rideJournal {
+  padding: 0.91em 1.02em;
+  background: #162942;
+  border: 1px solid #94cfef38;
+  border-radius: 14px;
+}
+#afterBody .rideJournal summary {
+  color: #ffdf9c;
+  font-size: 1em;
+}
+.rideJournal > div {
+  max-height: 22dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.rideJournal section {
+  margin-top: 0.85em;
+  border-left: 3px solid var(--tone);
+  padding-left: 0.85em;
+}
+#afterBody .rideJournal p {
+  color: #d4e9f6;
+  margin: 0.15em 0;
+  font-size: 0.93em;
+}
+.rideJournal section span {
+  font-size: 0.88em;
+  color: var(--tone);
+  font-weight: 780;
+}
+@media (max-height: 760px), (max-width: 1100px) {
+  #city:not(.rideFocus) #rideChoices {
+    display: none;
+  }
+  #city:not(.rideFocus) #rideChat {
+    width: min(33vw, 345px);
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city:not(.rideFocus) :is(#rideChat, #rideReport) {
+    top: calc(var(--pad) + 5.15em + 192px);
+    width: min(86vw, 369px);
+    padding: 0.82em 1em;
+    max-height: 29dvh;
+  }
+  #city:not(.rideFocus) #rideChat .badgePhoto {
+    width: 2.5em;
+    height: 2.5em;
+  }
+  #city:not(.rideFocus) #rideChat .cabinMessage p {
+    font-size: 1.04em;
+    margin-top: 0.35em;
+  }
+  #city:not(.rideFocus) #rideChat footer {
+    padding-top: 0.56em;
+  }
+  #city:not(.rideFocus) #rideChat.answered footer,
+  #city:not(.rideFocus) #miwlSaid,
+  #city:not(.rideFocus) #rideChoices,
+  #rideChat kbd {
+    display: none;
+  }
+  #city.rideFocus {
+    background: linear-gradient(0deg, #07111de0, transparent 65%);
+  }
+  #city.rideFocus #rideChat {
+    left: var(--edge);
+    top: auto;
+    right: var(--edge);
+    bottom: var(--bottom);
+    transform: none;
+    width: auto;
+    max-height: 58dvh;
+    padding: 1em;
+    font-size: 14px;
+  }
+  #city.rideFocus .cabinMessage p {
+    font-size: 1.1em;
+    margin-top: 0.65em;
+  }
+  #city.rideFocus #rideChoices button {
+    font-size: 1em;
+    min-height: 43px;
+  }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 899/1000) {
+  #city.passengerSpeaking :is(#dayClock, #openPool, #openAfter) {
+    display: none;
+  }
+  #city:not(.rideFocus) :is(#rideChat, #rideReport) {
+    top: calc(var(--pad) + 155px);
+    max-height: 31dvh;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #city:not(.rideFocus) :is(#rideChat, #rideReport) {
+    top: var(--pad);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(41vw, 395px);
+    padding: 0.67em 0.85em;
+    font-size: 12px;
+    max-height: 43dvh;
+  }
+  #city.passengerSpeaking #cityWeek,
+  #city.officeReport #cityWeek {
+    visibility: hidden;
+  }
+  #city.rideFocus #rideChat {
+    top: 50%;
+    bottom: auto;
+    right: 2vw;
+    left: auto;
+    transform: translateY(-50%);
+    width: 46vw;
+    font-size: 13px;
+    padding: 0.9em;
+    max-height: 94dvh;
+  }
+  #city.rideFocus #rideChoices button {
+    min-height: 34px;
+  }
+  #city.rideFocus .cabinMessage p {
+    font-size: 1.02em;
+  }
+  #city.rideFocus #rideChat .badgePhoto {
+    width: 2.9em;
+    height: 2.9em;
+  }
+}
+#afterBody #rideVoice {
+  font-size: 0.9em;
+  padding: 0.6em;
+  min-height: 37px;
+}
+#afterBody #rideVoice[aria-pressed='true'] {
+  border-color: #6ee4bf;
+  background: #193e44;
+  color: #9af6d8;
+}
+#city #rideListen kbd {
+  background: #ffffff99;
+}
+
+/* Each row can replay its own speaker. Both sides of the question stay
+   readable while the camera is on the back seat. */
+#rideThread {
+  display: grid;
+  gap: 0.42em;
+  margin-top: 0.91em;
+}
+#city #rideThread button {
+  display: block;
+  font:
+    700 0.98em/1.32 Nunito,
+    sans-serif;
+  padding: 0.63em 0.85em;
+  border-radius: 5px 15px 15px;
+  text-align: left;
+  white-space: normal;
+  color: #e5eefb;
+  background: #101931a8;
+  border: 1px solid transparent;
+  margin-right: 1em;
+  --speaker: #83e5df;
+}
+#city #rideThread button:nth-child(2) {
+  margin-right: 0;
+  margin-left: 1em;
+  --speaker: #ffbc91;
+  border-radius: 15px 5px 15px 15px;
+}
+#rideThread b {
+  font-weight: 950;
+  margin-right: 0.55em;
+  color: var(--speaker);
+}
+#city #rideThread button:is(.now, :hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--speaker) 60%, transparent);
+  background: color-mix(in srgb, var(--speaker) 10%, #10203a);
+  color: #fffbee;
+}
+#city.rideFocus #rideChat.together #rideSpeaker {
+  font: 700 1.36em/1.1 var(--title);
+}
+#rideChat.together #rideChange {
+  line-height: 1.35;
+}
+#city .together #rideSay0 kbd {
+  color: #83e5df;
+}
+#city .together #rideSay1 kbd {
+  color: #ffbc91;
+}
+#city #rideChat footer #rideSwitch {
+  flex: 0.65;
+}
+#city #rideChat footer:has(#rideOther:not([hidden]) + #rideSwitch:not([hidden])) button {
+  white-space: normal;
+  padding-inline: 0.5em;
+  font-size: 0.85em;
+}
+#city #rideChat footer:has(#rideOther:not([hidden]) + #rideSwitch:not([hidden])) #rideSwitch {
+  flex: 0.46;
+}
+@media (max-height: 780px), (max-width: 740px) {
+  #city #rideThread button {
+    padding: 0.43em 0.65em;
+    line-height: 1.25;
+  }
+  #rideThread {
+    margin-top: 0.64em;
+    gap: 0.35em;
+  }
+  #city.rideFocus .together #rideChoices {
+    padding-top: 0.66em;
+  }
+  #city.rideFocus #rideChat.together #rideSpeaker {
+    font-size: 1.18em;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city.rideFocus #rideChat.together {
+    max-height: 62dvh;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #city.rideFocus #rideChat.together {
+    padding: 0.72em 1em;
+    max-height: 96dvh;
+  }
+  #city.rideFocus #rideChat.together button {
+    min-height: 30px;
+    padding-block: 0.34em;
+  }
+  #rideThread {
+    gap: 0.22em;
+  }
+  #city.rideFocus .together #rideChoices {
+    gap: 0.25em;
+  }
+  #city.rideFocus .together footer {
+    padding-top: 0.47em;
+  }
+}
+#rideChat.together footer {
+  border: 0;
+  margin-top: 0;
+  font-size: 1em;
+}
+#city:not(.rideFocus) #rideChat.together footer {
+  font-size: 0.95em;
+}
+#city:not(.rideFocus) #rideChat.together #rideSwitch {
+  flex: 0.82;
+}
+#city.rideFocus #rideChat.together #rideSwitch {
+  flex: 0.8;
+}
+@media (max-height: 740px) and (max-aspect-ratio: 899/1000) {
+  #city.rideFocus #rideChat.together {
+    font-size: 13px;
+    max-height: 64dvh;
+    padding: 0.8em;
+  }
+  #city.rideFocus #rideChat.together button {
+    min-height: 39px;
+    padding-block: 0.38em;
+  }
+  #city.rideFocus #rideChat.together #rideThread button {
+    min-height: 32px;
+    padding-block: 0.38em;
+  }
+  #city.rideFocus #rideChat.together .badgePhoto {
+    height: 3em;
+    width: 3em;
+  }
+  #city.rideFocus #rideChat.together #rideChoices {
+    padding-top: 0.5em;
+    gap: 0.32em;
+  }
+}
+@media (max-height: 610px) and (max-aspect-ratio: 899/1000) {
+  #city.rideFocus #rideChat.together {
+    max-height: 66dvh;
+    bottom: 10px;
+  }
+  #city.rideFocus #rideChat.together #rideChoices button {
+    min-height: 35px;
+    padding-block: 0.27em;
+    line-height: 1.15;
+  }
+  #city.rideFocus #rideChat.together #rideThread button {
+    min-height: 29px;
+    padding-block: 0.25em;
+    margin-inline: 0;
+  }
+  #city.rideFocus #rideChat.together #rideThread {
+    gap: 0.15em;
+  }
+  #city.rideFocus #rideChat.together footer {
+    padding-top: 0.47em;
+  }
+  #city.rideFocus #rideChat.together #rideSpeaker {
+    font-size: 1.06em;
+  }
+}
+}

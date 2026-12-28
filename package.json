@@ -1,0 +1,14 @@
+{
+  "name": "playmiwl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node platformer-tests.mjs && node reward-tests.mjs && node adventure-tests.mjs && node depth-tests.mjs && node street-tests.mjs && node miwl-tests.mjs && node flight-tests.mjs && node office-tests.mjs && node visit-tests.mjs && node city-tests.mjs && node roam-tests.mjs && node patrol-tests.mjs && node out-of-office-tests.mjs && node city-week-tests.mjs && node life-tests.mjs && node relationship-tests.mjs && node tech-tests.mjs && node appraisal-tests.mjs && node career-tests.mjs && node tenure-tests.mjs && node wallet-tests.mjs && node bills-tests.mjs && node after-tests.mjs && node workday-tests.mjs && node office-day-tests.mjs && node office-routine-tests.mjs && node routine-tests.mjs && node carpool-tests.mjs && node ride-talk-tests.mjs && node backseat-tests.mjs && node alliance-tests.mjs && node plot-tests.mjs && node fallout-tests.mjs && node reconcile-tests.mjs && node pressure-tests.mjs && node survival-tests.mjs && node opening-tests.mjs && node employment-tests.mjs && node venture-tests.mjs && node board-tests.mjs && node boss-tests.mjs && node dom-tests.mjs && node --check dist/game.mjs",
+    "dev": "node serve.mjs",
+    "test:migration": "node migration-tests.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

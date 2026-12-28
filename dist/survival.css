@@ -1,0 +1,2065 @@
+@layer game {
+/* One continuous shift in the city, or a quick playthrough from a challenge. */
+.spatial .kicker {
+  letter-spacing: 0.175em;
+}
+#workLinks {
+  display: flex;
+  justify-content: center;
+  gap: 0.46em;
+  margin: -1em auto 1.12em;
+  font-size: clamp(13px, min(1.26vw, 2.25vh), 22px);
+}
+.spatial .actions #workLinks button {
+  font:
+    850 1em/1.2 Nunito,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  min-height: 36px;
+  margin: 0;
+  gap: 0.43em;
+  padding: 0.54em 0.9em;
+  border-radius: 3em;
+  background: #061d35ed;
+  border: 1px solid #98d7ef63;
+  color: #daf6ff;
+  box-shadow: 0 0.18em 0.6em #0005;
+}
+.spatial #workLinks #survivalStart {
+  color: #aaffdf;
+  border-color: #9cf4dd8c;
+  background: #0a3042e6;
+}
+#survivalStart span {
+  color: #ffdf8b;
+  font-size: 1.15em;
+}
+#workLinks button:focus-visible,
+#workLinks button:hover {
+  filter: brightness(1.25);
+}
+@media (max-aspect-ratio: 899/1000) {
+  #workLinks {
+    font-size: clamp(12px, min(3.65vw, 2dvh), 18px);
+    margin: 0 auto 1em;
+  }
+  .spatial .kicker {
+    font-size: 0.151em;
+  }
+}
+@media (max-height: 570px) {
+  #workLinks {
+    margin: -0.7em auto 0.6em;
+    font-size: clamp(10px, 1.65vw, 13px);
+  }
+  .spatial .actions #workLinks button {
+    min-height: 28px;
+    padding: 0.38em 0.76em;
+  }
+}
+#city #shiftPing,
+#shiftBook,
+#city #shiftMap,
+#city #shiftMeeting {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 36px;
+  margin: 0.55em auto 0;
+  padding: 0.42em 0.95em;
+  background: #143f50;
+  color: #adffe6;
+  border: 1px solid #8ae5cc66;
+  border-radius: 0.82em;
+  font-weight: 880;
+  font-size: 14px;
+}
+#city #shiftPing:before {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #ffcd60;
+  box-shadow: 0 0 0.48em #ffb52a;
+}
+#city #shiftPing {
+  font-size: 0.92em;
+  min-height: 30px;
+}
+#shiftBook,
+#city #shiftMap,
+#city #shiftMeeting {
+  width: 100%;
+  margin: 0.6em 0;
+}
+#survivalDialog {
+  --sea: #8af5d6;
+  --edge: clamp(13px, 3.2vmin, 24px);
+  width: min(686px, 95vw);
+  max-width: 95vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  background:
+    radial-gradient(ellipse at 4% 6%, #16405a, transparent 68%), linear-gradient(140deg, #0a213d, #051327);
+  color: var(--cream);
+  padding: 0;
+  border: 1px solid #afdff34f;
+  border-radius: 25px;
+  text-align: left;
+  box-shadow:
+    inset 0 1px 0 #f5fbff24,
+    0 32px 90px #020818bf;
+  font:
+    720 clamp(15px, 2.04vh, 18px)/1.35 Nunito,
+    system-ui,
+    sans-serif;
+}
+#survivalDialog::backdrop {
+  background: #030e20b5;
+  backdrop-filter: blur(5px);
+}
+#survivalDialog button {
+  scroll-margin-block: 64px 12px;
+}
+#survivalContent:focus {
+  outline: none;
+}
+.shiftScoreNotes {
+  font-size: 0.85em;
+  color: #bed5eb;
+  margin-top: -0.42em;
+}
+.shiftScoreNotes summary {
+  text-align: center;
+  cursor: pointer;
+  padding: 0.2em;
+  list-style-position: inside;
+}
+#survivalDialog .shiftExplanation {
+  margin: 0.59em auto;
+  text-align: center;
+  max-width: 51ch;
+  color: #bcd7ee;
+  font-size: 0.96em;
+}
+#survivalDialog .shiftFork {
+  margin-top: 0.65em;
+  padding: 0.72em 0.88em;
+  border-radius: 0.72em;
+  background: #122f49;
+  font-size: 0.9em;
+}
+#survivalDialog .shiftFork b {
+  color: var(--gold);
+}
+#survivalDialog .shiftFork p {
+  margin: 0.36em 0 0;
+  font-size: 1em;
+}
+#survivalDialog .shiftFork p:first-of-type {
+  color: var(--sea);
+}
+.shiftDiff {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  margin: 0.6em 0;
+}
+.shiftDiff > * {
+  padding: 0.3em 0.73em;
+  background: #2848656e;
+  border-radius: 4px;
+}
+.shiftDiff b {
+  color: var(--sea);
+}
+.shiftDiff b:nth-child(3n) {
+  color: var(--gold);
+}
+#shiftTop {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.74em;
+  padding: 10px var(--edge);
+  min-height: 54px;
+  background: #0b233b;
+  color: #d7e5f2;
+}
+#shiftLabel {
+  color: var(--sea);
+  font-size: 0.75em;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  font-weight: 950;
+}
+#shiftRound {
+  font-size: 0.77em;
+  white-space: nowrap;
+  font-weight: 860;
+  color: #ffe4a7;
+  font-variant-numeric: tabular-nums;
+}
+#shiftVoice {
+  margin-left: auto;
+  font-size: 0.76em;
+  font-weight: 840;
+  border: 1px solid #b4dcf544;
+  border-radius: 99px;
+  padding: 0.56em 0.88em;
+  white-space: nowrap;
+  color: #d8e8f9;
+}
+#shiftVoice:before {
+  content: '';
+  width: 0.51em;
+  height: 0.51em;
+  border-radius: 50%;
+  background: #7d93ad;
+}
+#shiftVoice[aria-pressed='true'] {
+  color: var(--sea);
+  border-color: #8bf5d68f;
+}
+#shiftVoice[aria-pressed='true']:before {
+  background: var(--sea);
+  box-shadow: 0 0 0.4em #69dfa0;
+}
+#shiftClose {
+  font:
+    500 25px/1 Nunito,
+    sans-serif;
+  border-radius: 50%;
+  background: #dfedff12;
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+#shiftVoice[hidden] + #shiftClose {
+  margin-left: auto;
+}
+#shiftBar {
+  height: 4px;
+  background: linear-gradient(to right, #81efd3 0%, #ffd475 var(--fill), #728ea02b var(--fill));
+  mask: repeating-linear-gradient(
+    to right,
+    #000 0 calc(100% / var(--steps, 11) - 3px),
+    transparent calc(100% / var(--steps, 11) - 3px) calc(100% / var(--steps, 11))
+  );
+}
+.shiftScene {
+  display: grid;
+  min-width: 0;
+  gap: 0.78em;
+  padding: var(--edge);
+  animation: shiftEnter 0.24s ease-out;
+}
+#survivalDialog p {
+  margin: 0;
+  line-height: 1.36;
+  font-size: 1em;
+}
+#survivalDialog .shiftAlert {
+  color: #ffde94;
+  font-weight: 790;
+  font-size: 0.93em;
+}
+#survivalDialog .shiftReply {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  font-size: 0.88em;
+  color: #d1eee9;
+  line-height: 1.34;
+  border-left: 3px solid #8ef5d6;
+  padding-left: 0.83em;
+}
+.shiftReply b {
+  color: var(--sea);
+  font-weight: 900;
+  flex: none;
+  max-width: 29%;
+  text-align: right;
+  margin-left: auto;
+  font-size: 0.95em;
+}
+.shiftFrame {
+  isolation: isolate;
+  display: flex;
+  gap: 1.1em;
+  position: relative;
+  align-items: center;
+  min-height: 204px;
+  border: 1px solid #91c8ea45;
+  overflow: hidden;
+  border-radius: 17px;
+  background:
+    linear-gradient(105deg, #073b5eb0, #122543ec 39%, #0c1f39 85%),
+    url(art/office.webp) 32% 45% / cover;
+}
+.shiftFrame:after {
+  content: '';
+  inset: 0;
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(#87daf80a, transparent 40%);
+  z-index: -1;
+}
+.shiftActor {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 32%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 45% 52%, #ffb02c5c 0, transparent 69%);
+}
+.shiftActor:before {
+  content: '';
+  position: absolute;
+  border: 1px solid #f0cf8047;
+  border-radius: 50%;
+  inset: 5% 4% 5% -12%;
+  box-shadow:
+    0 0 0 14px #fff0bc0a,
+    0 0 0 34px #ffe5be09;
+}
+.shiftActor i {
+  display: block;
+  position: absolute;
+  width: 135%;
+  aspect-ratio: 1;
+  left: -17%;
+  top: 51%;
+  transform: translateY(-50%);
+  background: left center / 200% 100% no-repeat;
+  filter: drop-shadow(0 10px 10px #01091887);
+}
+.shiftActor[data-actor='Vesper'] i {
+  background-image: url(art/vesper.webp);
+  width: 145%;
+  left: -21%;
+  top: 63%;
+  animation: shiftTalk 4.6s steps(1, end) infinite;
+}
+.shiftActor[data-actor='Byte'] i {
+  background-image: url(art/byte.webp);
+  animation: shiftTalk 4.6s steps(1, end) infinite;
+}
+.shiftActor[data-actor='Pip'] i {
+  background-image: url(art/pip.webp);
+}
+.shiftActor[data-actor='Miwl'] i {
+  background-image: url(art/miwl-hd.webp);
+  background-size: 400% 200%;
+  background-position: 0 0;
+  width: 109%;
+  left: -6%;
+}
+.shiftActor[data-actor='Ren'] i,
+.shiftActor[data-actor='Rue'] i {
+  background-image: url(art/team.webp);
+  background-size: 700% 100%;
+  width: 111%;
+  left: -6%;
+  top: 61%;
+}
+.shiftActor[data-actor='Ren'] i {
+  background-position: 16.6667% center;
+}
+.shiftActor[data-actor='HR'] i,
+.shiftActor[data-actor='Mum'] i {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  left: 18%;
+  background: linear-gradient(155deg, #2b567a, #17233f);
+  border: 1px solid #9ccff28f;
+  box-shadow: 0 0 0 6px #9bf8ee12;
+  border-radius: 50%;
+  color: var(--sea);
+  font: 860 2.72em/1 var(--title);
+}
+.shiftActor[data-actor='Mum'] i {
+  color: #ffb1b0;
+  background: linear-gradient(135deg, #824064, #471c3b);
+}
+.shiftWords {
+  position: relative;
+  margin-left: 32%;
+  padding: 1.21em 1.17em 1.23em 0.6em;
+  flex: 1;
+  min-width: 0;
+}
+.shiftWords small,
+.shiftReport small {
+  color: var(--sea);
+  font-size: 0.69em;
+  font-weight: 900;
+  letter-spacing: 0.125em;
+}
+.shiftTitle {
+  font: 810 clamp(27px, 4.07vh, 40px)/1.025 var(--title);
+  letter-spacing: -0.039em;
+  text-wrap: balance;
+  margin: 0.16em 0 0.35em;
+}
+.shiftWords strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.83em;
+  margin-bottom: 0.21em;
+  font-weight: 930;
+}
+#survivalDialog .shiftWords p {
+  font-size: 0.96em;
+  color: #edf5ff;
+  text-wrap: pretty;
+}
+.shiftLikes {
+  display: block;
+  color: #a4c2d6;
+  font-size: 0.75em;
+  margin-top: 0.73em;
+}
+#survivalDialog .shiftAside {
+  color: #e4edf9;
+  font-weight: 750;
+  line-height: 1.42;
+}
+.shiftOptions,
+.shiftTasks {
+  display: grid;
+  gap: 0.5em;
+}
+.shiftOption,
+.shiftGold,
+.shiftGhost {
+  background: #153451;
+  border-radius: 0.78em;
+  min-height: 3.05em;
+  box-shadow:
+    0 3px 0 #041324,
+    inset 0 1px 0 #a7caf515;
+  border: 1px solid #749cc95e;
+  font-weight: 835;
+  padding: 0.69em 0.92em;
+  line-height: 1.24;
+}
+.shiftOption {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 0.81em;
+}
+.shiftOption kbd {
+  display: grid;
+  place-items: center;
+  min-width: 1.8em;
+  height: 1.8em;
+  flex: none;
+  background: #051c33ad;
+  border: 1px solid #a1d7f05e;
+  border-radius: 0.5em;
+  color: var(--gold);
+  font:
+    850 0.81em/1 Nunito,
+    sans-serif;
+}
+.shiftOption b {
+  margin-left: auto;
+  color: var(--sea);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.shiftOption em {
+  display: block;
+  color: #b9cde3;
+  font-size: 0.84em;
+  font-style: normal;
+  margin-top: 0.15em;
+}
+.shiftGold {
+  background: linear-gradient(#ffe699, #ffbc4d);
+  color: #371c05;
+  border-color: #ffdc8a;
+  box-shadow: 0 3px 0 #a76218;
+  font-weight: 920;
+}
+.shiftGhost {
+  background: #0e2844;
+  color: #e3edfa;
+}
+.shiftTasks .shiftOption[aria-pressed='true'] {
+  background: #15454c;
+  border-color: #8af5d6;
+}
+.shiftTasks [aria-pressed='true'] kbd {
+  background: var(--sea);
+  color: #062739;
+  font-size: 0;
+}
+.shiftTasks [aria-pressed='true'] kbd:before {
+  content: '✓';
+  font-size: 14px;
+  width: 1.7em;
+  height: 1.7em;
+  display: grid;
+  place-items: center;
+}
+.shiftTasks [aria-pressed='true'] kbd {
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+}
+.shiftCalendar,
+.shiftFooter,
+.shiftBtns,
+.shiftVersus {
+  display: flex;
+  gap: 0.56em;
+  align-items: center;
+  justify-content: space-between;
+}
+.shiftCalendar strong {
+  color: var(--sea);
+  font-size: 0.95em;
+}
+.shiftCalendar .over {
+  color: #ffb2a1;
+}
+.shiftCalendar button {
+  padding-inline: 1.35em;
+}
+.shiftFooter {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.26em 1.32em;
+}
+.shiftFooter button {
+  min-height: 2.5em;
+  color: #c9e7fc;
+  font-weight: 810;
+  font-size: 0.91em;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  text-decoration-color: #badff48a;
+}
+.shiftFooter button:last-child {
+  color: var(--gold);
+}
+.shiftReport {
+  padding: 1.2em;
+  border: 1px solid #ebc77759;
+  border-radius: 18px;
+  background:
+    linear-gradient(172deg, #0c1f33ce, #08172cb8 35%, #071a33 55%),
+    url(art/office.webp) top right/cover;
+}
+.shiftReport.streetReport {
+  background:
+    linear-gradient(170deg,#091c32ba,#0a1b3073 29%,#071a33 55%),
+    url(art/quay.webp) top right/100% auto no-repeat #071a33;
+}
+.shiftReport.streetReport .shiftTitle {
+  font-family: Nunito, sans-serif;
+  font-weight: 1000;
+}
+.shiftReport header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.77em;
+  text-shadow: 0 2px 4px #020b22;
+}
+.shiftReport header span {
+  font-size: 0.96em;
+  color: var(--gold);
+  font-weight: 900;
+}
+.shiftScore {
+  background: #081c30f5;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 5px #fec75527;
+  border-radius: 50%;
+  width: 2.52em;
+  height: 2.52em;
+  flex: none;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font: 800 2.43em/0.92 var(--title);
+}
+.shiftScore small {
+  font-size: 0.31em;
+  color: #e8f4fe;
+  margin-top: 0.4em;
+  letter-spacing: 0.03em;
+}
+.shiftReport .shiftTitle {
+  margin: 0.17em 0 0.23em;
+  font-size: clamp(28px, 4.9vh, 45px);
+}
+.shiftReport dl {
+  margin: 1.24em 0 1em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: #274463;
+  overflow: hidden;
+  border-radius: 0.73em;
+}
+.shiftReport dl div {
+  background: #0f2944;
+  padding: 0.7em 0.83em;
+  display: grid;
+  align-content: start;
+  gap: 0.22em;
+}
+.shiftReport dt {
+  font-size: 0.79em;
+  font-weight: 820;
+  color: #b9d3e7;
+}
+.shiftReport dd {
+  margin: 0;
+  font-weight: 930;
+  line-height: 1.16;
+  font-size: 1.24em;
+  color: #fff2d6;
+  overflow-wrap: anywhere;
+}
+#survivalDialog .shiftReport p {
+  font: italic 640 1.08em/1.34 var(--title);
+  color: #ffebb9;
+}
+.shiftVersus {
+  margin-top: 0.87em;
+  border-top: 1px solid #a0c4de4d;
+  padding-top: 0.68em;
+  font-size: 0.94em;
+}
+.shiftVersus b {
+  color: var(--sea);
+  font-weight: 940;
+}
+.shiftVersus span {
+  text-align: right;
+  color: #dff0fc;
+}
+.shiftBtns {
+  flex-wrap: wrap;
+}
+.shiftBtns button {
+  flex: auto;
+}
+#survivalDialog .shiftStatus,
+#survivalDialog .shiftOutcome {
+  text-align: center;
+  font-weight: 740;
+  color: #b6cbe0;
+  font-size: 0.83em;
+}
+#survivalDialog .shiftStatus {
+  margin-top: 1em;
+}
+#survivalDialog .shiftOutcome {
+  color: var(--sea);
+  font-weight: 860;
+}
+.shiftSharing input {
+  margin-top: 1em;
+  width: 100%;
+  font:
+    700 16px Nunito,
+    sans-serif;
+  background: #0b2036;
+  color: #fff;
+  padding: 0.63em;
+  border-radius: 0.6em;
+  border: 1px solid #76c7ef;
+}
+@media (hover: hover) {
+  #survivalDialog button:hover {
+    filter: brightness(1.16);
+  }
+  .shiftOption:hover {
+    background: #205071;
+    border-color: var(--sea);
+  }
+}
+@media (max-width: 535px) {
+  #survivalDialog {
+    --edge: 14px;
+    font-size: 15px;
+    border-radius: 20px;
+  }
+  #shiftTop {
+    gap: 0.62em;
+    padding-block: 7px;
+  }
+  #shiftLabel {
+    font-size: 0.72em;
+    letter-spacing: 0.07em;
+  }
+  #shiftRound {
+    font-size: 0.73em;
+  }
+  #shiftVoice {
+    font-size: 0.73em;
+    padding: 0.66em 0.75em;
+  }
+  .shiftScene {
+    gap: 0.78em;
+  }
+  .shiftFrame {
+    min-height: 0;
+  }
+  .shiftActor {
+    inset: 0 auto auto 0;
+    width: 30%;
+    height: 108px;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .shiftActor[data-actor='Vesper'] i {
+    top: 70%;
+    width: 149%;
+  }
+  .shiftWords {
+    margin-left: 0;
+    padding: 1em;
+  }
+  .shiftWords strong,
+  .shiftWords small,
+  .shiftWords .shiftTitle {
+    margin-left: 31%;
+  }
+  .shiftWords .shiftTitle {
+    font-size: clamp(22px, 6.44vw, 29px);
+    margin-top: 0.21em;
+  }
+  .shiftWords small {
+    font-size: 0.64em;
+  }
+  .shiftWords strong {
+    font-size: 0.79em;
+    margin-bottom: 1em;
+  }
+  #survivalDialog .shiftWords p {
+    font-size: 1em;
+  }
+  #survivalDialog .shiftCheck .shiftWords .shiftTitle {
+    min-height: 70px;
+  }
+  .shiftWords small + .shiftTitle {
+    min-height: 1.05em;
+  }
+  #survivalDialog .shiftWords strong {
+    margin-bottom: 1.5em;
+  }
+  .shiftActor {
+    height: 98px;
+  }
+  .shiftOption {
+    gap: 0.66em;
+    padding: 0.69em 0.74em;
+    min-height: 3.35em;
+  }
+  .shiftOption kbd {
+    font-size: 0.83em;
+  }
+  .shiftCalendar button {
+    padding-inline: 0.78em;
+  }
+  .shiftReport {
+    padding: 1em;
+  }
+  .shiftReport .shiftTitle {
+    font-size: clamp(25px, 7.3vw, 33px);
+  }
+  .shiftScore {
+    font-size: 1.9em;
+  }
+  .shiftReport dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shiftReport dd {
+    font-size: 1.13em;
+  }
+  .shiftReport dt {
+    font-size: 0.78em;
+  }
+  .shiftBtns button {
+    padding-inline: 0.7em;
+  }
+  .shiftFooter {
+    gap: 0.15em 0.87em;
+  }
+  .shiftSharing .shiftGold {
+    flex-basis: 51%;
+  }
+  .shiftVersus {
+    font-size: 0.87em;
+  }
+}
+@media (max-height: 610px) and (min-width: 536px) {
+  #survivalDialog {
+    --edge: 13px;
+    font-size: 14px;
+  }
+  #shiftTop {
+    padding-block: 2px;
+    min-height: 41px;
+  }
+  .shiftFrame {
+    min-height: 132px;
+  }
+  .shiftWords {
+    padding-block: 0.74em;
+  }
+  .shiftScene {
+    gap: 0.53em;
+  }
+  .shiftOptions,
+  .shiftTasks {
+    gap: 0.38em;
+  }
+  .shiftOption {
+    min-height: 38px;
+    padding: 0.47em 0.73em;
+  }
+}
+@keyframes shiftEnter {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+}
+@keyframes shiftTalk {
+  0%,
+  42%,
+  100% {
+    background-position: 0 50%;
+  }
+  43%,
+  85% {
+    background-position: 100% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #survivalDialog * {
+    animation: none !important;
+  }
+}
+.reduce #survivalDialog * {
+  animation: none !important;
+}
+
+@media (max-width: 535px) and (max-height: 690px) {
+  #survivalDialog {
+    --edge: 11px;
+    font-size: 14px;
+    max-height: 97dvh;
+  }
+  #shiftTop {
+    min-height: 43px;
+    padding-block: 4px;
+  }
+  .shiftScene {
+    gap: 0.58em;
+  }
+  .shiftOption {
+    min-height: 44px;
+    padding-block: 0.49em;
+  }
+  .shiftFrame .shiftWords {
+    padding: 0.8em;
+  }
+  .shiftFrame .shiftActor {
+    height: 84px;
+  }
+  #survivalDialog .shiftFrame .shiftWords strong {
+    margin-bottom: 1.1em;
+  }
+  .shiftFrame .shiftWords .shiftTitle {
+    font-size: 21px;
+  }
+  .shiftLikes {
+    margin-top: 0.44em;
+  }
+  .shiftReport {
+    padding: 0.79em;
+  }
+  .shiftReport dl {
+    margin: 0.8em 0;
+  }
+  .shiftReport dl div {
+    padding: 0.48em 0.65em;
+  }
+  .shiftReport .shiftTitle {
+    font-size: 25px;
+  }
+}
+
+/* Live calls have a stage and a separate, scrollable decision sheet. */
+#shiftStudio {
+  display: none;
+}
+#survivalDialog.onAir {
+  width: min(95vw, 1120px);
+  height: min(92dvh, 672px);
+  max-height: none;
+  display: grid;
+  grid-template-columns: 43fr 57fr;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  --edge: clamp(16px, 2vw, 28px);
+  font-size: clamp(15px, min(1.42vw, 2.08vh), 18px);
+  background: #091d34;
+}
+#survivalDialog.onAir::backdrop {
+  background: #020a19cb;
+}
+#survivalDialog.onAir:not([open]) {
+  display: none;
+}
+.onAir #shiftStudio {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b2239 url('art/office.webp') right center / cover;
+  min-width: 0;
+}
+#shiftStudio:not(.filmReady) #game {
+  opacity: 0;
+}
+#shiftStudio #game {
+  position: absolute;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+#shiftStudio:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #021327e6, transparent 30%),
+    radial-gradient(ellipse at center, transparent 43%, #07112640 100%);
+}
+#shotLabel {
+  position: absolute;
+  left: 1.5em;
+  bottom: 1.6em;
+  z-index: 1;
+  color: #fff4df;
+  font-weight: 880;
+  letter-spacing: 0.015em;
+  font-size: 0.97em;
+  text-shadow: 0 2px 6px #030c24;
+}
+#shotLabel:before {
+  content: '';
+  display: inline-block;
+  width: 0.61em;
+  height: 0.61em;
+  border-radius: 50%;
+  margin-right: 0.57em;
+  background: var(--sea);
+  box-shadow: 0 0 12px #52ffba91;
+}
+.onAir #shiftPaper {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 98% 20%, #173d55, transparent 70%), linear-gradient(155deg, #102c49, #041528);
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #548096 #0a2036;
+}
+.onAir #shiftTop {
+  background: #0a2036;
+}
+.onAir .shiftActor,
+.onAir .shiftFrame:after,
+.onAir .shiftWords strong {
+  display: none;
+}
+.onAir .shiftFrame {
+  border: 0;
+  background: none;
+  border-radius: 0;
+  min-height: 0;
+}
+.onAir .shiftWords {
+  margin: 0;
+  padding: 0;
+}
+#survivalDialog.onAir .shiftWords :is(small, .shiftTitle) {
+  margin-left: 0;
+}
+#survivalDialog.onAir .shiftTitle {
+  margin: 0.23em 0 0.36em;
+  font-size: clamp(28px, 3.12vw, 40px);
+}
+#survivalDialog.onAir .shiftWords p {
+  font-size: 1.06em;
+  font-weight: 760;
+  line-height: 1.37;
+  color: #ffe3a2;
+}
+.onAir .shiftScene {
+  gap: 1.03em;
+}
+.onAir .shiftLikes {
+  margin-top: 0.5em;
+}
+#survivalDialog.onAir .shiftReply {
+  background: #092439;
+  padding: 0.66em 0.88em;
+  border-radius: 0 0.72em 0.72em 0;
+}
+.onAir .shiftOption {
+  min-width: 0;
+  white-space: normal;
+}
+.onAir .shiftOption:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+@media (min-width: 761px) and (min-height: 700px) {
+  .onAir #survivalContent {
+    display: grid;
+    min-height: calc(100% - 60px);
+    align-items: center;
+  }
+  .onAir .shiftScene {
+    padding-block: 1.2em 1.55em;
+  }
+}
+@media (max-height: 689px) and (min-width: 720px), (max-height: 490px) and (orientation: landscape) {
+  #survivalDialog.onAir {
+    height: 96dvh;
+    --edge: 14px;
+    font-size: 14px;
+    grid-template-columns: 38fr 62fr;
+  }
+  .onAir .shiftScene {
+    gap: 0.63em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: 25px;
+  }
+  .onAir .shiftOption {
+    min-height: 41px;
+    padding: 0.54em 0.68em;
+  }
+}
+@media (max-width: 719px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  #survivalDialog.onAir {
+    width: min(96vw, 660px);
+    height: 95dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 2fr);
+    --edge: clamp(13px, 3.4vw, 22px);
+    font-size: clamp(14px, min(3.93vw, 1.86dvh), 18px);
+  }
+  .onAir .shiftScene {
+    gap: 0.77em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: clamp(23px, min(6.6vw, 3.15dvh), 32px);
+  }
+  #survivalDialog.onAir .shiftWords p {
+    font-size: 1em;
+  }
+  #shotLabel {
+    bottom: 0.86em;
+    left: 1.15em;
+    font-size: 0.86em;
+  }
+  .onAir .shiftOption {
+    min-height: 45px;
+    padding: 0.62em 0.78em;
+  }
+  .onAir #shiftTop {
+    padding-block: 4px;
+    min-height: 44px;
+  }
+  .onAir #shiftLabel {
+    font-size: 0.67em;
+  }
+}
+@media (max-height: 715px) and (orientation: portrait) {
+  #survivalDialog.onAir {
+    height: 97dvh;
+    grid-template-rows: minmax(0, 27fr) minmax(0, 73fr);
+    --edge: 11px;
+  }
+  .onAir .shiftScene {
+    gap: 0.55em;
+  }
+  .onAir .shiftOption {
+    min-height: 42px;
+    padding: 0.53em 0.67em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: 21px;
+  }
+  .onAir .shiftLikes {
+    font-size: 0.71em;
+  }
+}
+
+#shiftTrust {
+  position: absolute;
+  top: 1.1em;
+  left: 1.13em;
+  z-index: 1;
+  border: 1px solid #ffc57878;
+  color: #ffd197;
+  background: #151a32ea;
+  border-radius: 100px;
+  font-size: 0.84em;
+  font-weight: 950;
+  padding: 0.44em 0.82em;
+}
+#shiftTrust.firm {
+  color: var(--sea);
+  border-color: #74ddca78;
+  background: #052f37ed;
+}
+.shiftSlots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.shiftSlots span {
+  padding: 0.34em 0;
+  text-align: center;
+  font-size: 0.78em;
+  font-weight: 880;
+  color: #b0cee2;
+  background: #06172b;
+  border-radius: 0.47em;
+  border-bottom: 3px solid #41607a;
+  transition:
+    background 0.14s,
+    border-color 0.14s;
+}
+.shiftSlots span.booked {
+  background: #134047;
+  border-color: #77eed4;
+  color: #99ffe1;
+}
+.shiftSlots span.booked:nth-child(n + 3) {
+  background: #4e3033;
+  border-color: #ff997a;
+  color: #ffbaa4;
+}
+#survivalDialog .shiftOptions[data-kind='files'] button {
+  border-radius: 0.72em;
+  border-style: dashed;
+  background: linear-gradient(130deg, #183954, #103048);
+}
+#survivalDialog .shiftOptions[data-kind='files'] button:hover {
+  border-color: var(--gold);
+}
+.shiftOptions[data-kind='files'] b {
+  color: var(--gold);
+  font-size: 0.86em;
+}
+#survivalDialog [data-vote='against'] .shiftTitle {
+  color: #ffb699;
+}
+#survivalDialog [data-vote='for'] .shiftTitle {
+  color: var(--sea);
+}
+#survivalDialog .shiftFrame[data-kind='post'] .shiftWords p {
+  border-left: 2px solid #e7b66687;
+  padding-left: 0.75em;
+}
+.shiftFrame[data-kind='post'] .shiftLikes {
+  color: #bdd6e6;
+}
+@media (max-width: 719px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  #shiftTrust {
+    font-size: 0.78em;
+    top: 0.9em;
+    left: 1em;
+  }
+  .onAir #survivalContent {
+    display: block;
+    min-height: auto;
+  }
+  .onAir .shiftScene {
+    gap: 0.68em;
+  }
+  .onAir .shiftScene:has(.shiftSlots) {
+    gap: 0.46em;
+  }
+  .onAir .shiftTasks .shiftOption {
+    min-height: 41px;
+    padding-block: 0.45em;
+  }
+  .onAir .shiftTasks {
+    gap: 0.35em;
+  }
+  #survivalDialog.onAir .shiftReply {
+    font-size: 0.84em;
+  }
+}
+#shiftTop:focus {
+  outline: none;
+}
+.onAir #shiftPaper {
+  scroll-padding-top: 4.25em;
+  overflow-anchor: none;
+}
+@media (max-height: 620px) and (orientation: portrait), (max-height: 450px) and (orientation: landscape) {
+  #survivalDialog.onAir {
+    --edge: 11px;
+  }
+  .onAir #shiftTop {
+    min-height: 41px;
+    padding-block: 3px;
+  }
+  .onAir .shiftScene {
+    padding-block: 9px;
+    gap: 0.43em;
+  }
+  .onAir .shiftOptions {
+    gap: 0.38em;
+  }
+  #survivalDialog.onAir .shiftWords p {
+    font-size: 0.98em;
+    line-height: 1.29;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: 21px;
+    margin-block: 0.2em 0.26em;
+  }
+  #survivalDialog.onAir .shiftReply {
+    padding: 0.5em 0.7em;
+  }
+  .onAir .shiftOption {
+    padding: 0.43em 0.63em;
+    min-height: 41px;
+  }
+  .onAir .shiftLikes {
+    margin-top: 0.25em;
+  }
+  .onAir .shiftCheck small,
+  .onAir .shiftFrame[data-kind='post'] small {
+    display: none;
+  }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  #survivalDialog.onAir {
+    grid-template-rows: minmax(0, 21fr) minmax(0, 79fr);
+  }
+  .onAir #shotLabel {
+    font-size: 0.77em;
+    bottom: 0.6em;
+    left: 0.72em;
+  }
+  .onAir #shiftTrust {
+    font-size: 0.7em;
+    left: 0.59em;
+    top: 0.6em;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait), (max-height: 420px) and (orientation: landscape) {
+  .onAir .shiftCalendar {
+    padding-block: 1px;
+  }
+  .onAir .shiftCalendar button {
+    min-height: 40px;
+    padding: 0.48em 0.69em;
+  }
+  .onAir .shiftScene:has(.shiftSlots) {
+    gap: 0.39em;
+  }
+  .onAir .shiftFrame[data-kind='agenda'] .shiftWords small {
+    display: none;
+  }
+  .onAir .shiftSlots span {
+    padding-block: 0.15em;
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftScene {
+    gap: 0.42em;
+    padding-block: 0.5em;
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftReply {
+    padding-block: 0.34em;
+  }
+  .onAir .shiftScene:has(.shiftSlots) .shiftAside {
+    font-size: 0.89em;
+    line-height: 1.23;
+  }
+}
+/* The desk is playable. The same moves are reachable from the paper. */
+#shiftStudio:after,
+#shotLabel,
+#shiftTrust {
+  pointer-events: none;
+}
+.deskGesture {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.deskGesture:active,
+.deskPeel:active,
+.deskQuote:active {
+  cursor: grabbing;
+}
+.deskGesture[data-cursor='pin'] {
+  cursor: pointer;
+}
+.deskReveal {
+  display: grid;
+  gap: 0.85em;
+}
+.deskQuote,
+.deskPeel,
+.shiftTasks .shiftOption {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.deskQuote {
+  padding: 0.9em 1em;
+  border-radius: 0.32em 1.05em 1.05em;
+  background: #d9fff3;
+  color: #133547;
+  line-height: 1.5;
+  font-weight: 790;
+  cursor: grab;
+}
+.deskTape {
+  position: relative;
+  color: #007755;
+  font-weight: 1000;
+  display: inline-block;
+}
+.deskTape:after {
+  position: absolute;
+  inset: 0 -3px;
+  content: '';
+  transform: rotate(-3deg);
+  background: #192840;
+  clip-path: inset(0 var(--pull, 0%) 0 0);
+}
+.deskPeel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: grab;
+  min-height: 55px;
+}
+.deskPeel:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff6c4;
+  z-index: -1;
+  clip-path: inset(0 calc(100% - var(--pull, 0%)) 0 0);
+}
+.deskDeck {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) 3em;
+  gap: 0.58em;
+  align-items: stretch;
+}
+.deskFile {
+  text-align: center;
+  color: #15283e;
+  background: #fff0cd;
+  border-radius: 0.6em;
+  position: relative;
+  overflow: hidden;
+  padding: 0.7em 0.36em 0.9em;
+}
+.deskFile strong,
+.deskFile span {
+  display: block;
+}
+.deskFile strong {
+  font: 800 1.33em/1.18 var(--title);
+}
+.deskFile span {
+  font-weight: 800;
+  font-size: 0.8em;
+  line-height: 1.15;
+  margin-top: 0.36em;
+}
+.deskFile i {
+  position: absolute;
+  height: 0.36em;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ed6439;
+  transform-origin: left;
+}
+.deskFile.manual i {
+  background: #21a996;
+}
+.deskArrow {
+  color: #c6f3ff;
+  background: #244664;
+  border: 1px solid #91cce666;
+  border-radius: 0.47em;
+  font-size: 1.34em;
+}
+.deskPin,
+.deskPause {
+  grid-column: 1/-1;
+}
+.shiftTasks .picked {
+  position: relative;
+  z-index: 4;
+  opacity: 0.9;
+  transition: none;
+  cursor: grabbing;
+}
+.shiftSlots.drop {
+  outline: 2px dashed #ffde83;
+  outline-offset: 4px;
+}
+.shiftOptions[data-kind='lunch'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shiftOptions[data-kind='lunch'] .shiftOption {
+  padding: 0.92em 0.8em;
+}
+.shiftOptions[data-kind='lunch'] span {
+  font-size: 1.25em;
+}
+.shiftOptions[data-kind='lunch'] em {
+  font-size: 0.66em;
+  display: block;
+}
+.shiftOptions[data-kind='lunch'] b {
+  display: none;
+}
+.deskDraft {
+  padding: 0.64em 0.8em;
+  background: #061829;
+  border-radius: 0.58em;
+  font-size: 0.86em;
+  color: #9fb6cf;
+}
+.deskDraft b {
+  color: #fff4d0;
+}
+.deskDraft b:after {
+  content: '▏';
+  color: var(--sea);
+}
+#survivalDialog.onAir .shiftScene {
+  gap: 0.86em;
+}
+#survivalDialog.onAir .shiftReply {
+  font-size: 0.85em;
+}
+#survivalDialog.onAir .shiftTitle {
+  font-size: clamp(25px, 2.95vw, 40px);
+}
+@media (min-width: 720px) and (min-aspect-ratio: 9/10) {
+  #survivalDialog.onAir {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    width: min(96vw, 1190px);
+    height: min(91dvh, 645px);
+  }
+}
+@media (max-width: 719px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  #survivalDialog.onAir {
+    grid-template-rows: minmax(0, 40fr) minmax(0, 60fr);
+  }
+  #survivalDialog.onAir .shiftScene {
+    gap: 0.64em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: clamp(23px, min(6.7vw, 3.26dvh), 32px);
+  }
+  #survivalDialog.onAir .shiftOption {
+    padding: 0.53em 0.68em;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  #survivalDialog.onAir {
+    grid-template-rows: minmax(0, 35fr) minmax(0, 65fr);
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #survivalDialog.onAir {
+    font-size: 14px;
+    grid-template-columns: 46fr 54fr;
+    --edge: 12px;
+  }
+  #survivalDialog.onAir .shiftScene {
+    gap: 0.54em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: 22px;
+  }
+  .onAir #shotLabel {
+    bottom: 1em;
+    left: 1em;
+  }
+}
+.deskFile span {
+  min-height: 2.3em;
+}
+.onAir[data-beat='agenda'] .shiftAside {
+  display: none;
+}
+.onAir[data-beat='agenda'] .shiftWords small:after {
+  content: ' · Tap or drag';
+}
+@media (max-width: 719px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  #survivalDialog.onAir:is([data-beat='agenda'], [data-beat='phone']) {
+    grid-template-rows: minmax(0, 36fr) minmax(0, 64fr);
+  }
+  #survivalDialog.onAir:is([data-beat='agenda'], [data-beat='phone']) .shiftScene {
+    gap: 0.55em;
+  }
+  .onAir #survivalContent {
+    display: grid;
+    min-height: calc(100% - 48px);
+    align-items: center;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  #survivalDialog.onAir:is([data-beat='agenda'], [data-beat='phone']) {
+    grid-template-rows: minmax(0, 31fr) minmax(0, 69fr);
+  }
+}
+#survivalDialog button.shiftGold:hover:not(:disabled) {
+  color: #301902;
+  filter: brightness(1.05);
+}
+#survivalDialog .deskArrow:hover {
+  color: #fff;
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  #survivalDialog.onAir[data-beat='agenda'] {
+    height: 97dvh;
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftOption {
+    padding-block: 0.27em;
+    min-height: 37px;
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftTasks {
+    gap: 0.23em;
+  }
+}
+/* Aiming on the desk and tapping the matching pad are equivalent. */
+#survivalDialog.onAir {
+  border: 1px solid #6fbaba69;
+  box-shadow:
+    0 24px 90px #0008,
+    0 0 45px #28ffe916;
+}
+.onAir #shiftPaper {
+  background:
+    radial-gradient(ellipse at 88% 0, #19475a90, transparent 58%),
+    linear-gradient(154deg, #102d44, #071929 73%);
+}
+.onAir #shiftTop {
+  background: #071727f7;
+}
+#shiftStudio {
+  --active: #7cffd7;
+  box-shadow: inset -2px 0 0 #b2fff336;
+}
+#shiftStudio:after {
+  background: linear-gradient(to top, #03101ae0, transparent 19%, transparent 86%, #091e3352);
+}
+#shiftStudio:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px #ffedd72e,
+    inset -4px 0 16px #0b284526;
+}
+#shiftStudio.snapping:before {
+  animation: shutter 0.176s ease-out both;
+}
+@keyframes shutter {
+  0% {
+    background: #d8ffffac;
+  }
+  100% {
+    background: transparent;
+  }
+}
+#survivalDialog #shotLabel {
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2.4%;
+  width: max-content;
+  max-width: 96%;
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 850;
+  letter-spacing: 0.01em;
+  padding: 0.47em 0.92em;
+  border-radius: 2em;
+  font-size: clamp(12px, 1.05vw, 16px);
+  background: #071727ec;
+  color: #ecfffa;
+  border: 1px solid #9bfff56b;
+  box-shadow: 0 3px 14px #04121c4a;
+}
+#shotLabel:before {
+  vertical-align: middle;
+  margin-top: -0.13em;
+}
+.onAir #shiftTrust {
+  font-size: 0.8em;
+}
+#survivalDialog .moves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(6px, 0.61vw, 11px);
+  margin-top: 0.22em;
+}
+#survivalDialog .moves .shiftOption {
+  --accent: #98e7ff;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 1em;
+  gap: 0.62em;
+  line-height: 1.22;
+  padding: 1.04em 0.34em 0.8em;
+  min-width: 0;
+  min-height: 6.75em;
+  background: linear-gradient(149deg, #234966c9, #0e2a40);
+  border: 1px solid #78c9ec6e;
+  box-shadow:
+    inset 0 1px #ffffff10,
+    0 4px 0 #030d1b;
+  color: #f1f9ff;
+  font-size: 0.92em;
+  text-align: center;
+  text-wrap: balance;
+  transition:
+    transform 0.15s ease-out,
+    background-color 0.16s,
+    box-shadow 0.16s;
+}
+#survivalDialog .moves .shiftOption:nth-child(2) {
+  --accent: #75ffd5;
+  background: linear-gradient(149deg, #13484b, #102e3c);
+  border-color: #79fbc077;
+}
+#survivalDialog .moves .shiftOption:nth-child(3) {
+  --accent: #ffd484;
+  background: linear-gradient(149deg, #473949, #212438);
+  border-color: #ffdc965d;
+}
+#survivalDialog .moves .shiftOption:is(.aimed, :focus-visible, :active) {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow:
+    inset 0 0 18px #cdeeff13,
+    0 3px 0 var(--accent),
+    0 6px 21px #01273e;
+}
+.moves svg {
+  color: var(--accent);
+  width: 1.91em;
+  height: 1.91em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 6px #6ffbff3d);
+}
+.moves kbd {
+  position: absolute;
+  top: 0.55em;
+  left: 0.55em;
+  font-size: 0.68em;
+  color: var(--accent);
+}
+.moves em {
+  font-size: 0.76em;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.moves span {
+  overflow-wrap: anywhere;
+}
+.feedReacts {
+  display: block;
+  margin-top: 0.88em;
+  color: #bcd8df;
+  font-weight: 760;
+  font-size: 0.85em;
+}
+.deskIntel {
+  border-left: 3px solid #82ebd7;
+  color: #9af8e0;
+  padding: 0.21em 0.65em;
+  font-size: 0.86em;
+  font-weight: 800;
+}
+.onAir[data-beat='post'] .shiftWords small {
+  color: #80f0c8;
+}
+#survivalDialog .deskPeel {
+  border-radius: 0.82em;
+  font-weight: 1000;
+  min-height: 3.4em;
+}
+.onAir .shiftWords small {
+  text-transform: uppercase;
+}
+.onAir .shiftScene > * {
+  min-width: 0;
+}
+#survivalDialog.onAir .shiftScene {
+  gap: 1em;
+}
+#survivalDialog.onAir .shiftTitle {
+  font-size: clamp(27px, 2.8vw, 40px);
+  line-height: 1.07;
+  margin: 0.27em 0 0.37em;
+}
+#survivalDialog.onAir .shiftWords p {
+  font-size: 1.05em;
+  line-height: 1.35;
+}
+@media (min-width: 980px) and (min-height: 640px) {
+  #survivalDialog.onAir {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    height: min(91dvh, 669px);
+    width: min(96vw, 1230px);
+  }
+  #survivalDialog.onAir .shiftScene {
+    gap: 1.12em;
+  }
+}
+@media (max-width: 719px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  #survivalDialog.onAir {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 43fr) minmax(0, 57fr);
+    height: 96dvh;
+  }
+  #survivalDialog.onAir .shiftScene {
+    gap: 0.7em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: clamp(22px, min(6.93vw, 3.35dvh), 34px);
+  }
+  #survivalDialog.onAir .shiftWords p {
+    font-size: 1em;
+  }
+  #survivalDialog .moves .shiftOption {
+    padding: 0.89em 0.36em 0.76em;
+    min-height: 6.51em;
+    font-size: 0.9em;
+  }
+  #survivalDialog .moves kbd {
+    display: none;
+  }
+  #survivalDialog #shotLabel {
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  #survivalDialog.onAir[data-beat='files'] {
+    grid-template-rows: minmax(0, 40fr) minmax(0, 60fr);
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftScene {
+    gap: 0.52em;
+  }
+}
+@media (max-height: 725px) and (orientation: portrait), (max-height: 510px) and (orientation: landscape) {
+  #survivalDialog.onAir .shiftScene {
+    gap: 0.53em;
+    padding-block: 0.57em;
+  }
+  #survivalDialog.onAir .shiftTitle {
+    font-size: 22px;
+    margin-block: 0.22em;
+  }
+  #survivalDialog .moves .shiftOption {
+    min-height: 5.3em;
+    gap: 0.4em;
+    padding: 0.69em 0.29em;
+    font-size: 0.88em;
+  }
+  .moves svg {
+    width: 1.6em;
+    height: 1.6em;
+  }
+  #survivalDialog #shotLabel {
+    font-size: 11px;
+    bottom: 1.6%;
+  }
+  #survivalDialog.onAir .shiftWords p {
+    font-size: 0.98em;
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftScene {
+    gap: 0.37em;
+  }
+}
+@media (max-height: 725px) and (orientation: portrait) {
+  #survivalDialog.onAir {
+    grid-template-rows: minmax(0, 37fr) minmax(0, 63fr);
+  }
+  #survivalDialog.onAir[data-beat='files'] {
+    grid-template-rows: minmax(0, 35fr) minmax(0, 65fr);
+  }
+}
+/* A day-one result can travel as soon as the credit is decided. */
+.daySlip {
+  display: grid;
+  gap: 0.55em;
+}
+.slipHeadline {
+  display: flex;
+  gap: 0.45em;
+  align-items: center;
+  justify-content: space-between;
+}
+.daySlip .shiftScore {
+  position: static;
+  width: 4.4em;
+  height: 4.4em;
+  flex: none;
+  font-size: 1.04em;
+}
+.slipHeadline div > small {
+  color: var(--sea);
+  font-weight: 930;
+  font-size: 0.68em;
+  letter-spacing: 0.12em;
+}
+#survivalDialog .daySlip .shiftTitle {
+  margin-block: 0.17em 0;
+  line-height: 1.05;
+}
+#survivalDialog .slipQuote {
+  color: #ffe6ad;
+  font: italic 760 1.28em/1.28 var(--title);
+  text-wrap: balance;
+}
+.slipStats {
+  font-size: 0.96em;
+  font-weight: 920;
+  color: var(--sea);
+}
+#survivalDialog .slipReason {
+  font-size: 0.92em;
+  color: #d3e0f1;
+}
+#survivalDialog[data-beat='verdict'] .shiftScene {
+  gap: 0.82em;
+}
+#survivalDialog[data-beat='verdict'] .shiftStatus {
+  font-size: 0.75em;
+  margin-top: 0.66em;
+}
+#survivalDialog[data-beat='verdict'] .shiftSharing button {
+  font-size: 0.89em;
+  padding-inline: 0.63em;
+}
+@media (max-width: 719px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  #survivalDialog.onAir[data-beat='verdict'] {
+    grid-template-rows: minmax(0, 36fr) minmax(0, 64fr);
+  }
+  #survivalDialog[data-beat='verdict'] .shiftSharing button {
+    min-height: 43px;
+    flex: 1 1 auto;
+    padding-inline: 0.43em;
+    font-size: 0.84em;
+  }
+  #survivalDialog[data-beat='verdict'] .shiftScene {
+    gap: 0.62em;
+  }
+  #survivalDialog .slipQuote {
+    font-size: 1.13em;
+  }
+}
+@media (max-height: 720px) and (orientation: portrait) {
+  #survivalDialog.onAir[data-beat='verdict'] {
+    grid-template-rows: minmax(0, 29fr) minmax(0, 71fr);
+  }
+  #survivalDialog[data-beat='verdict'] .shiftScene {
+    gap: 0.48em;
+  }
+}
+
+.daySlip .shiftScore {
+  font-size: 1.94em;
+  width: 2.48em;
+  height: 2.48em;
+}
+.daySlip .shiftScore small {
+  font-size: 0.35em;
+}
+#survivalDialog[data-beat='verdict'] .shiftScene:has(> .shiftVersus) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+  padding-block: 0.65em;
+}
+#survivalDialog[data-beat='verdict'] .shiftScene:has(> .shiftVersus) > :not(button) {
+  grid-column: 1 / -1;
+}
+#survivalDialog[data-beat='verdict'] .shiftVersus {
+  margin-top: 0;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+#survivalDialog[data-beat='verdict'] .shiftVersus small {
+  font-size: 0.87em;
+  flex: 1 0 100%;
+  text-transform: none;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+@media (min-width: 340px) and (max-width: 719px) {
+  .shiftSharing .shiftBtns button {
+    flex: 1 1 auto;
+    min-height: 43px;
+    padding-inline: 0.38em;
+    font-size: 0.82em;
+  }
+}
+@media (max-height: 800px) and (orientation: portrait) {
+  #survivalDialog.onAir[data-beat='chat'] {
+    grid-template-rows: minmax(0, 33fr) minmax(0, 67fr);
+  }
+}
+
+.onAir .steerable .shiftOption:after {
+  position: absolute;
+  right: 0.7em;
+  top: 0.54em;
+  font:
+    850 0.94em/1 Nunito,
+    system-ui;
+  color: var(--accent);
+  opacity: 0.8;
+  content: '↑';
+}
+.onAir .steerable .shiftOption:first-child:after {
+  content: '←';
+}
+.onAir .steerable .shiftOption:last-child:after {
+  content: '→';
+}
+@media (max-width: 370px) or (max-height: 400px) {
+  .onAir .steerable .shiftOption:after {
+    top: 0.42em;
+    right: 0.43em;
+  }
+}
+
+@media (max-height: 415px) and (orientation: landscape) {
+  #survivalDialog.onAir[data-beat='verdict'] {
+    height: 98dvh;
+  }
+  #survivalDialog.onAir[data-beat='verdict'] .shiftScene {
+    padding-block: 0.37em;
+    gap: 0.43em;
+  }
+  .daySlip {
+    gap: 0.36em;
+  }
+  #survivalDialog .slipQuote {
+    font-size: 1.08em;
+  }
+  #survivalDialog[data-beat='verdict'] .shiftStatus {
+    margin-top: 0.33em;
+  }
+}
+@media (max-height: 595px) and (orientation: portrait) {
+  #survivalDialog.onAir:is([data-beat='agenda'], [data-beat='chat'], [data-beat='mirror']) .shiftScene {
+    padding-block: 0.25em;
+  }
+  #survivalDialog.onAir[data-beat='agenda'] .shiftTasks {
+    gap: 0.26em;
+  }
+}
+
+@media (max-height: 716px) and (orientation: portrait), (max-height: 420px) and (orientation: landscape) {
+  #survivalDialog[data-beat='verdict'] .shiftScene:has(> .shiftVersus) {
+    gap: 0.21em 0.5em;
+    padding-block: 0.25em;
+    .daySlip {
+      gap: 0.25em;
+    }
+    .shiftScore {
+      font-size: 1.36em;
+    }
+    .shiftVersus {
+      gap: 0.26em;
+      padding-top: 0.28em;
+    }
+    .slipQuote {
+      font-size: 1.06em;
+    }
+  }
+}
+@media (max-height: 596px) and (orientation: portrait) {
+  #survivalDialog.onAir[data-beat='verdict']:has(.shiftVersus) {
+    grid-template-rows: minmax(0, 25fr) minmax(0, 75fr);
+  }
+}
+
+/* Move the desk closer to the player. Leave the action keys available
+   for a keyboard, a single tap or an illustrated fallback. */
+#survivalDialog.onAir[data-beat='phone'] .steerable .shiftOption:first-child:after {
+  content: '↓';
+}
+#survivalDialog.onAir[data-beat='phone'] .deskDraft {
+  min-height: 2.45em;
+}
+@media (orientation: portrait) and (min-height: 680px) {
+  #survivalDialog.onAir:is(
+      [data-beat='lunch'],
+      [data-beat='gossip'],
+      [data-beat='phone'],
+      [data-beat='post']
+    ) {
+    grid-template-rows: minmax(0, 49fr) minmax(0, 51fr);
+  }
+  #survivalDialog.onAir:is([data-beat='lunch'], [data-beat='gossip'], [data-beat='phone'], [data-beat='post'])
+    .shiftScene {
+    gap: 0.54em;
+    padding-block: 0.66em;
+  }
+}
+
+.onAir[data-beat='pressure'] .steerable .shiftOption:first-child:after {
+  content: '→';
+}
+.onAir[data-beat='pressure'] .steerable .shiftOption:last-child:after {
+  content: '←';
+}
+}

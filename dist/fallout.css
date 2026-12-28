@@ -1,0 +1,239 @@
+@layer game {
+#city #plotBadge[data-state='revenge'] {
+  background: linear-gradient(120deg, #602e46, #342442);
+  color: #ffe3db;
+  border-color: #ffad9e;
+}
+#caseDialog .hrNotice,
+#allianceContent .hrNotice {
+  padding: 0.78em 0.97em 0.5em;
+  border: 1px solid #96bad936;
+  background: #091528b5;
+  border-radius: 1em;
+  margin-top: 0.85em;
+}
+#caseDialog .hrNotice header,
+#allianceContent .hrNotice header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.3em;
+}
+.hrNotice header span {
+  font-size: 0.8em;
+  color: #accaeb;
+}
+.hrNotice > div,
+.plotLink > div,
+.friendReplies > div {
+  display: flex;
+  align-items: center;
+  gap: 0.74em;
+}
+.hrNotice > div {
+  padding: 0.6em 0;
+  border-top: 1px solid #83adce2e;
+}
+.hrNotice > div > div {
+  display: grid;
+}
+.hrNotice b {
+  font-size: 0.94em;
+  color: #f5f8ff;
+}
+.hrNotice > div span {
+  font-size: 0.8em;
+  color: #adc4de;
+}
+.hrNotice i.badgePhoto,
+.plotLink i.badgePhoto,
+.friendReplies i.badgePhoto {
+  width: 2.55em;
+  height: 2.55em;
+}
+.hrNotice strong {
+  color: #ffdb9a;
+  background: #5d412b96;
+  padding: 0.28em 0.62em;
+  border-radius: 0.5em;
+  font-weight: 950;
+  font-size: 0.81em;
+  margin-left: auto;
+}
+.hrNotice [data-order='fired'] strong {
+  color: #ffc1bc;
+  background: #692c42;
+}
+#caseDialog .caseOriginals {
+  margin-top: 0.92em;
+}
+#caseDialog .caseOriginals summary {
+  color: #b8d3ee;
+  font-size: 0.89em;
+  cursor: pointer;
+}
+.caseOriginals[open] summary {
+  margin-bottom: 0.68em;
+}
+#allianceContent .revengeTip {
+  background: linear-gradient(120deg, #512c46, #282941);
+  border-color: #ffad9e80;
+  color: #ffecec;
+}
+#allianceContent .revengeTip small {
+  color: #ffb9ac;
+}
+#allianceContent .hrLog {
+  border: 1px solid #83adce40;
+  padding: 0 0.8em;
+  margin: 0 0 0.84em;
+  border-radius: 0.93em;
+  background: #07162a60;
+}
+#allianceContent .hrLog summary {
+  padding: 0.65em 0;
+  font-size: 0.97em;
+  color: #b7d6f8;
+}
+#allianceContent .hrLog summary span {
+  margin-left: auto;
+}
+#allianceContent .hrLog summary:after {
+  transform: none;
+  color: #b7d6f8;
+}
+#allianceContent .hrLog[open] summary:after {
+  transform: rotate(90deg);
+}
+#allianceContent .hrLog h4 {
+  margin-top: 0.41em;
+}
+#allianceContent .hrLog button {
+  margin: 0.6em 0 0;
+  text-align: left;
+  color: #cdddf8;
+  background: #203552;
+  font-size: 0.86em;
+}
+#allianceContent .hrLog > section {
+  padding-bottom: 1em;
+}
+#caseDialog[data-phase='revenge'] {
+  background: radial-gradient(ellipse at 100% 0, #543145, transparent 62%), #111d33;
+  border-color: #ffbbaa6b;
+}
+#caseDialog[data-phase='revenge'] header small {
+  color: #ffb8a2;
+}
+#caseDialog .plotLink {
+  background: #25182d8f;
+  padding: 0.9em 1em;
+  border-radius: 0.95em;
+  border: 1px solid #ffafaf40;
+}
+#caseDialog .plotLink > div {
+  color: #ffcbbe;
+  margin-top: 0.35em;
+  font-size: 0.96em;
+}
+#caseDialog .plotLink p {
+  margin-top: 0.48em;
+  font-size: 0.9em;
+  color: #eee4ee;
+}
+#caseDialog .plotLink q {
+  display: inline;
+}
+#caseDialog .plotLink p b {
+  color: #ffcbbe;
+}
+.friendReplies,
+.friendVerdict,
+.replyDeadline {
+  display: grid;
+  gap: 0.5em;
+}
+#caseDialog .friendReplies > div {
+  margin: 0.65em 0.45em 0.42em;
+}
+#caseDialog .friendReplies > div q {
+  color: #a6eedf;
+}
+#caseDialog .friendReplies button {
+  width: 100%;
+  border-radius: 0.78em;
+  border: 1px solid #aec7e238;
+  color: #ebf4ff;
+  background: #203654;
+  font-size: 0.95em;
+  min-height: 43px;
+  padding: 0.55em 0.86em;
+  margin: 0;
+  line-height: 1.3;
+  justify-content: flex-start;
+  text-align: left;
+}
+#caseDialog #revenge-proof {
+  background: #92f2d4;
+  color: #103c40;
+}
+#caseDialog #revenge-silence {
+  background: #41243e;
+  border-color: #ffb5ae42;
+  color: #ffbdba;
+}
+#caseDialog .replyDeadline {
+  margin: 1em 0.4em 0;
+  color: #d2e0f4;
+  font-size: 0.87em;
+  gap: 0.22em;
+}
+#caseDialog .replyDeadline b {
+  color: #ffda92;
+}
+#caseDialog .replyDeadline span:last-child {
+  margin-top: 0.36em;
+  color: #ffccba;
+}
+#caseDialog .friendVerdict {
+  margin-top: 0.8em;
+  background: #113c40;
+  border: 1px solid #92f2d458;
+  border-radius: 0.96em;
+  padding: 0.96em;
+  color: #9efcdd;
+}
+#caseDialog .friendVerdict small {
+  color: inherit;
+}
+#caseDialog .friendVerdict span {
+  color: #ebf2ff;
+  font-size: 0.9em;
+}
+#caseDialog .friendVerdict[data-result='loss'] {
+  background: #45233c;
+  border-color: #ffb5ae42;
+  color: #ffbcba;
+}
+#caseDialog[data-phase='revenge'] #caseClose {
+  background: #19263c;
+  border-color: #9cb7d552;
+  color: #e5ebfa;
+}
+@media (max-width: 390px) {
+  .hrNotice > div {
+    gap: 0.5em;
+  }
+  .hrNotice i.badgePhoto {
+    width: 2.15em;
+    height: 2.15em;
+  }
+  #allianceContent .hrLog {
+    padding: 0 0.52em;
+  }
+  #allianceContent .hrNotice {
+    padding: 0.55em;
+    font-size: 0.94em;
+  }
+}
+}

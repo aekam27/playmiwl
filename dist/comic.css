@@ -1,0 +1,1077 @@
+/* The existing game layer owns positioning, gestures and responsive layout.
+   The poster palette only applies to the city edition, including its arcade. */
+body.spatial {
+  --stock: var(--paper);
+  --sheet: var(--stock) url(art/paper.svg);
+  --display: Anton, Impact, 'Arial Narrow', sans-serif;
+  --stroke: 2px solid var(--print);
+  --rule: 1px solid #17141142;
+  --shadow: 2px 3px 0 var(--print);
+  --pressed: 1px 1px 0 var(--print);
+  --muted: #594c40;
+  --chalk: #fffdf5;
+  --highlight: #ffe3a1;
+  --ok: #076248;
+  --alert: #ac2615;
+  --checks: conic-gradient(var(--print) 25%, transparent 0 50%, var(--print) 0 75%, transparent 0) 0 0 / 14px
+    14px repeat-x;
+}
+/* Semantic ink colours. Keep the pre-existing keyboard and touch actions. */
+.spatial > :where(dialog, #city, #arcade) {
+  --title: var(--body-type);
+  --hair: #17141142;
+  --quiet: var(--muted);
+  --gold: var(--print);
+  --cream: var(--print);
+  --mint: var(--ok);
+  color-scheme: light;
+  color: var(--print);
+  font-family: var(--body-type);
+  scrollbar-color: #6a5848 transparent;
+}
+.spatial
+  > :where(dialog, #city, #arcade)
+  :where(button, a, summary, input, select, kbd, small, h3, b, strong) {
+  font-family: var(--body-type);
+  text-shadow: none;
+}
+.spatial
+  > :where(dialog, #city, #arcade)
+  :where(
+    p,
+    small,
+    strong,
+    b,
+    span,
+    em,
+    label,
+    output,
+    h3,
+    h4,
+    li,
+    footer,
+    dt,
+    dd,
+    summary,
+    blockquote,
+    q,
+    cite,
+    time,
+    a,
+    .icon
+  ) {
+  color: inherit;
+  text-shadow: none;
+}
+.spatial
+  :where(dialog:not(#moreDialog), #city, #arcade)
+  :where(button, .secondary, select, input:not([type='range'], [type='checkbox'])) {
+  background: var(--stock);
+  border: var(--stroke);
+  color: var(--print);
+  box-shadow: none;
+  text-shadow: none;
+  font-weight: 780;
+  letter-spacing: -0.022em;
+  filter: none;
+  backdrop-filter: none;
+  transition:
+    background-color 0.14s,
+    box-shadow 0.12s,
+    translate 0.12s;
+}
+.spatial :where(dialog, #city, #arcade) :where(button, .secondary):disabled {
+  opacity: 0.59;
+  cursor: default;
+  box-shadow: none;
+}
+.spatial
+  :where(dialog, #city, #arcade)
+  :where(
+    button[aria-pressed='true'],
+    .selected,
+    .primary,
+    .shiftGold,
+    .jobPrimary,
+    .nightPrimary,
+    .walletBuy,
+    .nextDeal,
+    #workerDone,
+    #cityResume,
+    #cityAct,
+    #cityAccept,
+    #fileDays,
+    #submitWork,
+    #reviewWeek,
+    #testBooking,
+    #cityTrack,
+    #caseClose,
+    #rewardReveal
+  ) {
+  background: var(--sun);
+  color: var(--print);
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+}
+.spatial :where(dialog, #city, #arcade) .primary:after {
+  display: none;
+}
+.spatial :where(dialog:not(#moreDialog), #city, #arcade) .primary {
+  border-radius: 100px;
+  font-family: var(--body-type);
+  font-weight: 880;
+  letter-spacing: -0.035em;
+}
+.spatial :where(dialog, #city, #arcade) :where(.round, .close) {
+  border-radius: 50%;
+}
+.spatial :where(dialog, #city, #arcade) :where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #065dc3;
+  outline-offset: 2px;
+}
+.spatial :where(dialog, #city, #arcade) kbd {
+  font-weight: 850;
+  color: var(--print);
+  background: var(--chalk);
+  box-shadow: 0 1px 0 var(--print);
+  border: 1.4px solid;
+  border-radius: 0.35em;
+}
+.spatial :where(dialog, #city, #arcade) :where(progress, input[type='range']) {
+  accent-color: var(--tomato);
+}
+.spatial > dialog,
+.spatial :is(#city .atlas, #arcade .panel, #cityMeeting) {
+  color: var(--print);
+  background: var(--sheet);
+  border: 2.5px solid var(--print);
+  border-radius: 18px;
+  box-shadow: 4px 5px 0 var(--print);
+  scrollbar-color: var(--muted) transparent;
+}
+.spatial > dialog::backdrop,
+.spatial :is(#cityMap, #overlay) {
+  background: #1c10086b;
+  backdrop-filter: blur(3px);
+}
+.spatial > dialog:not(.remote)#coworkerDialog::backdrop {
+  background: linear-gradient(transparent 28%, #160b0366);
+  backdrop-filter: none;
+}
+.spatial > dialog .close {
+  min-width: 38px;
+  min-height: 38px;
+  color: var(--print);
+  background: var(--stock);
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+}
+.spatial > dialog :where(h2),
+.spatial :where(#overlayTitle, #cityMapTitle, #cityTitle, #modelName) {
+  font: 400 clamp(28px, 4.2vmin, 46px)/1.12 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--print);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.spatial > dialog :where(h3, .instructions h3) {
+  font-family: var(--body-type);
+  font-weight: 850;
+  letter-spacing: -0.025em;
+}
+.spatial > dialog > small,
+.spatial > dialog > header small,
+.spatial :is(#eyebrow, #cityProgress, #cityContact, #workerRole) {
+  color: var(--alert);
+  font: 850 0.74em/1.32 var(--body-type);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.spatial > dialog > small {
+  padding-inline: 26px;
+}
+.spatial > dialog > :where(h2, header h2) {
+  margin-block: 0.18em 0.48em;
+}
+.spatial > dialog > :is(h2, header h2) {
+  padding-right: 27px;
+}
+.spatial :where(dialog, #cityMeeting) :where(p, footer) {
+  color: var(--muted);
+}
+.spatial > dialog :where(a, summary) {
+  font-weight: 780;
+}
+.spatial > dialog a:not(.secondary) {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+.spatial :is(#weekDialog, #storyInbox, #jobDialog, #afterDialog, #walletDialog, #caseDialog) {
+  --good: var(--ok);
+  --danger: var(--alert);
+  --line: var(--rule);
+  --tone: var(--print);
+}
+.spatial
+  :is(#jobDialog, #coworkerDialog, #walletDialog, #weekDialog, #afterDialog, #caseDialog, #storyInbox)
+  h2 {
+  font-size: clamp(27px, 4.4vmin, 39px);
+  text-shadow: none;
+}
+.spatial
+  :where(#jobDialog, #walletDialog, #weekDialog, #storyInbox, #caseDialog, #afterDialog)
+  :where(header, article, section, li, details, summary, div, p, aside, nav, ol, ul) {
+  border-color: #17141147;
+  text-shadow: none;
+}
+.spatial
+  :where(#jobDialog, #walletDialog, #weekDialog, #storyInbox, #caseDialog, #afterDialog)
+  :where(button) {
+  border-radius: 12px;
+  min-width: 0;
+  white-space: normal;
+  text-wrap: pretty;
+}
+.spatial
+  :where(dialog)
+  :where(
+    .row button,
+    #jobBack,
+    #jobBook,
+    #jobInbox,
+    #jobWallet,
+    .jobPrimary,
+    .jobButton,
+    .jobLink,
+    #shiftBook,
+    #closeBook,
+    #nextChapter,
+    #nextPeriod,
+    #startAppraisal,
+    #caseClose,
+    .walletBuy,
+    .walletLink,
+    .nightPrimary
+  ) {
+  border-radius: 2.2em;
+  padding: 0.65em 1em;
+  min-height: 42px;
+}
+.spatial :where(dialog, .panel) .row {
+  gap: 0.55em;
+}
+.spatial :where(dialog, .panel) .row button {
+  padding: 0.52em 0.82em;
+  border-radius: 50px;
+  min-height: 40px;
+}
+.spatial :is(#jobNav, #walletTabs, #afterTabs) {
+  padding: 4px;
+  gap: 3px;
+  color: var(--print);
+  background: #e9dbc1;
+  border: 1px solid #17141175;
+  border-radius: 13px;
+}
+.spatial :is(#jobNav, #walletTabs, #afterTabs) button {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0.48em;
+  border-radius: 10px;
+  min-height: 38px;
+  color: var(--print);
+  line-height: 1.16;
+}
+.spatial :is(#jobNav, #walletTabs, #afterTabs) [aria-pressed='true'] {
+  background: var(--print);
+  color: var(--stock);
+}
+.spatial :where(#walletFigures, .jobFacts, .scorecard) {
+  background: var(--print);
+  color: var(--stock);
+  border: 2px solid var(--print);
+  border-radius: 12px;
+}
+.spatial :is(#walletFigures, .jobFacts, .scorecard) :is(div, section) {
+  border-color: #fff5df59;
+}
+.spatial :is(#walletFigures, .jobFacts, .scorecard) :is(strong, b) {
+  color: var(--sun);
+  font-family: var(--body-type);
+  letter-spacing: -0.035em;
+}
+.spatial
+  :where(#jobDialog, #walletDialog, #weekDialog, #caseDialog, #afterDialog, #storyInbox)
+  :where(
+    .walletItem,
+    .payLine,
+    .payReview,
+    .forecast,
+    .housingCard,
+    .loanOffers article,
+    .loanConfirm,
+    .jobRow,
+    .jobNote,
+    .ventureTeams,
+    .ventureRow,
+    .ventureChecklist,
+    .boardVotes,
+    .firstNote,
+    .afterNote,
+    .caseEntry,
+    .lifePage,
+    .morningList section,
+    .nightRow,
+    .rideRoute,
+    .rideJournal,
+    .ridePeople,
+    .rideRow,
+    .nightTile,
+    #careerCard,
+    #careerRoute,
+    #tenureRoute,
+    #storyList button,
+    #tenureNotes,
+    #careerNotes,
+    .careerHistory,
+    .careerLadder,
+    .officeCircle,
+    .proposal,
+    .panelSheet,
+    .caseMessage,
+    .caseHuddle,
+    .caseFinding,
+    .caseQuestion,
+    .pressureCard,
+    .caseOriginals,
+    .caseNext,
+    .repairRoute,
+    .privateTip,
+    .pressureTip,
+    .hrLog,
+    .hrNotice,
+    .revengeTip,
+    .motionResult,
+    .groupStatement,
+    .friendVerdict
+  ) {
+  background: var(--chalk);
+  border: 1.5px solid #17141188;
+  color: var(--print);
+  box-shadow: none;
+  border-radius: 12px;
+}
+.spatial
+  :where(#storyInbox, #caseDialog, #walletDialog, #weekDialog, #jobDialog, #afterDialog)
+  :where(.jobRow, .walletItem, .ventureRow, .officeCircle, .pressureCard, .proposal, .nightTile) {
+  padding: 0.82em;
+}
+.spatial
+  :where(#jobDialog, #walletDialog, #weekDialog, #caseDialog, #afterDialog, #storyInbox)
+  :where(
+    .jobFact,
+    .walletItem,
+    .jobRow,
+    .ventureTeams,
+    .morningList section,
+    .careerHistory li,
+    .caseDocs article,
+    .panelSheet li,
+    .officeCircle,
+    .nightRow,
+    .timeTip,
+    .caseMessage,
+    .nightTile,
+    #careerRoute,
+    #tenureRoute
+  )
+  :where(small, span, p) {
+  color: var(--muted);
+}
+.spatial :where(#jobDialog, #afterDialog) :where(button) {
+  filter: none;
+}
+.spatial :is(#afterDialog, #jobDialog) > header {
+  background: transparent;
+  box-shadow: none;
+}
+.spatial #storyList header {
+  color: var(--alert);
+}
+.spatial #storyList header em {
+  color: var(--print);
+  font-weight: 900;
+}
+.spatial #storyList i {
+  border: var(--stroke);
+  box-shadow: none;
+}
+.spatial #storyList button {
+  font-weight: 690;
+}
+.spatial #storyList button[aria-current='true'] {
+  background: var(--highlight);
+  border-color: var(--print);
+  box-shadow: inset 4px 0 var(--print);
+}
+.spatial #jobPanel > .jobLine {
+  border-left-color: var(--tomato);
+}
+.spatial :is(.jobNote, .payLine, .timeTip) {
+  padding: 0.62em 0.82em;
+}
+.spatial #weekDialog summary:after {
+  color: var(--print);
+}
+.spatial
+  :where(#jobDialog, #afterDialog, #walletDialog)
+  :where(.jobMark, .ventureIcon, .expenseHeading span, .firstPortrait, .forecast section div) {
+  border: var(--rule);
+  color: var(--print);
+  box-shadow: none;
+}
+.spatial
+  :where(#jobDialog, #walletDialog, #weekDialog, #caseDialog, #afterDialog, #storyInbox, #cityMeeting)
+  :where(
+    .jobNote,
+    .billHint,
+    .timeTip,
+    .nightTip,
+    .shiftInvite,
+    .planInfo,
+    .dayList,
+    .dayTask,
+    .officeCircle header,
+    .motionTitle,
+    .pressureGuide,
+    .witnessExcerpt,
+    .sheet,
+    .proposal header,
+    .caseDocs article,
+    .loyalty,
+    .caseNext,
+    .caseHuddle,
+    .hrNotice,
+    .chair,
+    .ventureStops,
+    .boardVotes li
+  ) {
+  background: #f6e7cc;
+  color: var(--print);
+  border-color: #17141168;
+  text-shadow: none;
+  box-shadow: none;
+}
+.spatial :where(#jobDialog, #afterDialog, #walletDialog) :where(.jobMark, .ventureIcon) {
+  background: var(--sun);
+  color: var(--print);
+  font-weight: 850;
+}
+.spatial #walletFigures span,
+.spatial .jobFact span {
+  color: var(--stock);
+}
+.spatial :where(.walletItem, .loanConfirm, .housingCard, .nightTile, .timeScene, .firstNote, .jobButton) img {
+  box-shadow: none;
+}
+.spatial
+  :where(dialog, #cityMeeting)
+  :where(
+    .confirming,
+    .nextDeal,
+    .upNext,
+    .ready,
+    #storyList [aria-current='step'],
+    .careerLadder [aria-current],
+    .rideRoute .next,
+    .shiftInvite,
+    .caseDocs article[data-collected='true']
+  ) {
+  background: var(--highlight);
+  color: var(--print);
+  border-color: var(--print);
+}
+.spatial
+  :where(dialog, #cityMeeting)
+  :where(.signed, .won, .for, .funded, [data-vote='yes'], .morningList [data-result='done']) {
+  background: #dbefca;
+  color: #104e3d;
+}
+.spatial
+  :where(dialog, #cityMeeting)
+  :where(
+    .against,
+    [data-vote='no'],
+    .warning,
+    .warn,
+    .timeRisk,
+    .caseDocs article[data-collected='false'],
+    .morningList [data-result='late']
+  ) {
+  background: #ffe0cc;
+  color: var(--alert);
+}
+.spatial
+  :where(dialog, #cityMeeting)
+  :is(.risk, .short, .loss, .timeRisk, .warn, [data-risk='true'] > b, .warning) {
+  color: var(--alert);
+}
+.spatial :where(dialog, #cityMeeting) :is(.gain, .safe, .passed, .won, .earned, .filed) {
+  color: var(--ok);
+}
+.spatial
+  :is(
+    #careerCard,
+    #careerRoute,
+    #tenureRoute,
+    #tenureNotes,
+    .officeCircle,
+    .pressureCard,
+    .caseMessage,
+    .hrNotice,
+    .panelSheet
+  ) {
+  border-left: 5px solid var(--print);
+}
+.spatial
+  :is(
+    #careerCard[data-stage='passed'],
+    #tenureRoute[data-tone='risk'],
+    .pressureCard[data-outcome='risk'],
+    .hrNotice
+  ) {
+  border-left-color: var(--tomato);
+}
+.spatial :is(#careerCard[data-stage='promoted'], #tenureRoute[data-tone='gold']) {
+  border-left-color: var(--ok);
+}
+.spatial #careerPath i {
+  background: #17141132;
+}
+.spatial #careerPath i.filed,
+.spatial .costBar i {
+  background: var(--sun);
+}
+.spatial .careerLadder li::before {
+  background: #cabda9;
+}
+.spatial .careerLadder li.passed::before {
+  background: var(--ok);
+}
+.spatial .careerLadder li[aria-current]::before {
+  background: var(--sun);
+  box-shadow: none;
+}
+.spatial .shiftStats {
+  background: var(--chalk);
+  border: var(--stroke);
+}
+.spatial :is(#cityMeeting, dialog) .shiftStats section {
+  color: var(--print);
+  border-color: #17141154;
+}
+.spatial :is(#cityMeeting, dialog) .shiftStats .risk {
+  color: var(--alert);
+  background: #ffddc8;
+}
+.spatial :is(#cityMeeting, dialog) .shiftStats .safe {
+  color: var(--ok);
+  background: #e2f2cf;
+}
+.spatial .shiftStats b {
+  font-weight: 850;
+}
+.spatial .costBar i + i {
+  background: var(--tomato);
+}
+.spatial .costBar {
+  background: var(--print);
+}
+.spatial :is(.panelSheet, #caseBody, #afterBody, #meetingVoices) :is(li, section, aside, article) {
+  border-color: #17141141;
+}
+.spatial :where(dialog, #cityMeeting) .panelSheet li {
+  background: var(--chalk);
+  border: var(--rule);
+}
+.spatial .panelSheet li[data-vote='yes'] {
+  background: #dcf2d8;
+  color: var(--ok);
+}
+.spatial .panelSheet li[data-vote='no'] {
+  background: #ffddd2;
+  color: var(--alert);
+}
+.spatial .panelSheet strong::before {
+  color: var(--print);
+}
+.spatial
+  :where(#careerNotes, #tenureNotes, #caseDialog, #meetingVoices, .panelSheet)
+  :is(ol, ul, header, footer) {
+  background: transparent;
+}
+.spatial #logbook li {
+  border-left: 3px solid var(--print);
+}
+.spatial #logbook strong {
+  color: var(--print);
+}
+.spatial :is(#contactBook, #reviewBook, #allianceBook, #speakFreely, .shiftScoreNotes) {
+  color: var(--print);
+  background: transparent;
+  border: 0;
+  border-block-start: var(--rule);
+  border-radius: 0;
+}
+.spatial :is(#contactList, #allianceContent, #caseBody) :is(button, summary) {
+  box-shadow: none;
+}
+.spatial #allianceContent .proposal q {
+  color: var(--print);
+  line-height: 1.32;
+}
+.spatial #caseDialog .plotLink {
+  background: #f8e2d6;
+  border-color: var(--alert);
+}
+.spatial #caseDialog :is(.pressureGuide, .loyalty) {
+  padding: 0.4em 0.65em;
+  border-radius: 7px;
+}
+.spatial #caseDialog .loyalty i {
+  background: #d1bb9a;
+}
+.spatial #caseDialog .loyalty .earned {
+  background: var(--ok);
+}
+.spatial #caseDialog .loyalty .extra {
+  background: var(--sun);
+}
+.spatial #caseDialog .loyalty .threshold {
+  outline-color: var(--print);
+}
+.spatial #caseDialog[data-phase='pressure'] #caseClose {
+  background: var(--stock);
+  box-shadow: none;
+}
+.spatial #caseDialog :is(#startAppraisal, #revenge-proof, #trackRepair) {
+  background: var(--sun);
+  box-shadow: var(--shadow);
+}
+.spatial :is(#allianceCount, #careerCount, .badgePhoto + small) {
+  color: var(--print);
+  background: var(--highlight);
+  border-color: var(--print);
+}
+.spatial :is(#openInbox.unread, #nightStory.unread, #openAfter.unread, #showBills.attention)::after {
+  background: var(--tomato);
+  box-shadow: none;
+}
+.spatial
+  :where(
+    .morningList,
+    .caseDocs,
+    #caseBody,
+    .expensePlans,
+    .ventureRow,
+    .careerLadder,
+    .ventureChecklist,
+    .boardVotes
+  )
+  :where(i:not(.badgePhoto, .instigator), b) {
+  box-shadow: none;
+}
+.spatial
+  :is(#afterBody, #walletBody, #jobPanel, #weekDialog, #caseBody)
+  :where(button[aria-pressed='true'], .nextDeal, .walletBuy, .jobPrimary, .nightPrimary) {
+  color: var(--print);
+  background: var(--sun);
+  border: var(--stroke);
+  box-shadow: var(--pressed);
+}
+.spatial :is(#jobBook, #jobInbox, #jobWallet) {
+  background: transparent;
+  border: var(--stroke);
+  color: var(--print);
+}
+.spatial :is(#cityBook, #cityHome, #cityCancel, .jobLink, .billHint, .jobNote, .nightTip) {
+  color: var(--print);
+}
+.spatial .timeScene {
+  border: var(--stroke);
+  box-shadow: none;
+  color: var(--chalk);
+}
+.spatial :where(.timeScene) :where(small, b, strong, span) {
+  color: inherit;
+}
+.spatial .timeScene strong {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.spatial :is(#rideRoute, .nightRow, .lifePage, .timeScene) :where(button) {
+  color: var(--print);
+}
+.spatial .badgePhoto {
+  box-shadow: 0 0 0 2px var(--print);
+}
+.spatial #workerLine,
+.spatial #speech:not(:empty),
+.spatial #rideLine,
+.spatial .shiftWords > p {
+  position: relative;
+  background: var(--chalk);
+  border: var(--stroke);
+  color: var(--print);
+  box-shadow: var(--pressed);
+  padding: 0.66em 0.83em;
+  border-radius: 14px;
+  font: 720 1.05em/1.3 var(--body-type);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.spatial :is(#workerLine, #speech, #rideLine, .shiftWords > p):not(:empty)::before {
+  content: '';
+  position: absolute;
+  top: -0.49em;
+  left: 1.6em;
+  width: 0.76em;
+  height: 0.76em;
+  background: var(--chalk);
+  border-left: var(--stroke);
+  border-top: var(--stroke);
+  transform: skewX(17deg) rotate(45deg);
+}
+.spatial #coworkerDialog {
+  padding: 1.2em 1.3em;
+}
+/* Keep the actors in view when Speak freely expands. The camera uses
+   the same breakpoint. Remote calls keep their centred reading layout. */
+.spatial #coworkerDialog:not(.remote) {
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 740px) and (min-aspect-ratio: 6/5) {
+  .spatial #coworkerDialog:not(.remote) {
+    width: min(38vw, 512px);
+    max-height: 92dvh;
+    margin: auto max(2vw, env(safe-area-inset-right)) auto auto;
+  }
+}
+.spatial #workerName {
+  font-size: clamp(24px, 4.8vmin, 36px);
+  padding: 0;
+}
+.spatial #workerLine {
+  margin-block: 0.95em 0.7em;
+}
+.spatial #workerResult {
+  background: var(--highlight);
+  color: var(--print);
+  border-radius: 8px;
+  border: 0;
+  padding: 0.6em;
+}
+.spatial :is(#workerReplies, #hallReplies, #rideChoices, #replyList) button {
+  border-radius: 13px;
+  color: var(--print);
+  background: var(--chalk);
+  border: var(--stroke);
+  box-shadow: var(--pressed);
+}
+.spatial #workerReplies kbd {
+  background: var(--sun);
+}
+.spatial #trustLevel {
+  color: var(--muted);
+}
+.spatial [data-stance='friend'] #trustLevel {
+  color: var(--ok);
+}
+.spatial [data-stance='gossip'] #trustLevel {
+  color: var(--alert);
+}
+.spatial #trustMeter {
+  background: #dac5a2;
+}
+.spatial #trustMeter i {
+  background: var(--print);
+}
+.spatial [data-stance='friend'] #trustMeter i {
+  background: var(--ok);
+}
+.spatial [data-stance='gossip'] #trustMeter i {
+  background: var(--alert);
+}
+.spatial :is(#workerRepair, #startFight, #replaceWeek, #erase) {
+  border-color: var(--alert);
+  color: var(--alert);
+}
+.spatial #startFight {
+  background: #ffe0cc;
+}
+
+/* Arcade, collectibles, settings and help */
+.spatial :where(#levelList, #rivals, #rides, #album) button {
+  border: var(--stroke);
+  color: var(--print);
+  background: var(--chalk);
+  box-shadow: var(--pressed);
+  border-radius: 12px;
+}
+.spatial #rivals button {
+  font-weight: 550;
+  line-height: 1.28;
+}
+.spatial #rivals :is(i, .icon),
+.spatial #rides img,
+.spatial #power .icon {
+  filter: none;
+}
+.spatial #rivals b {
+  font: 400 1.5em/1.1 var(--display);
+  text-transform: uppercase;
+}
+.spatial #rivals button.beaten,
+.spatial #rides [aria-pressed='true'] {
+  background: var(--highlight);
+  box-shadow: var(--shadow);
+}
+.spatial #trails button {
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+.spatial #trails b {
+  border: var(--stroke);
+}
+.spatial #trails button[aria-pressed='true'] b {
+  box-shadow:
+    0 0 0 3px var(--sun),
+    0 0 0 5px var(--print);
+}
+.spatial #levelList button {
+  background:
+    linear-gradient(0deg, #15120ff5, #15120f88),
+    var(--img) center / cover;
+  color: var(--stock);
+  text-shadow: 0 1px 3px var(--print);
+}
+.spatial #levelList [aria-current='step'] {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 2px var(--print);
+}
+.spatial #levelList span {
+  color: var(--sun);
+  font-family: var(--display);
+  font-weight: 400;
+}
+.spatial .options input {
+  border: var(--stroke);
+  background: #e0cfac;
+}
+.spatial .options input:checked {
+  background: var(--sun);
+}
+.spatial .options input:before {
+  background: var(--print);
+  box-shadow: none;
+}
+.spatial #rewardCategory,
+.spatial #disclaimerDialog .cursor-note {
+  color: var(--alert);
+}
+.spatial :is(#rewardClose, #rewardOpen, #rewardDownload, #reset, #fromSettings, #accept) {
+  border-radius: 40px;
+}
+.spatial #arcade :where(.stage, #picks, #showcase strong, #bossSays, #raceStatus) {
+  background: var(--sheet);
+  color: var(--print);
+  border: var(--stroke);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  text-shadow: none;
+}
+.spatial #arcade .stage {
+  padding: 0.5em 0.8em;
+}
+.spatial #arcade .stage small {
+  color: var(--alert);
+  letter-spacing: 0.06em;
+}
+.spatial #arcade #levelLabel,
+.spatial #arcade #speed {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.spatial #arcade #picks {
+  border-radius: 2em;
+  background: var(--print);
+}
+.spatial #picks img:not(.lit) {
+  opacity: 0.58;
+  filter: grayscale(1) brightness(1.8);
+}
+.spatial #arcade :is(#stick, #jump, .touch button, #power, #dash, .tools button, #orbit, #showcase button) {
+  border: var(--stroke);
+  box-shadow: var(--shadow);
+  color: var(--print);
+  background: var(--stock);
+}
+.spatial #arcade :is(#jump, #power.active, #leaveView, #poses [aria-pressed='true']) {
+  background: var(--sun);
+}
+.spatial #arcade :is(#orbit svg, #power svg, .touch svg) {
+  color: var(--print);
+  filter: none;
+}
+.spatial #arcade #dash {
+  background: linear-gradient(90deg, var(--sun) var(--dash, 100%), var(--stock) 0);
+}
+.spatial :is(#keys, #cityKeys, #orbitHint, .guide, #tip, #hint, #notice, #cue) {
+  color: var(--stock);
+  text-shadow:
+    0 1px 3px #171411,
+    0 2px 7px #171411;
+}
+.spatial #arcade #notice,
+.spatial #arcade #cue {
+  color: var(--sun);
+  font-weight: 900;
+}
+.spatial #arcade #guide {
+  filter: none;
+  width: fit-content;
+  max-width: min(86vw, 540px);
+  background: #171411ed;
+  padding: 0.65em 1em;
+  border: 1px solid var(--stock);
+  border-radius: 14px;
+}
+.spatial #arcade #tip,
+.spatial #arcade #hint {
+  text-shadow: none;
+  line-height: 1.14;
+}
+.spatial #arcade #tip {
+  color: var(--sun);
+  font-weight: 880;
+}
+.spatial #arcade #hint {
+  font-weight: 660;
+  font-size: clamp(13px, 1.05vw, 18px);
+  margin-top: 0.32em;
+}
+.spatial #arcade.battle #guide {
+  max-width: 52vw;
+}
+.spatial #arcade #guide:not(:has(:not(:empty))) {
+  display: none;
+}
+@media (max-height: 500px) {
+  .spatial #arcade #guide {
+    max-width: 54vw;
+    padding: 0.37em 0.62em;
+  }
+}
+.spatial #arcade #raceStatus {
+  padding: 0.4em 0.75em;
+}
+.spatial #arcade #boostText {
+  color: var(--alert);
+}
+.spatial #arcade :is(#boost, #route b) {
+  background: var(--sun);
+  box-shadow: none;
+}
+.spatial #arcade #bossSays:after {
+  border-top-color: var(--print);
+}
+.spatial #arcade #modelName {
+  padding: 0.2em 0.6em;
+}
+.spatial #arcade #quote {
+  font: 700 1em/1.34 var(--body-type);
+  color: var(--alert);
+}
+.spatial #arcade #raceURL {
+  background: var(--chalk);
+  border: var(--stroke);
+  color: var(--print);
+}
+.spatial #arcade .result .row button {
+  border-radius: 50px;
+}
+.spatial #score img:not(.lit) {
+  filter: grayscale(1) brightness(0.3);
+}
+@media (max-width: 700px) {
+  .spatial #arcade .stage {
+    padding: 0.35em 0.6em;
+    font-size: 12px;
+  }
+  .spatial #arcade #levelLabel {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .spatial #arcade .stage .details {
+    gap: 0.5em;
+    font-size: 11px;
+  }
+  .spatial #arcade #picks {
+    padding-inline: 0.6em;
+  }
+}
+@media (max-width: 410px) {
+  .spatial :where(dialog, .panel) .row button {
+    padding: 0.5em 0.68em;
+    font-size: 0.88em;
+  }
+  .spatial :is(#afterTabs, #jobNav, #walletTabs) button {
+    font-size: 0.83em;
+  }
+}
+/* Press without moving any left/top transform used by the game. */
+@media (hover: hover) {
+  .spatial :where(dialog:not(#moreDialog), #city, #arcade) :is(button:enabled, a.secondary, summary):hover {
+    filter: brightness(0.96);
+    outline: 2px solid var(--print);
+    outline-offset: 1px;
+  }
+}
+.spatial :where(dialog:not(#moreDialog), #city, #arcade) button:enabled:active {
+  box-shadow: none;
+  translate: 1px 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.spatial:not(.reduce)
+    :is(
+      #cityQuick,
+      #cityBanter,
+      #cityNotice,
+      #rideReport,
+      .shiftReply,
+      #workerResult,
+      #cityPolice,
+      .shiftReport,
+      .daySlip
+    ):not([hidden]) {
+    animation: ink-pop 0.22s cubic-bezier(0.2, 0.8, 0.32, 1.25);
+  }
+}
+@keyframes ink-pop {
+  from {
+    opacity: 0.6;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}

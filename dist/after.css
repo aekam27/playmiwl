@@ -1,0 +1,437 @@
+@layer game {
+#city #openAfter {
+  position: absolute;
+  right: var(--edge);
+  top: calc(var(--pad) + 5.35em + clamp(118px, 12.3vw, 200px));
+  color: #ffe1fe;
+  background: linear-gradient(125deg, #3a1a4af7, #171934f5);
+  border: 1px solid #ff9be9ad;
+  box-shadow: 0 5px 15px #03082955;
+}
+#openAfter svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: #ff89cc;
+}
+#openAfter.unread:after,
+#nightStory.unread:after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #ffd16f;
+  box-shadow: 0 0 8px #ffc152bb;
+}
+#afterDialog {
+  width: min(94vw, 610px);
+  padding: clamp(18px, 3vw, 29px);
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 82% -12%, #773968aa, transparent 50%),
+    linear-gradient(160deg, #202848, #091933 73%);
+  font-size: 15px;
+}
+#afterDialog[data-page='places'] {
+  width: min(94vw, 785px);
+}
+#afterDialog header {
+  margin-right: 33px;
+}
+#afterDialog h2 {
+  font-size: clamp(28px, 3.8vw, 42px);
+  margin: 0.14em 0 0.42em;
+}
+#afterDialog small {
+  color: var(--tone);
+  letter-spacing: 0.135em;
+}
+#afterDialog h3 {
+  margin: 0.1em 0;
+  font-size: 1.42em;
+}
+#afterTabs,
+.nightRow {
+  display: flex;
+  gap: 0.55em;
+}
+#afterTabs {
+  margin-bottom: 1.1em;
+  background: #080f2785;
+  border-radius: 13px;
+  padding: 4px;
+  gap: 0.1em;
+}
+#afterTabs button {
+  flex: 1;
+}
+#afterBody,
+.lifePage {
+  display: grid;
+  gap: 0.78em;
+}
+#afterBody p {
+  font-size: 1em;
+  margin: 0;
+}
+#afterBody p.nightTip {
+  font-size: 0.9em;
+  color: #c3d1ec;
+}
+#afterTabs button,
+#afterBody button,
+#speakFreely button,
+#afterBody select {
+  font:
+    800 0.99em/1.25 Nunito,
+    sans-serif;
+  min-height: 42px;
+  padding: 0.7em 0.86em;
+  border-radius: 12px;
+  background: #273951;
+  color: #eff6ff;
+  border: 1px solid #96dbff41;
+  white-space: normal;
+}
+#afterTabs button {
+  background: none;
+  border: none;
+}
+#afterTabs button[aria-pressed='true'] {
+  background: #41537d;
+}
+#afterBody button.nightPrimary {
+  background: var(--tone);
+  color: #0f1a2a;
+}
+#afterBody button:hover:enabled,
+#afterTabs button:hover:enabled,
+#speakFreely button:hover:enabled {
+  filter: brightness(1.15);
+  border-color: white;
+}
+#afterBody button:disabled,
+#speakFreely button:disabled {
+  opacity: 0.54;
+}
+#afterBody select {
+  margin-top: 6px;
+  display: block;
+  width: 100%;
+  font-size: 16px;
+}
+#afterBody label {
+  color: #f9d491;
+  font-weight: 800;
+}
+#afterDialog[data-page='venue']::backdrop {
+  backdrop-filter: blur(2px);
+  background: #04102366;
+}
+#afterDialog[data-page='venue'] {
+  width: min(94vw, 475px);
+}
+#afterBody .nightRow > * {
+  flex: 1;
+}
+.outingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75em;
+}
+.nightTile,
+.firstNote,
+.lifePage {
+  background: #0b1937;
+  border: 1px solid #b9a3f34f;
+  border-radius: 17px;
+  padding: 1em;
+  min-width: 0;
+}
+.nightTile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-top: 3px solid var(--tone);
+  background: linear-gradient(135deg, #23365999, #0b1737);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--tone) 21%, #10203b), #0b1737 83%);
+}
+#afterBody .nightTile h3 {
+  font-size: 1.32em;
+}
+#afterBody .nightTile p {
+  font-size: 0.92em;
+  flex: 1;
+  margin: 0.25em 0 0.86em;
+}
+#afterBody .nightTile button {
+  padding: 0.51em 0.41em;
+}
+#afterBody .nightTile button:first-child {
+  flex: 1.65;
+}
+.firstPortrait {
+  float: right;
+  width: clamp(98px, 20vw, 157px);
+  aspect-ratio: 1;
+  background: url(art/miwl-hd.webp) 0 0/400% 200% no-repeat;
+  margin: -0.5em -0.2em 0 0.5em;
+}
+#afterBody .firstNote {
+  background: radial-gradient(circle at 84% 12%, #f47c5945, transparent 43%), #2f273d;
+}
+#afterBody .firstNote p {
+  margin-top: 0.87em;
+}
+.firstNote strong {
+  color: var(--gold);
+}
+#afterBody summary,
+#speakFreely summary {
+  font-weight: 850;
+  cursor: pointer;
+  color: var(--gold);
+  padding: 0.65em 0;
+}
+#afterBody details p {
+  margin: 0.36em 0 0.8em;
+}
+#afterBody .afterNote,
+.caseEntry {
+  background: #17384c;
+  border-left: 3px solid #94efd9;
+  border-radius: 7px;
+  padding: 0.9em 1.1em;
+}
+#afterBody .caseEntry {
+  border-color: #ef8b7e;
+}
+#speakFreely {
+  margin-top: 0.5em;
+}
+#speakFreely button {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  margin: 0.46em 0;
+}
+#speakFreely #startFight {
+  border-color: #f48679;
+  color: #ffc2b9;
+  background: #592730;
+}
+#speakFreely small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92em;
+}
+#city.afterPlaying > :not(#afterGame, #cityMap) {
+  visibility: hidden;
+}
+#afterGame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--pad) var(--edge) var(--bottom);
+  background: linear-gradient(0deg, #150d2a7d, transparent 34%, transparent 75%, #0c103880);
+}
+.nightHead,
+.nightControls {
+  display: flex;
+  align-items: center;
+  width: min(100%, 560px);
+  background: #09152ded;
+  border: 1px solid #dfc7ff57;
+  padding: 0.82em 1.25em;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px #03122845;
+}
+.nightHead {
+  justify-content: space-between;
+}
+.nightHead strong {
+  font-size: 1.2em;
+}
+.nightControls {
+  display: grid;
+  gap: 0.37em;
+  text-align: center;
+}
+#nightCue {
+  font: 750 1.7em/1.12 var(--title);
+  color: #ffe4a6;
+}
+#nightBeat {
+  position: relative;
+  margin: 0.25em 0.22em;
+  height: 0.82em;
+  border-radius: 2em;
+  background: #56678c;
+}
+#nightBeat i {
+  position: absolute;
+  inset: 0 calc(100% - var(--to)) 0 var(--from);
+  border-radius: 1em;
+  background: #45f4b3;
+}
+#nightBeat b {
+  position: absolute;
+  top: -0.3em;
+  bottom: -0.3em;
+  left: var(--beat);
+  border-radius: 8px;
+  width: 0.5em;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 0 2px #291339;
+}
+.nightMoves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.48em;
+}
+#city .nightMoves button {
+  font-size: 1.19em;
+  min-height: 44px;
+  background: #243955;
+  color: white;
+  border: 1px solid #90beff70;
+  border-radius: 13px;
+  padding: 0.49em 0.25em;
+  touch-action: manipulation;
+}
+#city .nightMoves button.cue {
+  background: #f4a4df;
+  color: #240e32;
+}
+#city .nightMoves button:active {
+  filter: brightness(1.42);
+  transform: scale(0.96);
+}
+.nightChat .nightMoves,
+.nightChat #nightBeat {
+  display: none;
+}
+#city #nightInvite {
+  color: #151836;
+  background: #f5adf0;
+  white-space: normal;
+  border: 0;
+  border-radius: 13px;
+}
+#nightFeedback {
+  font-weight: 730;
+  line-height: 1.4;
+}
+#city #cityPlan button {
+  width: 7.75%;
+  min-height: 0;
+  padding: 0;
+  font-size: 0.93em;
+}
+#city #cityPlaces li:last-child {
+  grid-column: auto;
+}
+#city #cityPlaces li:last-child button {
+  justify-content: flex-start;
+  color: var(--cream);
+}
+#city .atlas {
+  width: min(1020px, 96vw);
+}
+@media (min-width: 960px) and (min-height: 570px) {
+  #afterDialog[data-page='venue'] {
+    margin-right: max(3.2vw, 24px);
+    width: min(38vw, 455px);
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #openAfter {
+    font-size: 0.86em;
+    top: calc(var(--pad) + 5.9em + 96px);
+    padding: 0.51em 0.82em;
+    min-height: 38px;
+  }
+  #afterDialog {
+    font-size: 14px;
+  }
+  .outingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.52em;
+  }
+  #afterBody .nightTile h3 {
+    font-size: 1.16em;
+  }
+  .nightTile {
+    padding: 0.78em;
+  }
+  #afterTabs button {
+    padding: 0.5em 0.2em;
+    font-size: 0.95em;
+  }
+  .nightRow {
+    gap: 0.3em;
+  }
+  #afterBody .nightTile button {
+    font-size: 0.93em;
+  }
+  #afterBody .nightTile p {
+    line-height: 1.27;
+  }
+  #city #cityPlaces button {
+    font-size: 0.88em;
+  }
+  #city #cityPlan {
+    width: 100%;
+  }
+  .nightControls,
+  .nightHead {
+    padding: 0.88em;
+  }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) {
+  #city #openAfter {
+    top: calc(var(--pad) + 5.5em + 86px);
+    padding: 0.35em 0.71em;
+    font-size: 0.94em;
+  }
+  #city .nightHead {
+    position: absolute;
+    right: var(--edge);
+    width: max-content;
+    max-width: 34vw;
+    font-size: 0.89em;
+    padding: 0.55em 0.82em;
+    gap: 0.75em;
+  }
+  #city .nightControls {
+    width: 32vw;
+    position: absolute;
+    left: var(--edge);
+    bottom: var(--bottom);
+    padding: 0.7em;
+  }
+  #city .nightMoves {
+    gap: 0.22em;
+  }
+  #city .nightMoves button {
+    font-size: 0.9em;
+  }
+  #nightCue {
+    font-size: 1.37em;
+  }
+}
+@media (max-width: 355px) {
+  .outingGrid {
+    grid-template-columns: 1fr;
+  }
+  #city #cityPlaces button {
+    white-space: normal;
+    text-align: left;
+  }
+}
+}

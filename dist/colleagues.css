@@ -1,0 +1,415 @@
+@layer game {
+/* Harbour City staff badges use portraits from the in-game character rig. */
+.badgePhoto {
+  display: inline-block;
+  width: 3.4em;
+  height: 3.4em;
+  flex: none;
+  background:
+    var(--team-portraits, none) var(--portrait, 0%) center/700% 100% no-repeat,
+    radial-gradient(circle at 40% 30%, #c4f5ee, #60afbe 65%, #326a87);
+  box-shadow: 0 0 0 2px #bce9f36b;
+  border-radius: 50%;
+}
+[data-stance] {
+  --tone: #ffdb88;
+  --paper: #ffecc2;
+}
+[data-stance='friend'] {
+  --tone: #86f3d8;
+  --paper: #c3feea;
+}
+[data-stance='gossip'] {
+  --tone: #ffacb7;
+  --paper: #ffd7df;
+}
+#city #talkNearby {
+  position: absolute;
+  bottom: calc(var(--bottom) + 4.45em);
+  left: var(--edge);
+  padding: 0.48em 1em 0.48em 0.55em;
+  border: 1px solid #94e8d8aa;
+  font-weight: 900;
+  background: linear-gradient(120deg, #122d43f5, #0c3c4cf5);
+  color: #fffbec;
+  box-shadow: 0 4px 16px #06142c50;
+  gap: 0.75em;
+}
+#talkNearby .badgePhoto {
+  width: 2.1em;
+  height: 2.1em;
+  box-shadow: 0 0 0 1.5px var(--tone);
+}
+#talkNearby kbd {
+  color: var(--tone);
+}
+#city.chatting > :not(#cityLook, #talkMarker) {
+  visibility: hidden;
+}
+#talkMarker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #073040f2;
+  border: 1px solid #88ffe2;
+  padding: 0.23em 0.91em;
+  font-size: 0.95em;
+  color: #cdfff4;
+  border-radius: 2em;
+  font-weight: 900;
+  box-shadow: 0 3px 12px #06122450;
+  pointer-events: none;
+}
+#talkMarker::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 0.47em);
+  border: 0.47em solid transparent;
+  border-top-color: #88ffe2;
+}
+#coworkerDialog {
+  width: min(94vw, 662px);
+  margin: auto auto max(4dvh, 18px, env(safe-area-inset-bottom));
+  padding: 1.28em 1.59em 1.12em;
+  border: 1px solid #9bd5de88;
+  border-radius: 1.37em;
+  background: linear-gradient(129deg, #10354afc, #0a1e34fa 65%, #0b263cfa);
+  font-size: clamp(14px, 1.17vw, 17px);
+  text-align: left;
+}
+#coworkerDialog::backdrop {
+  background: linear-gradient(#02132911 35%, #04132795);
+  backdrop-filter: none;
+}
+#coworkerDialog.remote {
+  margin: auto;
+}
+#coworkerDialog.remote::backdrop {
+  background: #03142ccb;
+}
+#coworkerDialog header {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-right: 2.75em;
+}
+#coworkerDialog .close {
+  width: 40px;
+  height: 40px;
+  background: #e5fbff10;
+  top: 1em;
+  right: 1em;
+}
+#workerRole {
+  font-size: 0.71em;
+  color: #9afbe4;
+  letter-spacing: 0.14em;
+}
+#coworkerDialog h2 {
+  font-size: 1.6em;
+  margin: 0.11em 0 0;
+  letter-spacing: -0.018em;
+}
+#trustLevel {
+  margin-left: auto;
+  text-align: right;
+  color: var(--tone);
+  font-size: 0.87em;
+  font-weight: 900;
+}
+#trustMeter {
+  margin: 0.4em 0 0.12em auto;
+  height: 0.44em;
+  border-radius: 8px;
+  background: #f0fffe33;
+  width: 8.5em;
+  position: relative;
+}
+#trustMeter i {
+  display: block;
+  width: var(--trust);
+  background: var(--tone);
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.25s;
+}
+#trustMeter::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  top: -2px;
+  bottom: -2px;
+  background: #092130;
+  left: 50%;
+}
+#workerLine {
+  font:
+    720 1.17em/1.35 Nunito,
+    sans-serif;
+  margin: 0.86em 0 0.83em;
+  color: #fff7e3;
+}
+#workerReplies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.69em;
+}
+#workerReplies button,
+#workerDone {
+  min-height: 3.6em;
+  border-radius: 0.86em;
+  background: #1c485a;
+  border: 1px solid #78dfd679;
+  padding: 0.58em 0.9em;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 0.95em;
+  color: #f5fcff;
+}
+#workerReplies button:is(:hover, :focus-visible),
+#workerNext:hover,
+#contactList button:hover {
+  border-color: #b2fff1;
+  background: #226271;
+}
+#workerReplies kbd {
+  color: #95fae2;
+  border: 1px solid #95fae26b;
+  padding: 0.12em 0.46em;
+  border-radius: 0.32em;
+  font: 900 0.85em Nunito;
+}
+.using-touch #workerReplies kbd {
+  display: none;
+}
+#workerFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.51em;
+  margin-top: 0.68em;
+  min-height: 2.18em;
+  font-size: 0.88em;
+}
+#workerHint {
+  margin-right: auto;
+  font-weight: 760;
+  color: #c0d7e4;
+}
+#workerNext {
+  font-weight: 850;
+  color: #97f4e3;
+  padding: 0.58em 0.63em;
+  border-radius: 0.72em;
+  background: transparent;
+}
+#workerResult {
+  margin: 0.65em 0;
+  padding: 0.68em 1em;
+  border-left: 3px solid var(--tone);
+  border-radius: 0.25em 0.8em 0.8em 0.25em;
+  font-size: 1em;
+  color: var(--paper);
+  background: #bbf2ff10;
+}
+#workerDone {
+  flex: none;
+  color: #0d2d37;
+  font-size: 1.05em;
+  background: #9af8de;
+  min-height: 2.85em;
+}
+#meetingVoices {
+  margin: 0.68em 0;
+  display: grid;
+  gap: 0.4em;
+  font-size: 0.94em;
+}
+#meetingVoices > section {
+  display: flex;
+  gap: 0.86em;
+  align-items: center;
+  background: #a5daff0d;
+  border-radius: 0.7em;
+  padding: 0.68em 0.91em;
+  border-left: 3px solid var(--tone);
+  text-wrap: pretty;
+}
+#meetingVoices .badgePhoto,
+#contactList .badgePhoto {
+  width: 2.54em;
+  height: 2.54em;
+}
+#meetingVoices b,
+#meetingVoices strong,
+#contactList b,
+.voices span {
+  display: block;
+  color: var(--tone);
+  font-weight: 900;
+}
+#meetingVoices strong {
+  font-size: 0.88em;
+  font-weight: 780;
+}
+#meetingVoices q {
+  display: block;
+  margin: 0.09em 0;
+  color: #edf8ff;
+}
+#contactBook {
+  text-align: left;
+  font-size: 14px;
+  padding: 0 1.08em;
+  background: #092039c4;
+  border-radius: 1em;
+  border: 1px solid #92ecd045;
+  margin: 0.95em auto;
+}
+#contactBook summary {
+  cursor: pointer;
+  font-size: 1.08em;
+  color: #9ef3e4;
+  font-weight: 900;
+  padding: 0.77em 0;
+}
+#contactBook p {
+  font-size: 1em;
+  padding-bottom: 0.5em;
+}
+#contactList {
+  max-height: min(32dvh, 320px);
+  margin: 0;
+  overflow-y: auto;
+  padding: 0;
+  list-style: none;
+  scrollbar-width: thin;
+}
+#contactList li {
+  border-top: 1px solid #96e9fd33;
+  display: flex;
+  gap: 0.74em;
+  padding: 0.84em 0.14em;
+  align-items: center;
+  line-height: 1.31;
+}
+#contactList small {
+  letter-spacing: 0.02em;
+  font-size: 0.9em;
+  color: #c3dcea;
+  margin: 0.11em 0 0.21em;
+  text-transform: none;
+}
+#contactList em {
+  display: block;
+  font-size: 0.95em;
+  color: #f5d48a;
+}
+#contactList button {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.94em;
+  padding: 0.64em 0.85em;
+  min-height: 42px;
+  border-radius: 2em;
+  color: #a9f6ec;
+  background: #15465b;
+  border: 1px solid #aaf4e950;
+}
+.voices span {
+  font-size: 0.93em;
+  font-weight: 700;
+}
+@media (max-width: 740px), (max-aspect-ratio: 899/1000) {
+  #city #talkNearby {
+    bottom: calc(var(--bottom) + min(29vw, 33dvh, 178px) + 0.98em);
+    font-size: 0.99em;
+  }
+  #hallReplies:not([hidden]) ~ #talkNearby {
+    bottom: calc(var(--bottom) + min(29vw, 33dvh, 178px) + 5.66em);
+  }
+  #coworkerDialog {
+    padding: 1em;
+    border-radius: 1.25em;
+  }
+  #coworkerDialog header {
+    gap: 0.76em;
+    margin-right: 2.9em;
+  }
+  #coworkerDialog h2 {
+    font-size: 1.33em;
+  }
+  #workerPhoto {
+    width: 2.79em;
+    height: 2.79em;
+  }
+  #trustMeter {
+    width: 6em;
+  }
+  #trustLevel {
+    font-size: 0.82em;
+    max-width: 7em;
+  }
+  #workerReplies {
+    grid-template-columns: 1fr;
+    gap: 0.47em;
+  }
+  #workerReplies button {
+    min-height: 46px;
+    line-height: 1.19;
+    font-size: 1em;
+  }
+  #workerHint {
+    font-size: 0.95em;
+  }
+  #workerNext {
+    min-height: 42px;
+  }
+  #workerLine {
+    font-size: 1.1em;
+  }
+  #contactBook {
+    padding: 0 0.73em;
+  }
+  #contactList .badgePhoto {
+    display: none;
+  }
+  #contactList button {
+    font-size: 0.9em;
+    padding: 0.61em;
+  }
+  #contactList li {
+    font-size: 0.95em;
+  }
+  #meetingVoices {
+    font-size: 1em;
+  }
+}
+@media (max-height: 535px) and (min-aspect-ratio: 9/10) {
+  #city #talkNearby,
+  #hallReplies:not([hidden]) ~ #talkNearby {
+    top: calc(var(--pad) + 4.88em);
+    bottom: auto;
+    font-size: 1em;
+  }
+  #coworkerDialog {
+    width: min(94vw, 610px);
+    font-size: 13px;
+    padding: 0.72em 1em;
+    margin-bottom: 2dvh;
+  }
+  #workerLine {
+    margin: 0.55em 0;
+  }
+  #workerFooter {
+    margin: 0.25em 0 0;
+  }
+  #workerReplies {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #trustMeter i {
+    transition: none;
+  }
+}
+}
