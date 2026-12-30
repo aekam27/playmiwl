@@ -1,0 +1,36 @@
+Miwl – Survive Corporate Life
+Standalone browser edition
+
+1. Extract the entire ZIP.
+2. Open a terminal in the folder containing this file.
+3. With Node.js 24 or later installed, run
+
+   node serve.mjs
+
+4. Open http://127.0.0.1:8765/ in a browser with WebGL 2.
+   Choose Start 3D career. Keep the terminal open while you play.
+5. Press Ctrl+C in the terminal to stop the server.
+
+No npm install, build, account or internet connection is needed to play
+the included games. Opening index.html directly will not load the modules.
+The preview only listens on this computer. If the port is busy, stop the
+other preview or set PORT to another port before starting the server.
+
+Your progress lives in your browser. Use the same browser profile, address
+and port to continue. Your saves on playmiwl.com stay separate.
+
+Keyboard
+  Move or drive     WASD or arrows
+  Interact          E
+  Run or boost      Shift
+  Fly or land       F
+  Map               M
+
+Quick starts
+  Desk challenge    http://127.0.0.1:8765/#survival
+  Sky Rush          http://127.0.0.1:8765/#flight
+  Original game     http://127.0.0.1:8765/classic/
+
+The separate 2D site and social links require the internet. See GAMEPLAY.md
+for hints and spoilers, and ASSETS.md for asset credits. The source,
+developer tests and release notes are at https://github.com/aekam27/playmiwl

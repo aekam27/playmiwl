@@ -1,19 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { withPreview } from './test-preview.mjs';
 const html = await readFile('dist/index.html', 'utf8'),
   js = await readFile('dist/game.mjs', 'utf8');
 assert.ok(!html.includes('chatgpt.site') && !js.includes('chatgpt.site'), 'No old-host runtime links');
-const child = spawn(process.execPath, ['serve.mjs'], {
-  env: { ...process.env, PORT: '18765' },
-  stdio: ['ignore', 'pipe', 'pipe'],
-});
-try {
-  await new Promise((resolve, reject) => {
-    child.stdout.once('data', resolve);
-    child.once('error', reject);
-    child.once('exit', (code) => reject(new Error('Preview exited ' + code)));
-  });
+const directory = process.argv[2] || import.meta.dirname;
+await withPreview(directory, async (base) => {
   for (const [path, mime] of [
     ['/classic/', 'text/html'],
     ['/classic/game.mjs', 'text/javascript'],
@@ -235,13 +227,11 @@ try {
     ['/miwl-painted-v1.webp', 'image/webp'],
     ['/owl.svg', 'image/svg+xml'],
   ]) {
-    const res = await fetch('http://127.0.0.1:18765' + path);
+    const res = await fetch(base + path);
     assert.equal(res.status, 200, path);
     assert.ok(res.headers.get('content-type').includes(mime));
     assert.ok((await res.arrayBuffer()).byteLength > 0);
   }
-  assert.equal((await fetch('http://127.0.0.1:18765/not-a-page')).status, 404);
+  assert.equal((await fetch(base + '/not-a-page')).status, 404);
   console.log('Static routes, all required asset MIME types and missing-route behavior passed.');
-} finally {
-  child.kill();
-}
+});

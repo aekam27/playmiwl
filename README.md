@@ -22,7 +22,21 @@ Choose **Start 3D career** to wake up in Quay Flats. Follow the gold markers to 
 
 The 3D world uses WebGL 2. Progress stays in the current browser. The [field guide](GAMEPLAY.md) covers controls, story choices and career paths, including spoilers.
 
-## Run locally
+## Play the downloadable edition
+
+[Download Miwl Standalone 1.0.0](https://github.com/aekam27/playmiwl/releases/download/v1.0.0/Miwl-Standalone-1.0.0.zip) · [Release notes and checksum](https://github.com/aekam27/playmiwl/releases/tag/v1.0.0)
+
+Extract the entire ZIP, open the folder that contains `START-HERE.txt` in a terminal, and run this with Node.js 24 or later.
+
+```sh
+node serve.mjs
+```
+
+Open [127.0.0.1:8765](http://127.0.0.1:8765/) and leave the terminal open while playing. The ZIP contains the built game and its local server. You can play the 3D career, desk challenge, Sky Rush and classic game offline once Node is installed. External links, including the separate 2D site, require an internet connection. Press Ctrl+C to stop the server.
+
+The server listens only on this computer. You can set `PORT` if 8765 is busy. Continue with the same browser profile, address and port to access local progress. The hosted game has its own saves.
+
+## Run from source
 
 Use Node.js 24 or later. From the project folder, run the following commands.
 
@@ -46,14 +60,20 @@ This standalone edition omits the hosted site's analytics and administration too
 
 ## Test and build
 
+After `npm ci`, use `npm test` for the game rules and replays. The full release check also requires the Info-ZIP `zip` and `unzip` commands on macOS or Linux.
+
 ```sh
-npm test
-npm run test:migration
-npm run build
-npm run dev -- --release
+npm run check
+npx playwright install chromium
+npm run test:browser
 ```
 
-The tests exercise the game rules, replay routes, controls, saved progress and static file serving. The last command serves the bundled game at the same local address.
+- `npm run test:migration` checks the source server’s routes, content types and missing pages.
+- `npm run test:release` adds a temporary file, deletes it, rebuilds and verifies that the old URL now returns 404. It also checks failed builds and recovery in a disposable copy.
+- `npm run package` rebuilds the game and writes the versioned ZIP and `SHA256SUMS` in `release/`. Both `site-build/` and `release/` are generated directories. Keep your own files outside them.
+- `npm run test:package` checks the digest, extracts the archive, compares the game files and starts the packaged server. `npm run check` runs all four checks above and `npm test`.
+- `npm run test:browser` uses Chromium with external requests blocked. It checks the first morning, return to a saved career, touch controls in the desk challenge, Sky Rush and the classic game. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing compatible Chrome installation.
+- To preview just the production build, run `npm run build` followed by `npm run dev -- --release`.
 
 ## Credits
 

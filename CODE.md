@@ -1,5 +1,15 @@
 # Code and tests
 
+## Standalone release
+
+`dist/` is the public game's editable source. `build.mjs` packs a fresh copy of it into a staging directory beside `site-build/`. After packing succeeds, `stage.mjs` moves the previous build aside and installs the next one. A failed install attempts to restore the previous build. If recovery also fails the error points to the retained backup. The two renames are separate operations, so a running preview may briefly see a missing route during a swap. Run one publisher per checkout at a time.
+
+The [Room 404 test](release-tests.mjs) requests a file before and after removing it from the source. It also compares the output of consecutive builds, induces a broken build and checks recovery after a failed rename. These checks run against a temporary copy. The real game files stay untouched.
+
+`package.mjs` places the built site in the download’s `dist/` beside the standalone server, start guide, field guide and credits. It sorts files and normalizes timestamps and permissions in a private copy. The checksum in each release belongs to its attached ZIP. Different system ZIP tools can produce different compressed bytes.
+
+## Game systems
+
 - `dist/visit.mjs` defines movement, floor plans, lift travel and encounters. `dist/three/workplace.mjs` and `furniture.mjs` build the office setting, animated staff and Friday’s boardroom. The view shares the city’s windows, traffic and renderer. `dist/office.mjs` stores progress and applies help across days.
 - `dist/adventure.mjs` defines all nine playable stages and daily seeds.
 - `dist/three/course.mjs` defines island dimensions, steering limits and road curves in simulation units. `dist/three/world.mjs` places the camera and lights. `miwl.mjs` animates a jointed owl with a modeled face and helmet in `owlet.mjs`, overlapping feathers in `plumage.mjs` and a waving knit scarf in `scarf.mjs`. `portrait.mjs` previews the same model on a separate animation clock. `coupe.mjs` builds the roadster and rival coupe. `actors.mjs`, `environment.mjs`, `surface.mjs` and `mesh.mjs` build the track, scenery, vehicle assemblies and materials. `hazards.mjs` reads the simulation clock for moving saws and laser gates.
