@@ -8,3 +8,6 @@ node_modules/
 coverage/
 test-results/
 playwright-report/
+site-build.stage-*/
+release/
+release.stage-*/
